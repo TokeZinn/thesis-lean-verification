@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 2,
+  "mappings": {
+    "lem:helpful-point-process": {
+      "step-1": {
+        "textSha256": "e9f933e3b574ad144605c6097f8c83f0fd4f8497edc8000c543e8a2c8adcd597",
+        "matches": [
+          {
+            "nodeId": "lem:helpful-point-process",
+            "declaration": "helpfulPointProcess_left"
+          },
+          {
+            "nodeId": "lem:helpful-point-process",
+            "declaration": "helpfulPointProcess_right"
+          },
+          {
+            "nodeId": "lem:helpful-point-process",
+            "declaration": "nat_le_of_ennreal_nat_le_add_lt_one"
+          }
+        ]
+      },
+      "step-2": {
+        "textSha256": "97cb16f40c963faee3283b731c9d2b4f196fa77af5d439a592b649fed436026a",
+        "matches": [
+          {
+            "nodeId": "lem:helpful-point-process",
+            "declaration": "helpfulPointProcess_totalMass_eq"
+          }
+        ]
+      }
+    },
+    "prop:graph-defines": {
+      "step-1": {
+        "textSha256": "3419a012dc050924ab39f3926073374c785b2e04e89a75da9bff16844814cf76",
+        "matches": [
+          {
+            "nodeId": "prop:graph-defines",
+            "declaration": "graph_equals_function"
+          }
+        ]
+      }
+    },
+    "prop:empty-domain-function": {
+      "step-1": {
+        "textSha256": "f16f2db70d753aabe2d65ccbb55414f9dcef3c62344cc27201855cbaea9b8148",
+        "matches": [
+          {
+            "nodeId": "prop:empty-domain-function",
+            "declaration": "empty_domain_functions_equal"
+          }
+        ]
+      }
+    },
+    "thm:measurable-sorting-exists": {
+      "step-3": {
+        "textSha256": "e0fe09862da2dc1119120ad9a6e18f8149bed49808ab6a55838005a5d6cdfe90",
+        "matches": [
+          {
+            "nodeId": "thm:measurable-partition",
+            "declaration": "measurable_iff_measurable_restrict_partition"
+          },
+          {
+            "nodeId": "thm:measurable-sorting-exists",
+            "declaration": "exists_measurableSortingRule_of_borelOrder"
+          }
+        ]
+      }
+    },
+    "prop:executable-volume-uniform-price": {
+      "step-1": {
+        "textSha256": "dc7168e2f035acd370b8a455ab12ddd8a318faec3b2df709738fa6941334e885",
+        "matches": [
+          {
+            "nodeId": "prop:executable-volume-uniform-price",
+            "declaration": "thresholdVolume_attained"
+          }
+        ],
+        "note": "The thesis observes that the finite book gives only finitely many price-cut volumes. Lean obtains an attaining price directly from a maximizing compatible pair, with a separate zero-volume case."
+      },
+      "step-2": {
+        "textSha256": "136fa48deedbffb42f02ce20af2b6b3c6940183caf55e24346b2c9459311deb9",
+        "matches": [
+          {
+            "nodeId": "prop:executable-volume-uniform-price",
+            "declaration": "cumulativeVolume_eq_thresholdVolume"
+          },
+          {
+            "nodeId": "prop:executable-volume-uniform-price",
+            "declaration": "thresholdVolume_attained"
+          }
+        ],
+        "note": "Each sorted prefix is bounded by its corresponding price cut. Taking the finite maximum and using an attaining common price gives the first inequality."
+      },
+      "step-3": {
+        "textSha256": "72aefe27482a82c9df5f57a208ddac6fd7ee4964ab6a15af5c5dc2d3f60657bd",
+        "matches": [
+          {
+            "nodeId": "prop:executable-volume-uniform-price",
+            "declaration": "arbitrary_threshold_le"
+          },
+          {
+            "nodeId": "prop:executable-volume-uniform-price",
+            "declaration": "cumulativeVolume_eq_thresholdVolume"
+          }
+        ],
+        "note": "For a common price, Lean selects the highest qualifying ask and the lowest qualifying bid. The last qualifying indices realize the two cuts as sorted prefixes. An empty qualifying side contributes zero."
+      }
+    },
+    "prop:identifier-clearing-properties": {
+      "step-1": {
+        "textSha256": "bd8a776b22e43dfd2d89ac185373406e63122141a9f81ade9fa27f1a7910ad88",
+        "matches": [
+          {
+            "nodeId": "prop:identifier-clearing-properties",
+            "declaration": "clearing_properties"
+          }
+        ],
+        "note": "The final theorem collects measurability on the sorted subtype, preservation of distinct identifiers and commutation with erasure."
+      },
+      "step-2": {
+        "textSha256": "8ee28cff98ee02ad9075dcb16ac25441388f15535adc1bc6edbfe11b1c6e06e0",
+        "matches": [
+          {
+            "nodeId": "prop:identifier-clearing-properties",
+            "declaration": "sorted_tail"
+          },
+          {
+            "nodeId": "prop:identifier-clearing-properties",
+            "declaration": "sorted_changeHead"
+          }
+        ],
+        "note": "Deleting a head leaves a sorted tail. Updating the quantity of a surviving head leaves its priority key unchanged."
+      },
+      "step-3": {
+        "textSha256": "01f8935c8ffd9a614f57f1449168d85c1c2676209da154e35c174b950c1eea24",
+        "matches": [
+          {
+            "nodeId": "prop:identifier-clearing-properties",
+            "declaration": "clearMarket_sorted"
+          }
+        ],
+        "note": "Both sides are sorted after every iterate. Retagging and joining the buy side before the sell side preserves the combined order."
+      },
+      "step-4": {
+        "textSha256": "0852bb8b0078c20e4f1f33d0efcdcb2b72a05157f1348b213915a4d14d81383d",
+        "matches": [
+          {
+            "nodeId": "exmp:identifier-coordinates",
+            "declaration": "identifier_product_edist"
+          }
+        ],
+        "note": "Under the product metric, distance below one forces equal identifiers. The matching code uses the discrete topology on natural numbers."
+      },
+      "step-5": {
+        "textSha256": "c6f6e20d6b025b6ad95bcac51ce1ed3ef4dc10f0538deefe7ff6271f5c068cd6",
+        "matches": [
+          {
+            "nodeId": "prop:identifier-clearing-properties",
+            "declaration": "crossing_closed"
+          },
+          {
+            "nodeId": "prop:identifier-clearing-properties",
+            "declaration": "measurable_step"
+          }
+        ],
+        "note": "Continuous erasure pulls back the closed crossing set. On each pair of length layers the price test and the two strict quantity comparisons select measurable branches."
+      },
+      "step-6": {
+        "textSha256": "f29caa8a2a80f383663b5dadd0af823eccc83f6bec8b4eaea41805b1ddbdc819",
+        "matches": [
+          {
+            "nodeId": "prop:identifier-clearing-properties",
+            "declaration": "measurable_clearMarket"
+          }
+        ],
+        "note": "On each fixed-length layer, Lean composes side separation, the measurable iterate and merging, then pastes the layers."
+      },
+      "step-7": {
+        "textSha256": "fbef5f0f98f4b79de4faf459bfb9a37f1f87ce2dc048b4436a0b5ee7840883a5",
+        "matches": [
+          {
+            "nodeId": "prop:identifier-clearing-properties",
+            "declaration": "clearMarket_preserves_distinctIdentifiers"
+          }
+        ],
+        "note": "The surviving identifiers form a sublist of the identifiers present before matching, so distinctness is preserved."
+      },
+      "step-8": {
+        "textSha256": "40da9eed91b5bceb5cd2b31cb214cedef9355bc05ee979943137ad9f6706ce8f",
+        "matches": [
+          {
+            "nodeId": "prop:identifier-clearing-properties",
+            "declaration": "erase_clearMarket"
+          }
+        ],
+        "note": "Lean commutes erasure with side separation, the iterated matching step and reassembly of the market."
+      }
+    }
+  }
+}
