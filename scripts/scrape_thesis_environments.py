@@ -45,7 +45,6 @@ ENVIRONMENT_KINDS = {
 }
 BEGIN_RE = re.compile(
     r"\\begin\{(" + "|".join(map(re.escape, ENVIRONMENT_KINDS)) + r")\}"
-    r"(?:\[([^\]]*)\])?"
 )
 LABEL_COMMAND_RE = re.compile(r"\\label\{([^}]+)\}")
 HEADING_RE = re.compile(r"\\(chapter|section|subsection|subsubsection)\*?(?:\[[^\]]*\])?\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}")
@@ -54,8 +53,7 @@ INCLUDE_RE = re.compile(r"\\(?:subfile|include|input)\{([^}]+)\}")
 PART_RE = re.compile(r"\\part\*?\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}")
 APPENDIX_RE = re.compile(r"\\appendix\b")
 MATTER_RE = re.compile(r"\\(frontmatter|mainmatter|backmatter)\b")
-PROOF_START_RE = re.compile(r"(?:\s|%[^\n]*\n)*\\begin\{proof\}(?:\[[^\]]*\])?")
-PROOF_ANY_RE = re.compile(r"\\begin\{proof\}(?:\[([^\]]*)\])?")
+PROOF_ANY_RE = re.compile(r"\\begin\{proof\}")
 SHARED_THEOREM_ENVIRONMENTS = {"thm", "lem", "prop", "cor", "defn"}
 
 
@@ -154,10 +152,21 @@ def find_environment_end(text: str, env: str, start: int) -> int:
     return -1
 
 
-def clean_body(raw: str, env: str) -> str:
-    body = re.sub(rf"^\\begin\{{{re.escape(env)}\}}(?:\[[^\]]*\])?", "", raw.strip())
-    body = re.sub(rf"\\end\{{{re.escape(env)}\}}\s*$", "", body)
-    return body.strip()
+def optional_title(text: str, offset: int) -> tuple[str, int]:
+    """TeX ignores closing square brackets inside a braced citation."""
+    if text[offset:offset + 1] != "[":
+        return "", offset
+    depth = 0
+    for token in re.finditer(r"\\.|[{}\]]", text[offset + 1:]):
+        char = token.group()
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+        elif char == "]" and depth == 0:
+            end = offset + 1 + token.start()
+            return text[offset + 1:end], end + 1
+    raise ValueError("Unclosed optional environment title")
 
 
 def heading_at(text: str, offset: int, level: str) -> str:
@@ -165,21 +174,15 @@ def heading_at(text: str, offset: int, level: str) -> str:
     return latex_plain_text(headings[-1].group(2)) if headings else ""
 
 
-def following_proof(text: str, environment_end: int) -> tuple[int | None, str, str]:
-    scan_text = uncommented_latex(text)
-    match = PROOF_START_RE.match(scan_text, environment_end)
-    if not match:
-        return None, "", ""
-    proof_end = find_environment_end(scan_text, "proof", match.end())
-    if proof_end < 0:
-        return None, "", ""
-    raw_end = proof_end
-    proof_end -= len(r"\end{proof}")
-    return (
-        text.count("\n", 0, match.start()) + 1,
-        text[match.end() : proof_end].strip(),
-        text[match.start() : raw_end].strip(),
-    )
+def read_proof(text: str, scan: str, match: re.Match, source: str) -> tuple[str, dict]:
+    title, start = optional_title(scan, match.end())
+    end = find_environment_end(scan, "proof", start)
+    if end < 0:
+        raise ValueError(f"Unclosed proof in {source}")
+    body = text[start:end - len(r"\end{proof}")].strip()
+    return title, {"source": source, "line": text.count("\n", 0, match.start()) + 1,
+                   "text": body, "rawEnvironment": text[match.start():end],
+                   "references": references_in(body)}
 
 
 def primary_label(env: str, labels: list[str]) -> str | None:
@@ -187,7 +190,23 @@ def primary_label(env: str, labels: list[str]) -> str | None:
     return expected[0] if expected else None
 
 
-def scrape_source(thesis_root: Path, source_record: dict[str, object]) -> list[dict[str, object]]:
+def attach_named_proofs(records: list[dict], named_proofs: list[tuple[list[str], dict]],
+                        *, allow_external: bool = False) -> None:
+    by_label = {label: row for row in records for label in row["labels"]}
+    for labels, proof in named_proofs:
+        targets = {by_label[label]["id"]: by_label[label] for label in labels if label in by_label}
+        if not targets and allow_external:
+            continue
+        if len(targets) != 1:
+            raise ValueError(f"Ambiguous proof target {labels} at {proof['source']}:{proof['line']}")
+        target = next(iter(targets.values()))
+        if target["proof"]:
+            raise ValueError(f"Multiple proofs for {target['id']}")
+        target["proof"] = proof
+
+
+def scrape_source(thesis_root: Path, source_record: dict[str, object],
+                  named_proofs: list[tuple[list[str], dict]] | None = None) -> list[dict[str, object]]:
     relative = str(source_record["source"])
     path = thesis_root / relative
     text = path.read_text(encoding="utf-8-sig")
@@ -203,14 +222,23 @@ def scrape_source(thesis_root: Path, source_record: dict[str, object]) -> list[d
             line = text.count("\n", 0, match.start()) + 1
             raise ValueError(f"unclosed {env} environment at {relative}:{line}")
         raw = text[match.start() : end]
-        body = clean_body(raw, env)
+        title_text, body_start = optional_title(scan_text, match.end())
+        body = text[body_start:end - len(r"\end{" + env + "}")].strip()
         labels = unique(LABEL_COMMAND_RE.findall(scan_text[match.start() : end]))
         label = primary_label(env, labels)
         line = text.count("\n", 0, match.start()) + 1
         stable_id = label or f"source:{relative}:{line}:{env}:{ordinal}"
-        optional_title = latex_plain_text(match.group(2) or "")
-        title = optional_title or (humanize_label(label) if label else f"{ENVIRONMENT_KINDS[env]} at line {line}")
-        proof_line, proof, raw_proof = following_proof(text, end)
+        title_plain = latex_plain_text(title_text)
+        title = title_plain or (humanize_label(label) if label else f"{ENVIRONMENT_KINDS[env]} at line {line}")
+        proof_start = end
+        while proof_start < len(scan_text) and scan_text[proof_start].isspace():
+            proof_start += 1
+        adjacent = PROOF_ANY_RE.match(scan_text, proof_start)
+        proof = None
+        if adjacent:
+            proof_title, candidate = read_proof(text, scan_text, adjacent, relative)
+            if not references_in(proof_title):
+                proof = candidate
         chapter_counter = int(source_record.get("chapterStart", 0))
         if source_record.get("numberedChapters", True):
             chapter_counter += sum(
@@ -225,7 +253,7 @@ def scrape_source(thesis_root: Path, source_record: dict[str, object]) -> list[d
                 "environment": env,
                 "kind": ENVIRONMENT_KINDS[env],
                 "title": title,
-                "optionalTitle": optional_title or None,
+                "optionalTitle": title_plain or None,
                 "part": source_record["part"],
                 "appendix": bool(source_record.get("appendix", False)),
                 "chapterCounter": chapter_counter,
@@ -238,44 +266,22 @@ def scrape_source(thesis_root: Path, source_record: dict[str, object]) -> list[d
                 "statement": body,
                 "rawEnvironment": raw,
                 "references": references_in(body),
-                "proof": {
-                    "line": proof_line,
-                    "text": proof,
-                    "rawEnvironment": raw_proof,
-                    "references": references_in(proof),
-                }
-                if proof
-                else None,
+                "proof": proof,
                 "svg": None,
             }
         )
         records[-1].update(source_record.get("blockContexts", {}).get(match.start(), {}))
-    # A few long thesis arguments place auxiliary lemmas between a theorem and
-    # a later `Proof of Theorem~\ref{...}` block.  Associate those explicitly
-    # titled proofs by their reference instead of silently dropping them.
-    records_by_label = {
-        str(record["label"]): record for record in records if record.get("label")
-    }
-    for proof_match in PROOF_ANY_RE.finditer(scan_text):
-        title = proof_match.group(1) or ""
-        targets = [label for label in references_in(title) if label in records_by_label]
-        if len(targets) != 1:
-            continue
-        target = records_by_label[targets[0]]
-        if target.get("proof"):
-            continue
-        proof_end = find_environment_end(scan_text, "proof", proof_match.end())
-        if proof_end < 0:
-            continue
-        raw_end = proof_end
-        proof_end -= len(r"\end{proof}")
-        proof_text = text[proof_match.end() : proof_end].strip()
-        target["proof"] = {
-            "line": text.count("\n", 0, proof_match.start()) + 1,
-            "text": proof_text,
-            "rawEnvironment": text[proof_match.start() : raw_end].strip(),
-            "references": references_in(proof_text),
-        }
+    local_proofs = []
+    for match in PROOF_ANY_RE.finditer(scan_text):
+        title, _ = optional_title(scan_text, match.end())
+        targets = references_in(title)
+        if targets:
+            _, proof = read_proof(text, scan_text, match, relative)
+            local_proofs.append((targets, proof))
+    if named_proofs is None:
+        attach_named_proofs(records, local_proofs, allow_external=True)
+    else:
+        named_proofs.extend(local_proofs)
     return records
 
 
@@ -639,6 +645,7 @@ def rebuild_all_svgs(
             entry.update(
                 {
                     "proofLine": proof["line"],
+                    "proofSource": proof["source"],
                     "proofRepoPath": repo_path,
                     "proofSvg": relative_svg,
                     "proofSha256": hashlib.sha256(proof["rawEnvironment"].encode()).hexdigest(),
@@ -767,11 +774,15 @@ def render_missing(
 
 def build_inventory(thesis_root: Path, svg_root: Path) -> dict[str, object]:
     sources = master_sources(thesis_root)
-    records = [record for source in sources for record in scrape_source(thesis_root, source)]
+    named_proofs = []
+    records = [record for source in sources for record in scrape_source(thesis_root, source, named_proofs)]
+    attach_named_proofs(records, named_proofs)
     hashes = {row["source"]: source_fingerprint(thesis_root / row["source"])
               for row in sources}
     for record in records:
         record["sourceFileSha256"] = hashes[record["source"]]
+        if record["proof"]:
+            record["proof"]["sourceFileSha256"] = hashes[record["proof"]["source"]]
     records.sort(key=lambda record: record.get("expansionOrder", 0))
     attach_render_counters(records, thesis_root)
     attach_existing_svgs(records, svg_root)

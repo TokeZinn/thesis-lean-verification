@@ -64,7 +64,7 @@ theorem skorokhodConvergence_of_timeChanges
     ConvergesFor (@skorokhodEDistance a b X _ side) fseq f :=
   skorokhodConvergence_of_timeChanges_core hab.le fseq f timeChanges hshift herror
 
-/-- Original block id: `source:A - appendices/analysis.tex:504:prop:39`.
+/-- Original block id: `source:A - appendices/analysis.tex:509:prop:39`.
 Both implications are proved internally, using the thesis's exact logarithmic
 distortion formula and its uniform-displacement convergence criterion. -/
 theorem skorokhodConvergence_iff_timeChanges

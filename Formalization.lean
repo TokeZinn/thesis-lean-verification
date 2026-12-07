@@ -248,3 +248,5 @@ import Thesis.Intraday.LOBsAndTuples.IdentifierClearing
 import Thesis.Intraday.LOBsAndTuples.IdentifierMarket
 import Thesis.Intraday.InferencePointProcesses.BookPath
 import Thesis.Intraday.Applications.MandateGaussian
+import Thesis.DayAhead.ClearingOperatorPriceCurves.PLSidedInjectivity
+import Thesis.Appendices.DayAheadNumerical.IsotonicClipping

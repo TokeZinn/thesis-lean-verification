@@ -28,6 +28,11 @@
       "description": "Recorded as framework commentary rather than a compiled declaration.",
       "label": "commentary"
     },
+    "context": {
+      "color": "#647279",
+      "description": "A definition, axiom, example or remark used for context.",
+      "label": "context"
+    },
     "external": {
       "color": "#74558d",
       "description": "A linked declaration depends transitively on a project-specific axiom.",
@@ -47,6 +52,11 @@
       "color": "#9b6428",
       "description": "The source changed after a recorded finding; its diagnosis needs review.",
       "label": "needs review"
+    },
+    "statement-only": {
+      "color": "#526781",
+      "description": "Lean checks the statement. The manuscript gives no proof to compare.",
+      "label": "statement checked"
     },
     "thesis-only": {
       "color": "#817676",

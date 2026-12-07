@@ -407,6 +407,7 @@ theorem sum_positiveLinks {n m N M : ℕ} (p : Problem n m N M) (s : Finset (ℕ
     exact hnot (Finset.mem_filter.mpr ⟨ha, hp⟩)
   exact le_antisymm (le_of_not_gt hn) (natScore_nonneg p _ _)
 
+/-- Original label: `prop:parser-two-level-exactness`. -/
 theorem terminalValue_le_globalMaximum {n m N M : ℕ} (p : Problem n m N M) :
     terminalValue p ≤ globalMaximum p := by
   obtain ⟨s, hs, he⟩ :=

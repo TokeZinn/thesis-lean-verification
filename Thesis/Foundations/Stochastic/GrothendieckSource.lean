@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 /-! # The source's cancellative cone and finite coefficient splitting proof (interface module)
 
 The manuscript's proof of `thm:grothendieck-vector-space-from-convex-cone` now
-lives in `KernelHilbert`: the cancellative transitivity argument is inside
+lives in `KernelHilbert`: the difference-map kernel gives
 `grothendieckRel_equivalence`, and the finite positive/negative coefficient
 split is `weakConvex_nonnegative_sum_mem_range` /
 `span_mem_positive_negative_split`, feeding `grothendieckToSpan_surjective`

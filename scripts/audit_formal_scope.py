@@ -11,7 +11,7 @@ from typing import Any
 from build_bridge_inventory import link_inventories
 from build_lean_inventory import build_inventory as build_lean_inventory, project_lean_files
 from inventory_common import write_json, implementation_fingerprint
-from current_alignment import load_clause_reviews
+from current_alignment import FORMAL_RESULT_ENVS, load_clause_reviews
 from scrape_thesis_environments import (
     DEFAULT_SVG_ROOT,
     DEFAULT_THESIS_ROOT,
@@ -24,9 +24,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESULT_STATUS = PROJECT_ROOT / "bridge-data" / "axiom-audit.json"
 DEFAULT_JSON_REPORT = PROJECT_ROOT / "bridge-data" / "current-formal-coverage.json"
 DEFAULT_MARKDOWN_REPORT = PROJECT_ROOT / "docs" / "audit-history" / "CURRENT_FORMAL_COVERAGE.md"
-
-CORE_ENVIRONMENTS = {"defn", "lem", "prop", "thm", "cor"}
-
 
 def load_statuses(path: Path, lean_root: Path) -> dict[str, str]:
     """Use kernel evidence only when every audited input still matches.
@@ -114,7 +111,7 @@ def build_coverage(
                 "label": record.get("label"),
                 "environment": str(record["environment"]),
                 "kind": str(record["kind"]),
-                "core": str(record["environment"]) in CORE_ENVIRONMENTS,
+                "core": str(record["environment"]) in FORMAL_RESULT_ENVS,
                 "title": str(record["title"]),
                 "part": str(record.get("part", "")),
                 "chapter": str(record.get("chapter", "")),
@@ -173,6 +170,9 @@ def build_coverage(
         "coreBlockCount": sum(bool(row["core"]) for row in rows),
         "labeledBlockCount": sum(bool(row["label"]) for row in rows),
         "unlabeledBlockCount": sum(not row["label"] for row in rows),
+        "formalResultsWithProof": sum(row["core"] and row["hasProof"] for row in rows),
+        "formalResultsWithoutProof": sum(row["core"] and not row["hasProof"] for row in rows),
+        "flaggedFormalResults": sum(row["core"] and row["alignmentStatus"] == "partial" for row in rows),
         "proofCount": sum(bool(row["hasProof"]) for row in rows),
         "linkedBlockCount": sum(row["bridgeStatus"] == "linked" for row in rows),
         "unmappedBlockCount": sum(row["bridgeStatus"] != "linked" for row in rows),
@@ -220,7 +220,7 @@ def markdown_report(payload: dict[str, Any]) -> str:
         "",
         "`kernel-checked` means that the linked Lean declarations compile without project-specific axioms or placeholders. Definitions and modelling records are not theorems. Kernel validity and manual clause alignment are reported separately. A checked counterexample does not prove the source claim. Clause reviews are invalidated when the source statement, proof, or recorded implementation evidence changes.",
         "",
-        "Authoritative source: `" + payload['sourceRoot'] + "`. See [the dated audit](audit/doctoral-2026-10-20/README.md) for the reviewed snapshot, findings and limitations. Source links, kernel checks and mathematical clause alignment are separate evidence. This table does not certify surrounding prose or empirical results.",
+        "The [review on this branch](../../REVIEW_REVISIONS.md) records the source revision, scope and open proof flags.",
         "",
         "## Summary",
         "",
@@ -228,14 +228,17 @@ def markdown_report(payload: dict[str, Any]) -> str:
         "|---|---:|",
         f"| Active source files | {summary['activeSourceCount']} |",
         f"| Custom formal blocks | {summary['blockCount']} |",
-        f"| Core definition/lemma/proposition/theorem/corollary blocks | {summary['coreBlockCount']} |",
+        f"| Lemmas, propositions, theorems and corollaries | {summary['coreBlockCount']} |",
+        f"| Formal results with manuscript proofs | {summary['formalResultsWithProof']} |",
+        f"| Formal results stated without proofs | {summary['formalResultsWithoutProof']} |",
+        f"| Formal results with an open alignment flag | {summary['flaggedFormalResults']} |",
         f"| Blocks with labels | {summary['labeledBlockCount']} |",
         f"| Blocks without labels | {summary['unlabeledBlockCount']} |",
         f"| Blocks with an attached thesis proof | {summary['proofCount']} |",
         f"| Blocks linked to Lean | {summary['linkedBlockCount']} |",
         f"| Blocks not yet linked to Lean | {summary['unmappedBlockCount']} |",
-        f"| Core blocks linked to Lean | {summary['linkedCoreBlockCount']} |",
-        f"| Core blocks not yet linked to Lean | {summary['unmappedCoreBlockCount']} |",
+        f"| Formal results linked to Lean | {summary['linkedCoreBlockCount']} |",
+        f"| Formal results without a Lean link | {summary['unmappedCoreBlockCount']} |",
         "",
         "## Current declaration evidence",
         "",
@@ -325,7 +328,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--fail-on-incomplete-alignment", action="store_true",
-        help="Fail unless every block has fresh complete clause evidence and a checked Lean link.",
+        help="Fail unless every formal result has fresh complete clause evidence and a checked Lean link.",
     )
     args = parser.parse_args()
 
@@ -347,11 +350,11 @@ def main() -> None:
         )
 
     summary = payload["summary"]
-    print(f"active formal blocks: {summary['blockCount']}")
-    print(f"core formal blocks: {summary['coreBlockCount']}")
-    print(f"linked formal blocks: {summary['linkedBlockCount']}")
-    print(f"unmapped formal blocks: {summary['unmappedBlockCount']}")
-    print(f"unmapped core blocks: {summary['unmappedCoreBlockCount']}")
+    print(f"active manuscript blocks: {summary['blockCount']}")
+    print(f"formal results: {summary['coreBlockCount']}")
+    print(f"linked manuscript blocks: {summary['linkedBlockCount']}")
+    print(f"unmapped manuscript blocks: {summary['unmappedBlockCount']}")
+    print(f"unmapped formal results: {summary['unmappedCoreBlockCount']}")
     print(f"active Part 3 sources: {', '.join(payload['selection']['part3Sources'])}")
 
     if args.fail_on_scope_mismatch and summary["unmappedCoreBlockCount"]:
@@ -360,11 +363,12 @@ def main() -> None:
         raise SystemExit(1)
     if args.fail_on_incomplete_alignment:
         accepted = {"aligned", "model-assumptions-aligned", "source-counterexample"}
-        incomplete = [b["key"] for b in payload["blocks"] if
+        incomplete = [b["key"] for b in payload["blocks"] if b["core"] and (
                       b["verificationStatus"] != "kernel-checked" or
-                      b["alignmentStatus"] not in accepted or not b["clauseReview"]["fresh"]]
-        print(f"blocks failing complete alignment: {len(incomplete)}")
+                      b["alignmentStatus"] not in accepted or not b["clauseReview"]["fresh"])]
+        print(f"formal results failing complete alignment: {len(incomplete)}")
         if incomplete:
+            print("\n".join(incomplete))
             raise SystemExit(1)
 
 

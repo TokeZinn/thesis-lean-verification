@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -29,17 +30,14 @@ BLOCK_ID_RE = re.compile(r"(?mi)^\s*Original block id:\s*`?([^`\r\n]+?)`?[.,;:]?
 
 
 def project_lean_files(root: Path) -> list[Path]:
-    ignored = {".git", ".lake", "build", "graph-artifacts", "bridge-data", "audit"}
+    ignored = {".git", ".lake", "shelf", "build", "graph-artifacts", "bridge-data", "audit"}
     # Sort on the POSIX string so Windows (case-insensitive Path ordering) and
     # the Linux CI runner inventory the modules in the same order.
-    return sorted(
-        (
-            path
-            for path in root.rglob("*.lean")
-            if not any(part in ignored for part in path.relative_to(root).parts)
-        ),
-        key=Path.as_posix,
-    )
+    files = []
+    for directory, subdirs, names in os.walk(root):
+        subdirs[:] = [name for name in subdirs if name not in ignored]
+        files.extend(Path(directory) / name for name in names if name.endswith(".lean"))
+    return sorted(files, key=Path.as_posix)
 
 
 def module_name(root: Path, path: Path) -> str:

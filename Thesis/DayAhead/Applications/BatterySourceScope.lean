@@ -2,15 +2,12 @@ import Thesis.DayAhead.Applications.BatteryValuation
 
 /-! # Finite-grid battery selection and interval-domain scaling
 
-The definition `defn:battery-value-functions` permits arbitrary finite state and
-increment grids; the lexicographically first maximiser, the plug-in and realised
-values, and the transition value error are defined here.  The source proof of
+For finite state and increment grids, we define the lexicographically first maximiser,
+its plug-in and realised values, and the transition value error.  The source proof of
 `prop:battery-sublinear-scaling`, which compares prices only at two feasible
 points of each declared interval and assumes no extension of the price function
 to a globally monotone one, now lives on the primary module `BatteryValuation`
-(`cash_scale_le_of_monotoneOn`, `payoff_scale_le_of_monotoneOn`,
-`optimalValue_scale_le_of_monotoneOn`, `sublinear_scaling_of_monotoneOn`); its
-former names are kept here as aliases.
+(`sublinear_scaling`). The fixed-efficiency specialisations are available here as aliases.
 -/
 
 noncomputable section
@@ -111,7 +108,7 @@ theorem realizedValue_eq_cash_sub_throughput {n : ℕ} (G R : Finset ℝ) (η : 
     (a : Schedule n) (hreal : Feasible G R η start stop domain a) :
     realizedValue G R η cost start stop domain P a hreal =
       unpenalizedValue η P a - cost * totalVariation a := by
-  simp only [realizedValue, BatteryValuation.payoff, unpenalizedValue, totalVariation,
+  simp only [realizedValue, BatteryValuation.payoff, payoffWith, unpenalizedValue, totalVariation,
     Finset.sum_sub_distrib, Finset.mul_sum]
 
 def transitionValueError {n : ℕ} (η : Efficiency) (cost : ℝ)
@@ -144,7 +141,7 @@ theorem transitionValueError_eq {n : ℕ} (η : Efficiency) (cost : ℝ)
     transitionValueError η cost realized predicted a =
       ∑ h, -gridEnergy η (a h) *
         (realized h (gridEnergy η (a h)) - predicted h (gridEnergy η (a h))) := by
-  simp only [transitionValueError, BatteryValuation.payoff, ← Finset.sum_sub_distrib]
+  simp only [transitionValueError, BatteryValuation.payoff, payoffWith, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro h _
   ring

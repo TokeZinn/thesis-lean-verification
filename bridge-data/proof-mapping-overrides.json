@@ -1,200 +1,394 @@
 {
-  "schemaVersion": 2,
   "mappings": {
     "lem:helpful-point-process": {
       "step-1": {
-        "textSha256": "e9f933e3b574ad144605c6097f8c83f0fd4f8497edc8000c543e8a2c8adcd597",
         "matches": [
           {
-            "nodeId": "lem:helpful-point-process",
-            "declaration": "helpfulPointProcess_left"
+            "declaration": "helpfulPointProcess_left",
+            "nodeId": "lem:helpful-point-process"
           },
           {
-            "nodeId": "lem:helpful-point-process",
-            "declaration": "helpfulPointProcess_right"
+            "declaration": "helpfulPointProcess_right",
+            "nodeId": "lem:helpful-point-process"
           },
           {
-            "nodeId": "lem:helpful-point-process",
-            "declaration": "nat_le_of_ennreal_nat_le_add_lt_one"
+            "declaration": "nat_le_of_ennreal_nat_le_add_lt_one",
+            "nodeId": "lem:helpful-point-process"
           }
-        ]
+        ],
+        "textSha256": "e9f933e3b574ad144605c6097f8c83f0fd4f8497edc8000c543e8a2c8adcd597"
       },
       "step-2": {
-        "textSha256": "97cb16f40c963faee3283b731c9d2b4f196fa77af5d439a592b649fed436026a",
         "matches": [
           {
-            "nodeId": "lem:helpful-point-process",
-            "declaration": "helpfulPointProcess_totalMass_eq"
+            "declaration": "helpfulPointProcess_totalMass_eq",
+            "nodeId": "lem:helpful-point-process"
           }
-        ]
+        ],
+        "textSha256": "97cb16f40c963faee3283b731c9d2b4f196fa77af5d439a592b649fed436026a"
       }
     },
-    "prop:graph-defines": {
+    "prop:app-isotonic-properties": {
       "step-1": {
-        "textSha256": "3419a012dc050924ab39f3926073374c785b2e04e89a75da9bff16844814cf76",
         "matches": [
           {
-            "nodeId": "prop:graph-defines",
-            "declaration": "graph_equals_function"
+            "declaration": "weighted_quantityFit_existsUnique",
+            "nodeId": "prop:app-isotonic-properties"
           }
-        ]
+        ],
+        "textSha256": "39fe83cc7c477f090a4468de9eae5aa3001b05859bad610610e855f7c8c915ab"
+      },
+      "step-2": {
+        "matches": [
+          {
+            "declaration": "priceFit_eq_clip",
+            "nodeId": "prop:app-isotonic-properties"
+          }
+        ],
+        "textSha256": "4d2ca8d82ba5ee41d4a23a9449cb27576857b39724704b30348a1265ab058639"
+      },
+      "step-3": {
+        "matches": [
+          {
+            "declaration": "decoded_fixed",
+            "nodeId": "prop:app-isotonic-properties"
+          },
+          {
+            "declaration": "decoded_price_loss_le",
+            "nodeId": "prop:app-isotonic-properties"
+          }
+        ],
+        "textSha256": "f196e0cbeced0532a6c1abe440f15e852df2895ea93b09e1b993b5739df55ed7"
+      }
+    },
+    "prop:battery-sublinear-scaling": {
+      "step-1": {
+        "matches": [
+          {
+            "declaration": "sublinear_scaling",
+            "nodeId": "prop:battery-sublinear-scaling"
+          }
+        ],
+        "textSha256": "987ec956b37f7e906d3893e8dadb2b9d06a43c01702564b45f5022c781a5dab7"
+      },
+      "step-2": {
+        "matches": [
+          {
+            "declaration": "sublinear_scaling",
+            "nodeId": "prop:battery-sublinear-scaling"
+          }
+        ],
+        "textSha256": "a3bc568fc793cf15dc0d8e48e544834c58ac149cf860fe9750452cda435522e9"
+      },
+      "step-3": {
+        "matches": [
+          {
+            "declaration": "sublinear_scaling",
+            "nodeId": "prop:battery-sublinear-scaling"
+          }
+        ],
+        "textSha256": "c415cf9905eaecabf0627f780278cb18b6e4ac2692882646e2736232cb21eb06"
       }
     },
     "prop:empty-domain-function": {
       "step-1": {
-        "textSha256": "f16f2db70d753aabe2d65ccbb55414f9dcef3c62344cc27201855cbaea9b8148",
         "matches": [
           {
-            "nodeId": "prop:empty-domain-function",
-            "declaration": "empty_domain_functions_equal"
-          }
-        ]
-      }
-    },
-    "thm:measurable-sorting-exists": {
-      "step-3": {
-        "textSha256": "e0fe09862da2dc1119120ad9a6e18f8149bed49808ab6a55838005a5d6cdfe90",
-        "matches": [
-          {
-            "nodeId": "thm:measurable-partition",
-            "declaration": "measurable_iff_measurable_restrict_partition"
+            "declaration": "empty_is_function",
+            "nodeId": "prop:empty-domain-function"
           },
           {
-            "nodeId": "thm:measurable-sorting-exists",
-            "declaration": "exists_measurableSortingRule_of_borelOrder"
+            "declaration": "empty_domain_functions_equal",
+            "nodeId": "prop:empty-domain-function"
           }
-        ]
+        ],
+        "textSha256": "caae4da8607fed30f7cec8c68517d56bc4ec12b9d78be68950dd9d676074d856"
       }
     },
     "prop:executable-volume-uniform-price": {
       "step-1": {
-        "textSha256": "dc7168e2f035acd370b8a455ab12ddd8a318faec3b2df709738fa6941334e885",
         "matches": [
           {
-            "nodeId": "prop:executable-volume-uniform-price",
-            "declaration": "thresholdVolume_attained"
+            "declaration": "executableVolume_uniformPrice",
+            "nodeId": "prop:executable-volume-uniform-price"
           }
         ],
-        "note": "The thesis observes that the finite book gives only finitely many price-cut volumes. Lean obtains an attaining price directly from a maximizing compatible pair, with a separate zero-volume case."
+        "textSha256": "dc7168e2f035acd370b8a455ab12ddd8a318faec3b2df709738fa6941334e885"
       },
       "step-2": {
-        "textSha256": "136fa48deedbffb42f02ce20af2b6b3c6940183caf55e24346b2c9459311deb9",
         "matches": [
           {
-            "nodeId": "prop:executable-volume-uniform-price",
-            "declaration": "cumulativeVolume_eq_thresholdVolume"
-          },
-          {
-            "nodeId": "prop:executable-volume-uniform-price",
-            "declaration": "thresholdVolume_attained"
+            "declaration": "executableVolume_uniformPrice",
+            "nodeId": "prop:executable-volume-uniform-price"
           }
         ],
-        "note": "Each sorted prefix is bounded by its corresponding price cut. Taking the finite maximum and using an attaining common price gives the first inequality."
+        "textSha256": "136fa48deedbffb42f02ce20af2b6b3c6940183caf55e24346b2c9459311deb9"
       },
       "step-3": {
-        "textSha256": "72aefe27482a82c9df5f57a208ddac6fd7ee4964ab6a15af5c5dc2d3f60657bd",
         "matches": [
           {
-            "nodeId": "prop:executable-volume-uniform-price",
-            "declaration": "arbitrary_threshold_le"
-          },
-          {
-            "nodeId": "prop:executable-volume-uniform-price",
-            "declaration": "cumulativeVolume_eq_thresholdVolume"
+            "declaration": "executableVolume_uniformPrice",
+            "nodeId": "prop:executable-volume-uniform-price"
           }
         ],
-        "note": "For a common price, Lean selects the highest qualifying ask and the lowest qualifying bid. The last qualifying indices realize the two cuts as sorted prefixes. An empty qualifying side contributes zero."
+        "textSha256": "7b6b53c3e75cb8ea0667c5e56a55de054aee1b6e70699cd9d74a071b4faaab1a"
       }
     },
-    "prop:identifier-clearing-properties": {
+    "prop:graph-defines": {
       "step-1": {
-        "textSha256": "bd8a776b22e43dfd2d89ac185373406e63122141a9f81ade9fa27f1a7910ad88",
         "matches": [
           {
-            "nodeId": "prop:identifier-clearing-properties",
-            "declaration": "clearing_properties"
+            "declaration": "graph_equals_function",
+            "nodeId": "prop:graph-defines"
           }
         ],
-        "note": "The final theorem collects measurability on the sorted subtype, preservation of distinct identifiers and commutation with erasure."
-      },
-      "step-2": {
-        "textSha256": "8ee28cff98ee02ad9075dcb16ac25441388f15535adc1bc6edbfe11b1c6e06e0",
+        "textSha256": "3419a012dc050924ab39f3926073374c785b2e04e89a75da9bff16844814cf76"
+      }
+    },
+    "prop:parser-two-level-exactness": {
+      "step-1": {
         "matches": [
           {
-            "nodeId": "prop:identifier-clearing-properties",
-            "declaration": "sorted_tail"
-          },
-          {
-            "nodeId": "prop:identifier-clearing-properties",
-            "declaration": "sorted_changeHead"
+            "declaration": "twoLevelExact",
+            "nodeId": "prop:parser-two-level-exactness"
           }
         ],
-        "note": "Deleting a head leaves a sorted tail. Updating the quantity of a surviving head leaves its priority key unchanged."
-      },
-      "step-3": {
-        "textSha256": "01f8935c8ffd9a614f57f1449168d85c1c2676209da154e35c174b950c1eea24",
-        "matches": [
-          {
-            "nodeId": "prop:identifier-clearing-properties",
-            "declaration": "clearMarket_sorted"
-          }
-        ],
-        "note": "Both sides are sorted after every iterate. Retagging and joining the buy side before the sell side preserves the combined order."
-      },
-      "step-4": {
-        "textSha256": "0852bb8b0078c20e4f1f33d0efcdcb2b72a05157f1348b213915a4d14d81383d",
-        "matches": [
-          {
-            "nodeId": "exmp:identifier-coordinates",
-            "declaration": "identifier_product_edist"
-          }
-        ],
-        "note": "Under the product metric, distance below one forces equal identifiers. The matching code uses the discrete topology on natural numbers."
-      },
-      "step-5": {
-        "textSha256": "c6f6e20d6b025b6ad95bcac51ce1ed3ef4dc10f0538deefe7ff6271f5c068cd6",
-        "matches": [
-          {
-            "nodeId": "prop:identifier-clearing-properties",
-            "declaration": "crossing_closed"
-          },
-          {
-            "nodeId": "prop:identifier-clearing-properties",
-            "declaration": "measurable_step"
-          }
-        ],
-        "note": "Continuous erasure pulls back the closed crossing set. On each pair of length layers the price test and the two strict quantity comparisons select measurable branches."
-      },
-      "step-6": {
-        "textSha256": "f29caa8a2a80f383663b5dadd0af823eccc83f6bec8b4eaea41805b1ddbdc819",
-        "matches": [
-          {
-            "nodeId": "prop:identifier-clearing-properties",
-            "declaration": "measurable_clearMarket"
-          }
-        ],
-        "note": "On each fixed-length layer, Lean composes side separation, the measurable iterate and merging, then pastes the layers."
+        "textSha256": "7be10e14c61f4ad3fa9d5efb52019bf352d3968e25a6110120fb84a4f9ee5f04"
       },
       "step-7": {
-        "textSha256": "fbef5f0f98f4b79de4faf459bfb9a37f1f87ce2dc048b4436a0b5ee7840883a5",
         "matches": [
           {
-            "nodeId": "prop:identifier-clearing-properties",
-            "declaration": "clearMarket_preserves_distinctIdentifiers"
+            "declaration": "terminalValue_le_globalMaximum",
+            "nodeId": "prop:parser-two-level-exactness"
           }
         ],
-        "note": "The surviving identifiers form a sublist of the identifiers present before matching, so distinctness is preserved."
+        "textSha256": "75214c06a13b79f1c55c2251b0f0666444d4005a25865e2cb255e3c473f9a2ef"
+      }
+    },
+    "prop:price-impact-curve-properties": {
+      "step-1": {
+        "matches": [
+          {
+            "declaration": "midpointPrice_properties",
+            "nodeId": "prop:price-impact-curve-properties"
+          }
+        ],
+        "textSha256": "1e17768569b3b7b372726082c4904952f49a59b6c66023207a242a671d79da54"
+      },
+      "step-2": {
+        "matches": [
+          {
+            "declaration": "midpointPrice_properties",
+            "nodeId": "prop:price-impact-curve-properties"
+          }
+        ],
+        "textSha256": "b0b7140c50cf8b5288a949b3f0dbc3c702a1871ad18a4a7f42212990c680ac04"
+      },
+      "step-3": {
+        "matches": [
+          {
+            "declaration": "completedGraph_eq_polygon",
+            "nodeId": "prop:price-impact-curve-properties"
+          }
+        ],
+        "textSha256": "67c34261b3563d543e44c184f2eea96640d7e5dd5e78f88a4a4f380b87b55214"
+      },
+      "step-4": {
+        "matches": [
+          {
+            "declaration": "fiber_nonempty",
+            "nodeId": "prop:price-impact-curve-properties"
+          },
+          {
+            "declaration": "fiber_compact",
+            "nodeId": "prop:price-impact-curve-properties"
+          }
+        ],
+        "textSha256": "2e0e3af7748f772cde745506e961587f7aa45fb9237b94294728525b73df5fc7"
+      },
+      "step-5": {
+        "matches": [
+          {
+            "declaration": "midpointPrice_properties",
+            "nodeId": "prop:price-impact-curve-properties"
+          }
+        ],
+        "textSha256": "cb6346103abdc88719c7629ffe5157667744cd8e12d862383dc6aa35797690fd"
+      },
+      "step-6": {
+        "matches": [
+          {
+            "declaration": "midpointPrice_properties",
+            "nodeId": "prop:price-impact-curve-properties"
+          }
+        ],
+        "textSha256": "a0b2b8bd372bbca3d1fbf2e14d40167bfe5723b8779577ad255de96e2f97befb"
+      },
+      "step-7": {
+        "matches": [
+          {
+            "declaration": "midpointPrice_affine_between_vertices",
+            "nodeId": "prop:price-impact-curve-properties"
+          }
+        ],
+        "textSha256": "ac356beabe82336e613bbdae895e754524e34853e49793dec1abc3ef08ecba62"
       },
       "step-8": {
-        "textSha256": "40da9eed91b5bceb5cd2b31cb214cedef9355bc05ee979943137ad9f6706ce8f",
         "matches": [
           {
-            "nodeId": "prop:identifier-clearing-properties",
-            "declaration": "erase_clearMarket"
+            "declaration": "midpoint_eq_interpolate",
+            "nodeId": "prop:price-impact-curve-properties"
           }
         ],
-        "note": "Lean commutes erasure with side separation, the iterated matching step and reassembly of the market."
+        "textSha256": "0aaf4af45ab1f848e92299d1f7834cfc5a4534ae6bb3b050bf83533e3fb56134"
+      },
+      "step-9": {
+        "matches": [
+          {
+            "declaration": "midpointPrice_affinePartition",
+            "nodeId": "prop:price-impact-curve-properties"
+          }
+        ],
+        "textSha256": "e53c06ba0f4c0934eb769db79a18a23cfb05e3d064944743385e81465ded2008"
+      }
+    },
+    "prop:sided-parametrisation-injective": {
+      "step-1": {
+        "matches": [
+          {
+            "declaration": "sided_equivalences",
+            "nodeId": "prop:sided-parametrisation-injective"
+          }
+        ],
+        "textSha256": "e0d9b59c49e7bcbb099e6302b727c3b81f5a0de11d4a67e05f263f0f508b8380"
+      },
+      "step-2": {
+        "matches": [
+          {
+            "declaration": "normalGraph_eq_of_hilbert_eq",
+            "nodeId": "prop:sided-parametrisation-injective"
+          }
+        ],
+        "textSha256": "174ac6e3c2773df24da2c155f7a86c052b39510ae8b9980eaf2e8688c5313296"
+      },
+      "step-3": {
+        "matches": [
+          {
+            "declaration": "normalGraph_eq_of_hilbert_eq",
+            "nodeId": "prop:sided-parametrisation-injective"
+          }
+        ],
+        "textSha256": "866fe2bf639c5009052bb9e04544a922cf70494912cd9b5f70504afcf1388270"
+      },
+      "step-4": {
+        "matches": [
+          {
+            "declaration": "normalGraph_eq_of_hilbert_eq",
+            "nodeId": "prop:sided-parametrisation-injective"
+          }
+        ],
+        "textSha256": "7432eae3c29bc820fb7a7cfdaf252b2e4a5835ba491f14cff6c6bb93a9c24099"
+      },
+      "step-5": {
+        "matches": [
+          {
+            "declaration": "normalGraph_eq_of_hilbert_eq",
+            "nodeId": "prop:sided-parametrisation-injective"
+          }
+        ],
+        "textSha256": "0332a53a7b95c78b8b348da0f882fbac61451e2c9eb3421f88542815f9c89415"
+      },
+      "step-6": {
+        "matches": [
+          {
+            "declaration": "graphPointwise_injective",
+            "nodeId": "prop:sided-parametrisation-injective"
+          },
+          {
+            "declaration": "graphEncoding_injective",
+            "nodeId": "prop:sided-parametrisation-injective"
+          },
+          {
+            "declaration": "graphEncoding_isometry",
+            "nodeId": "prop:sided-parametrisation-injective"
+          }
+        ],
+        "textSha256": "636770833ad1f0f26d1eca690bd3366b6b022f3bfbd779f3325c8d791555f3f1"
+      }
+    },
+    "thm:grothendieck-vector-space-from-convex-cone": {
+      "step-1": {
+        "matches": [
+          {
+            "declaration": "grothendieckRel_iff_difference_eq",
+            "nodeId": "thm:grothendieck-vector-space-from-convex-cone"
+          },
+          {
+            "declaration": "grothendieckToSpan_injective",
+            "nodeId": "thm:grothendieck-vectorization-is-span"
+          }
+        ],
+        "textSha256": "201d7991fee06840c500cffe32b9070244fd8e35d9e0aaf4d67037cbc82f1b7d"
+      },
+      "step-2": {
+        "matches": [
+          {
+            "declaration": "weakConvex_range_zero_mem",
+            "nodeId": "thm:grothendieck-vector-space-from-convex-cone"
+          },
+          {
+            "declaration": "weakConvex_nonnegative_sum_mem_range",
+            "nodeId": "thm:grothendieck-vectorization-is-span"
+          }
+        ],
+        "textSha256": "c7875e4aeef8aacdecf2c2b10c8993d604362557ed6c81ec075eed911f8c5a7e"
+      },
+      "step-3": {
+        "matches": [
+          {
+            "declaration": "span_mem_positive_negative_split",
+            "nodeId": "thm:grothendieck-vectorization-is-span"
+          },
+          {
+            "declaration": "grothendieckToSpan_surjective",
+            "nodeId": "thm:grothendieck-vectorization-is-span"
+          }
+        ],
+        "textSha256": "08a904b668ac1a9a6a7b081f3505a4a520705dc80e8af0c30ccf6248b137af08"
+      },
+      "step-4": {
+        "matches": [
+          {
+            "declaration": "grothendieckVectorization_additionOfPairRepresentatives",
+            "nodeId": "thm:grothendieck-vector-space-from-convex-cone"
+          },
+          {
+            "declaration": "grothendieckVectorization_scalarMultiplicationOfPairRepresentative_nonnegative",
+            "nodeId": "thm:grothendieck-vector-space-from-convex-cone"
+          },
+          {
+            "declaration": "grothendieckVectorization_scalarMultiplicationOfPairRepresentative_negative",
+            "nodeId": "thm:grothendieck-vector-space-from-convex-cone"
+          }
+        ],
+        "textSha256": "95deb28d6d975e887fe9ec1d9b98e72a72ca81a9d848fd6bdfcb3c52616a1e9f"
+      }
+    },
+    "thm:measurable-sorting-exists": {
+      "step-3": {
+        "matches": [
+          {
+            "declaration": "measurable_iff_measurable_restrict_partition",
+            "nodeId": "thm:measurable-partition"
+          },
+          {
+            "declaration": "exists_measurableSortingRule_of_borelOrder",
+            "nodeId": "thm:measurable-sorting-exists"
+          }
+        ],
+        "textSha256": "e0fe09862da2dc1119120ad9a6e18f8149bed49808ab6a55838005a5d6cdfe90"
       }
     }
-  }
+  },
+  "schemaVersion": 2
 }

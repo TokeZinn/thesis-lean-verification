@@ -100,7 +100,8 @@ theorem polygon_preconnected {n : ℕ} (x : Fin (n + 1) → ℝ) (E : ℝ → �
 def fiber {n : ℕ} (x : Fin (n + 1) → ℝ) (E : ℝ → ℝ) (q : ℝ) : Set ℝ :=
   {p | (p, q) ∈ polygon x E}
 
-/-- Horizontal slices of the actual finite polygon are compact. -/
+/-- Original label: `prop:price-impact-curve-properties`.
+Horizontal slices of the actual finite polygon are compact. -/
 theorem fiber_compact {n : ℕ} (x : Fin (n + 1) → ℝ) (E : ℝ → ℝ) (q : ℝ) :
     IsCompact (fiber x E q) := by
   have hc : IsCompact (polygon x E ∩ {z : ℝ × ℝ | z.2 = q}) :=
@@ -119,7 +120,8 @@ theorem fiber_compact {n : ℕ} (x : Fin (n + 1) → ℝ) (E : ℝ → ℝ) (q :
   rw [he]
   exact hc.image continuous_fst
 
-/-- Connectedness of the polygon and its endpoint volumes give every
+/-- Original label: `prop:price-impact-curve-properties`.
+Connectedness of the polygon and its endpoint volumes give every
 intermediate completed inverse level, exactly the source IVT argument. -/
 theorem fiber_nonempty {n : ℕ} (x : Fin (n + 1) → ℝ) (E : ℝ → ℝ) (q : ℝ)
     (hq : q ∈ Icc (E.leftLim (x 0)) (E.rightLim (x (Fin.last n)))) :
@@ -270,7 +272,8 @@ theorem completedGraph_step (E : ℝ → ℝ) (hE : Monotone E)
       rcases hvertical with ⟨rfl, hq⟩
       exact ⟨⟨hla.trans hab.le, le_rfl⟩, hq⟩
 
-/-- The source's completed monotone graph is exactly its finite polygon. -/
+/-- Original label: `prop:price-impact-curve-properties`.
+The source's completed monotone graph is exactly its finite polygon. -/
 theorem completedGraph_eq_polygon {n : ℕ} (x : Fin (n + 1) → ℝ)
     (hx : StrictMono x) (E : ℝ → ℝ) (hE : Monotone E)
     (hgaps : ∀ j : Fin n, ∃ A B : ℝ,
@@ -349,5 +352,48 @@ theorem actual_levelSet_nonempty {lo hi : ℝ} (m : Book lo hi) (q : ℝ)
   apply fiber_nonempty
   simpa only [MergedPriceNodes.grid_first, MergedPriceNodes.grid_last,
     (actual_endpoint_volumes m).1, (actual_endpoint_volumes m).2] using hq
+
+open CompletedInverse PiecewiseAffinePriceCurves in
+/-- Original label: `prop:price-impact-curve-properties`.
+Horizontal slices of the completed polygon for an arbitrary monotone excess curve
+with affine gaps and constant tails. Prices at the nodes may jump. -/
+theorem midpointPrice_properties {n : ℕ} (x : Fin (n + 1) → ℝ) (hx : StrictMono x)
+    (E : ℝ → ℝ) (hE : Monotone E) (buy sell : ℝ) (hb : 0 ≤ buy) (hs : 0 ≤ sell)
+    (hl : ∀ p < x 0, E p = -buy) (hr : ∀ p, x (Fin.last n) < p → E p = sell)
+    (haff : ∀ j : Fin n, ∃ a b : ℝ, ∀ p ∈ Ioo (x j.castSucc) (x j.succ), E p = a * p + b) :
+    let D := Icc (-buy) sell
+    let J := levelSet (x 0) (x (Fin.last n)) E
+    let P := midpointPrice (x 0) (x (Fin.last n)) E
+    (∀ q ∈ D, (J q).Nonempty ∧ IsCompact (J q) ∧ J q = Icc (sInf (J q)) (sSup (J q))) ∧
+      MapsTo P D (Icc (x 0) (x (Fin.last n))) ∧ MonotoneOn P D ∧ 0 ∈ D := by
+  let lo := x 0
+  let hi := x (Fin.last n)
+  have he (q : ℝ) : levelSet lo hi E q = fiber x E q := by
+    ext p
+    change (p, q) ∈ completedGraph (x 0) (x (Fin.last n)) E ↔ (p, q) ∈ polygon x E
+    rw [completedGraph_eq_polygon x hx E hE haff]
+  have hleft : E.leftLim lo = -buy := by
+    apply leftLim_eq_of_tendsto (neBot_iff.mp inferInstance)
+    apply (tendsto_const_nhds : Tendsto (fun _ : ℝ => -buy) (𝓝[<] lo) (𝓝 (-buy))).congr'
+    filter_upwards [self_mem_nhdsWithin] with p hp
+    exact (hl p hp).symm
+  have hright : E.rightLim hi = sell := by
+    apply rightLim_eq_of_tendsto (neBot_iff.mp inferInstance)
+    apply (tendsto_const_nhds : Tendsto (fun _ : ℝ => sell) (𝓝[>] hi) (𝓝 (sell))).congr'
+    filter_upwards [self_mem_nhdsWithin] with p hp
+    exact (hr p hp).symm
+  have hne (q : ℝ) (hq : q ∈ Icc (-buy) sell) : (levelSet lo hi E q).Nonempty := by
+    rw [he]
+    apply fiber_nonempty
+    simpa only [← hleft, ← hright] using hq
+  have hc (q : ℝ) : IsCompact (levelSet lo hi E q) := by
+    rw [he]; exact fiber_compact x E q
+  refine ⟨fun q hq => ⟨hne q hq, hc q, ?_⟩,
+    fun q hq => (midpointPrice_mem_levelSet lo hi E hE q (hne q hq)).1,
+    midpointPrice_monotoneOn lo hi E hE _ hne, neg_nonpos.mpr hb, hs⟩
+  · ext p
+    exact ⟨fun hp => ⟨csInf_le (hc q).bddBelow hp, le_csSup (hc q).bddAbove hp⟩,
+      fun hp => (levelSet_ordConnected lo hi E hE q).out ((hc q).sInf_mem (hne q hq))
+        ((hc q).sSup_mem (hne q hq)) hp⟩
 
 end Thesis.DayAhead.FinitePricePathSource

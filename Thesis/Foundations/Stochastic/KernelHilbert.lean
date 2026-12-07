@@ -1624,48 +1624,26 @@ def grothendieckRel {X : Type u} {V : Type v}
   weakConvexKernelImage φ hφ p.1 + weakConvexKernelImage φ hφ q.2 =
     weakConvexKernelImage φ hφ q.1 + weakConvexKernelImage φ hφ p.2
 
-/--
-Thesis source:
-`1 - theoretical foundations/5_stochastic_markets.tex`,
-Theorem `thm:grothendieck-vector-space-from-convex-cone`.
+/-- Original label: `thm:grothendieck-vector-space-from-convex-cone`.
+The pair relation is equality under the difference map into the ambient space. -/
+theorem grothendieckRel_iff_difference_eq {X : Type u} {V : Type v}
+    [AddCommGroup V] [Module ℝ V] [Nonempty X]
+    (φ : Operator X V) (hφ : WeaklyConvexOperator X V φ) (p q : GrothendieckPair φ hφ) :
+    grothendieckRel φ hφ p q ↔
+      weakConvexKernelImage φ hφ p.1 - weakConvexKernelImage φ hφ p.2 =
+      weakConvexKernelImage φ hφ q.1 - weakConvexKernelImage φ hφ q.2 :=
+  sub_eq_sub_iff_add_eq_add.symm
 
-Original label: equivalence-relation part of
-`thm:grothendieck-vector-space-from-convex-cone`.
-
-Informal statement: the Grothendieck relation on pairs is an equivalence
-relation.
-
-Lean strategy / thesis relation note: reflexivity and symmetry are the
-manuscript's one-line verifications. Transitivity follows the manuscript's
-cancellative argument: with `(x,z) ~ (x',z')` and `(x',z') ~ (x*,z*)` one
-rearranges `(x + z*) + z' = (x + z') + z* = (x' + z) + z* = z + (x' + z*)
-= z + (x* + z') = (x* + z) + z'` by associativity and commutativity and then
-cancels the common term `z'`. The manuscript establishes that cancellation in
-`X_φ` by applying `Φ` and cancelling in `V`; since the relation is stated here
-through `Φ`, the cancellation is performed directly in `V`
-(`add_right_cancel`). No subtraction of cone elements is used.
--/
+/-- Original label: `thm:grothendieck-vector-space-from-convex-cone`.
+Equality of differences supplies reflexivity, symmetry and transitivity. -/
 theorem grothendieckRel_equivalence {X : Type u} {V : Type v}
     [AddCommGroup V] [Module ℝ V] [Nonempty X]
     (φ : Operator X V) (hφ : WeaklyConvexOperator X V φ) :
     Equivalence (grothendieckRel φ hφ) := by
-  refine ⟨fun _ => rfl, fun {_ _} h => h.symm, ?_⟩
-  intro p q r hpq hqr
-  dsimp [grothendieckRel] at hpq hqr ⊢
-  apply add_right_cancel (b := weakConvexKernelImage φ hφ q.2)
-  calc
-    (weakConvexKernelImage φ hφ p.1 + weakConvexKernelImage φ hφ r.2) +
-        weakConvexKernelImage φ hφ q.2 =
-      (weakConvexKernelImage φ hφ p.1 + weakConvexKernelImage φ hφ q.2) +
-        weakConvexKernelImage φ hφ r.2 := by ac_rfl
-    _ = (weakConvexKernelImage φ hφ q.1 + weakConvexKernelImage φ hφ p.2) +
-        weakConvexKernelImage φ hφ r.2 := by rw [hpq]
-    _ = weakConvexKernelImage φ hφ p.2 +
-        (weakConvexKernelImage φ hφ q.1 + weakConvexKernelImage φ hφ r.2) := by ac_rfl
-    _ = weakConvexKernelImage φ hφ p.2 +
-        (weakConvexKernelImage φ hφ r.1 + weakConvexKernelImage φ hφ q.2) := by rw [hqr]
-    _ = (weakConvexKernelImage φ hφ r.1 + weakConvexKernelImage φ hφ p.2) +
-        weakConvexKernelImage φ hφ q.2 := by ac_rfl
+  let h := grothendieckRel_iff_difference_eq φ hφ
+  exact ⟨fun p => (h p p).mpr rfl,
+    fun {p q} hpq => (h q p).mpr ((h p q).mp hpq).symm,
+    fun {p q r} hpq hqr => (h p r).mpr (((h p q).mp hpq).trans ((h q r).mp hqr))⟩
 
 /--
 Thesis source:
@@ -1792,21 +1770,7 @@ noncomputable def grothendieckToSpan {X : Type u} {V : Type v}
     (by
       intro p q hpq
       apply Subtype.ext
-      calc
-        weakConvexKernelImage φ hφ p.1 - weakConvexKernelImage φ hφ p.2 =
-            (weakConvexKernelImage φ hφ p.1 +
-              weakConvexKernelImage φ hφ q.2) -
-              (weakConvexKernelImage φ hφ p.2 +
-                weakConvexKernelImage φ hφ q.2) := by
-              abel
-        _ = (weakConvexKernelImage φ hφ q.1 +
-              weakConvexKernelImage φ hφ p.2) -
-              (weakConvexKernelImage φ hφ p.2 +
-                weakConvexKernelImage φ hφ q.2) := by
-              rw [hpq]
-        _ = weakConvexKernelImage φ hφ q.1 -
-            weakConvexKernelImage φ hφ q.2 := by
-              abel)
+      exact (grothendieckRel_iff_difference_eq φ hφ p q).mp hpq)
 
 /--
 Thesis source:
@@ -1850,19 +1814,7 @@ theorem grothendieckToSpan_injective {X : Type u} {V : Type v}
   intro p s hps
   apply Quotient.sound
   change grothendieckRel φ hφ p s
-  have hval : weakConvexKernelImage φ hφ p.1 - weakConvexKernelImage φ hφ p.2 =
-      weakConvexKernelImage φ hφ s.1 - weakConvexKernelImage φ hφ s.2 :=
-    congrArg Subtype.val hps
-  calc
-    weakConvexKernelImage φ hφ p.1 + weakConvexKernelImage φ hφ s.2 =
-        (weakConvexKernelImage φ hφ p.1 - weakConvexKernelImage φ hφ p.2) +
-          (weakConvexKernelImage φ hφ p.2 + weakConvexKernelImage φ hφ s.2) := by
-          abel
-    _ = (weakConvexKernelImage φ hφ s.1 - weakConvexKernelImage φ hφ s.2) +
-          (weakConvexKernelImage φ hφ p.2 + weakConvexKernelImage φ hφ s.2) := by
-          rw [hval]
-    _ = weakConvexKernelImage φ hφ s.1 + weakConvexKernelImage φ hφ p.2 := by
-          abel
+  exact (grothendieckRel_iff_difference_eq φ hφ p s).mpr (congrArg Subtype.val hps)
 
 /--
 Thesis source:
@@ -2184,8 +2136,8 @@ typeclasses along that equivalence `T`
 (`grothendieckVectorization_addCommGroup`, `grothendieckVectorization_module`),
 so that `a + b = T⁻¹(T a + T b)` and `α • a = T⁻¹(α T a)` hold by definition
 (second and third clauses). The equivalence itself is established by the
-manuscript's arguments: the relation is an equivalence by the cancellative
-transitivity proof (`grothendieckRel_equivalence`), and `T` is onto the span
+manuscript's arguments: the relation is the kernel equivalence of the pair difference map
+as shown in (`grothendieckRel_equivalence`), and `T` is onto the span
 by the positive/negative coefficient split (`grothendieckToSpan_surjective`).
 The last three clauses are the manuscript's pair-class formulas for the
 transported operations, written with `T⁻¹(T [p] + T [q])` for `[p] + [q]`

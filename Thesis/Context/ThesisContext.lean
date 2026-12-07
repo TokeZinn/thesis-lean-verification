@@ -679,7 +679,7 @@ theorem hausdorffEDistance_ne_top_of_nonempty_finite {X : Type u}
 Thesis source:
 `1 - theoretical foundations/2_chapter_market_representations.tex`.
 
-Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:903:rem:45`
+Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:879:rem:45`
 
 Informal statement: the graph/range of the empty tuple is the empty set.
 
@@ -696,7 +696,7 @@ theorem range_emptyTuple {X : Type u} :
 Thesis source:
 `1 - theoretical foundations/2_chapter_market_representations.tex`.
 
-Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:985:rem:50`
+Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:961:rem:50`
 
 Informal statement: the length stored with a finite permutation is the
 cardinality of its finite domain.
@@ -708,7 +708,7 @@ theorem finitePermutation_domain_card (permutation : FinitePermutations) :
     Fintype.card (Fin permutation.1) = permutation.1 :=
   Fintype.card_fin permutation.1
 
-/-- Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:985:rem:50`
+/-- Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:961:rem:50`
 The source's inclusion of permutations into natural-valued tuples. Adding one
 translates Lean's zero-based indices to the thesis's positive naturals. -/
 def finitePermutationTuple (permutation : FinitePermutations) : Tuple ℕ :=
@@ -735,7 +735,7 @@ theorem finitePermutationTuple_injective : Function.Injective finitePermutationT
 Thesis source:
 `1 - theoretical foundations/2_chapter_market_representations.tex`.
 
-Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:1048:cor:54`
+Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:1024:cor:54`
 
 Informal statement: every partially ordered type admits at least one sorting
 rule on all finite tuples.
@@ -757,7 +757,7 @@ theorem context_sortingRule_exists (X : Type u) [PartialOrder X] :
 Thesis source:
 `1 - theoretical foundations/2_chapter_market_representations.tex`.
 
-Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:1899:rem:95`
+Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:1851:rem:95`
 
 Informal statement: over a total order, any two sorting permutations produce
 the same sorted tuple even if the permutations themselves differ on repeated
@@ -777,7 +777,7 @@ theorem sorting_output_unique_despite_permutation_choice
 Thesis source:
 `1 - theoretical foundations/2_chapter_market_representations.tex`.
 
-Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:1386:rem:65`
+Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:1339:rem:65`
 
 Informal statement: relational composition connects `x` to `z` when some
 intermediate `y` is related to `x` by the first relation and to `z` by the
@@ -805,7 +805,7 @@ def concatList {X : Type u} : List (Tuple X) → Tuple X
 Thesis source:
 `1 - theoretical foundations/2_chapter_market_representations.tex`.
 
-Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:1550:rem:77`
+Original block id: `source:1 - theoretical foundations/2_chapter_market_representations.tex:1503:rem:77`
 
 Informal statement: the three-term concatenation shorthand expands in the
 listed order to `x ⊕ (y ⊕ z)`.
@@ -1177,7 +1177,7 @@ theorem kernelEquivalence_apply {X : Type u} {Y : Type v}
 /--
 Thesis source: `1 - theoretical foundations/5_stochastic_markets.tex`.
 
-Original block id: `source:1 - theoretical foundations/5_stochastic_markets.tex:1296:cor:45`
+Original block id: `source:1 - theoretical foundations/5_stochastic_markets.tex:1049:cor:45`
 
 Informal statement: for a nonempty domain and weakly convex real-vector-space
 operator, the map `T([(x,z)]) = Φ(x) - Φ(z)` is a linear isomorphism from the

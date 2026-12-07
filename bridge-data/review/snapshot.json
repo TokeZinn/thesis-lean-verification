@@ -28,12 +28,12 @@
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "exmp:agent-adm-static",
       "line": 74,
       "previousKey": "exmp:agent-adm-static",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
@@ -46,12 +46,12 @@
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "exmp:agent-adm-dyn",
       "line": 96,
       "previousKey": "exmp:agent-adm-dyn",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
@@ -73,11 +73,11 @@
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:disjoint-partial-order",
       "line": 186,
       "previousKey": "prop:disjoint-partial-order",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
@@ -145,21 +145,21 @@
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "exmp:completing-order-agent-based-static-market",
       "line": 322,
       "previousKey": "exmp:completing-order-agent-based-static-market",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:350:rem:18",
       "line": 350,
       "previousKey": "source:1 - theoretical foundations/2_chapter_market_representations.tex:350:rem:18",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
@@ -172,12 +172,12 @@
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:368:rem:20",
       "line": 368,
       "previousKey": "source:1 - theoretical foundations/2_chapter_market_representations.tex:368:rem:20",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
@@ -208,11 +208,11 @@
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:pasting-lemma-measurable",
       "line": 463,
       "previousKey": "thm:pasting-lemma-measurable",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
@@ -264,7 +264,7 @@
     {
       "change": "unchanged",
       "key": "defn:Hausdorff-distance",
-      "line": 554,
+      "line": 551,
       "previousKey": "defn:Hausdorff-distance",
       "sameProof": true,
       "sameStatement": true,
@@ -273,7 +273,7 @@
     {
       "change": "unchanged",
       "key": "rem:hausdorff-convention",
-      "line": 562,
+      "line": 559,
       "previousKey": "rem:hausdorff-convention",
       "sameProof": true,
       "sameStatement": true,
@@ -282,7 +282,7 @@
     {
       "change": "unchanged",
       "key": "thm:Hausdorff-finite-sets",
-      "line": 575,
+      "line": 572,
       "previousKey": "thm:Hausdorff-finite-sets",
       "sameProof": true,
       "sameStatement": true,
@@ -291,7 +291,7 @@
     {
       "change": "unchanged",
       "key": "rem:hausdorff-infinite-values",
-      "line": 590,
+      "line": 587,
       "previousKey": "rem:hausdorff-infinite-values",
       "sameProof": true,
       "sameStatement": true,
@@ -300,25 +300,25 @@
     {
       "change": "unchanged",
       "key": "rem:unordered-configuration-space",
-      "line": 594,
+      "line": 591,
       "previousKey": "rem:unordered-configuration-space",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:finite-separable",
-      "line": 633,
+      "line": 622,
       "previousKey": "prop:finite-separable",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
       "change": "unchanged",
       "key": "prop:finite-set-cauchy",
-      "line": 671,
+      "line": 653,
       "previousKey": "prop:finite-set-cauchy",
       "sameProof": true,
       "sameStatement": true,
@@ -327,7 +327,7 @@
     {
       "change": "unchanged",
       "key": "defn:uniformly-discrete",
-      "line": 718,
+      "line": 694,
       "previousKey": "defn:uniformly-discrete",
       "sameProof": true,
       "sameStatement": true,
@@ -336,7 +336,7 @@
     {
       "change": "unchanged",
       "key": "prop:uniformly-discrete-complete",
-      "line": 734,
+      "line": 710,
       "previousKey": "prop:uniformly-discrete-complete",
       "sameProof": true,
       "sameStatement": true,
@@ -345,7 +345,7 @@
     {
       "change": "unchanged",
       "key": "prop:finite-hausdorff-uniformly-discrete",
-      "line": 747,
+      "line": 723,
       "previousKey": "prop:finite-hausdorff-uniformly-discrete",
       "sameProof": true,
       "sameStatement": true,
@@ -354,7 +354,7 @@
     {
       "change": "unchanged",
       "key": "prop:finite-hausdorff-uniformly-discrete-iff",
-      "line": 768,
+      "line": 744,
       "previousKey": "prop:finite-hausdorff-uniformly-discrete-iff",
       "sameProof": true,
       "sameStatement": true,
@@ -363,7 +363,7 @@
     {
       "change": "unchanged",
       "key": "defn:labelled-finite-sets",
-      "line": 781,
+      "line": 757,
       "previousKey": "defn:labelled-finite-sets",
       "sameProof": true,
       "sameStatement": true,
@@ -372,7 +372,7 @@
     {
       "change": "unchanged",
       "key": "thm:labelled-properties",
-      "line": 790,
+      "line": 766,
       "previousKey": "thm:labelled-properties",
       "sameProof": true,
       "sameStatement": true,
@@ -381,25 +381,25 @@
     {
       "change": "unchanged",
       "key": "lem:helpful-labelled",
-      "line": 804,
+      "line": 780,
       "previousKey": "lem:helpful-labelled",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:tuple",
-      "line": 896,
+      "line": 872,
       "previousKey": "defn:tuple",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:903:rem:45",
-      "line": 903,
+      "change": "moved",
+      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:879:rem:45",
+      "line": 879,
       "previousKey": "source:1 - theoretical foundations/2_chapter_market_representations.tex:903:rem:45",
       "sameProof": true,
       "sameStatement": true,
@@ -408,7 +408,7 @@
     {
       "change": "unchanged",
       "key": "defn:tuple-length",
-      "line": 907,
+      "line": 883,
       "previousKey": "defn:tuple-length",
       "sameProof": true,
       "sameStatement": true,
@@ -417,7 +417,7 @@
     {
       "change": "unchanged",
       "key": "defn:sorted-tuples",
-      "line": 921,
+      "line": 897,
       "previousKey": "defn:sorted-tuples",
       "sameProof": true,
       "sameStatement": true,
@@ -426,7 +426,7 @@
     {
       "change": "unchanged",
       "key": "prop:totally-ordered-tuple-sorted-iff-monotone",
-      "line": 940,
+      "line": 916,
       "previousKey": "prop:totally-ordered-tuple-sorted-iff-monotone",
       "sameProof": true,
       "sameStatement": true,
@@ -435,16 +435,16 @@
     {
       "change": "unchanged",
       "key": "defn:finite-permutations",
-      "line": 973,
+      "line": 949,
       "previousKey": "defn:finite-permutations",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:985:rem:50",
-      "line": 985,
+      "change": "moved",
+      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:961:rem:50",
+      "line": 961,
       "previousKey": "source:1 - theoretical foundations/2_chapter_market_representations.tex:985:rem:50",
       "sameProof": true,
       "sameStatement": true,
@@ -453,7 +453,7 @@
     {
       "change": "unchanged",
       "key": "defn:sorting-permutations",
-      "line": 995,
+      "line": 971,
       "previousKey": "defn:sorting-permutations",
       "sameProof": true,
       "sameStatement": true,
@@ -462,25 +462,25 @@
     {
       "change": "unchanged",
       "key": "thm:permutation-exists",
-      "line": 1005,
+      "line": 981,
       "previousKey": "thm:permutation-exists",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:sorting-map",
-      "line": 1029,
+      "line": 1005,
       "previousKey": "defn:sorting-map",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1048:cor:54",
-      "line": 1048,
+      "change": "moved",
+      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1024:cor:54",
+      "line": 1024,
       "previousKey": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1048:cor:54",
       "sameProof": true,
       "sameStatement": true,
@@ -489,7 +489,7 @@
     {
       "change": "unchanged",
       "key": "cor:unique-sorting-map-total-order",
-      "line": 1070,
+      "line": 1046,
       "previousKey": "cor:unique-sorting-map-total-order",
       "sameProof": true,
       "sameStatement": true,
@@ -498,7 +498,7 @@
     {
       "change": "unchanged",
       "key": "rem:sorting-permutations-not-unique",
-      "line": 1104,
+      "line": 1080,
       "previousKey": "rem:sorting-permutations-not-unique",
       "sameProof": true,
       "sameStatement": true,
@@ -507,7 +507,7 @@
     {
       "change": "unchanged",
       "key": "prop:graph-injects",
-      "line": 1123,
+      "line": 1097,
       "previousKey": "prop:graph-injects",
       "sameProof": true,
       "sameStatement": true,
@@ -516,7 +516,7 @@
     {
       "change": "unchanged",
       "key": "thm:tuple-space-metrisation",
-      "line": 1131,
+      "line": 1105,
       "previousKey": "thm:tuple-space-metrisation",
       "sameProof": true,
       "sameStatement": true,
@@ -525,7 +525,7 @@
     {
       "change": "unchanged",
       "key": "thm:tuple-space-properties",
-      "line": 1145,
+      "line": 1119,
       "previousKey": "thm:tuple-space-properties",
       "sameProof": true,
       "sameStatement": true,
@@ -534,7 +534,7 @@
     {
       "change": "unchanged",
       "key": "cor:tuple-metrisation",
-      "line": 1292,
+      "line": 1247,
       "previousKey": "cor:tuple-metrisation",
       "sameProof": true,
       "sameStatement": true,
@@ -543,7 +543,7 @@
     {
       "change": "unchanged",
       "key": "prop:truncated-metric-equivalent-topology",
-      "line": 1306,
+      "line": 1261,
       "previousKey": "prop:truncated-metric-equivalent-topology",
       "sameProof": true,
       "sameStatement": true,
@@ -552,7 +552,7 @@
     {
       "change": "unchanged",
       "key": "thm:the-standard-machinery",
-      "line": 1322,
+      "line": 1275,
       "previousKey": "thm:the-standard-machinery",
       "sameProof": true,
       "sameStatement": true,
@@ -561,7 +561,7 @@
     {
       "change": "unchanged",
       "key": "defn:index-comparable",
-      "line": 1369,
+      "line": 1322,
       "previousKey": "defn:index-comparable",
       "sameProof": true,
       "sameStatement": true,
@@ -570,34 +570,34 @@
     {
       "change": "unchanged",
       "key": "defn:reflexive-transitive-closure",
-      "line": 1379,
+      "line": 1332,
       "previousKey": "defn:reflexive-transitive-closure",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1386:rem:65",
-      "line": 1386,
+      "change": "moved",
+      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1339:rem:65",
+      "line": 1339,
       "previousKey": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1386:rem:65",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:transitive-closure-finite",
-      "line": 1396,
+      "line": 1349,
       "previousKey": "prop:transitive-closure-finite",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
       "change": "unchanged",
       "key": "defn:connectivity-relation",
-      "line": 1414,
+      "line": 1367,
       "previousKey": "defn:connectivity-relation",
       "sameProof": true,
       "sameStatement": true,
@@ -606,7 +606,7 @@
     {
       "change": "unchanged",
       "key": "prop:sim-equivalence",
-      "line": 1421,
+      "line": 1374,
       "previousKey": "prop:sim-equivalence",
       "sameProof": true,
       "sameStatement": true,
@@ -615,7 +615,7 @@
     {
       "change": "unchanged",
       "key": "defn:comparability-components",
-      "line": 1434,
+      "line": 1387,
       "previousKey": "defn:comparability-components",
       "sameProof": true,
       "sameStatement": true,
@@ -624,7 +624,7 @@
     {
       "change": "unchanged",
       "key": "prop:components-partition-incomp",
-      "line": 1449,
+      "line": 1402,
       "previousKey": "prop:components-partition-incomp",
       "sameProof": true,
       "sameStatement": true,
@@ -633,7 +633,7 @@
     {
       "change": "unchanged",
       "key": "defn:tau",
-      "line": 1478,
+      "line": 1431,
       "previousKey": "defn:tau",
       "sameProof": true,
       "sameStatement": true,
@@ -642,7 +642,7 @@
     {
       "change": "unchanged",
       "key": "prop:tau-injective",
-      "line": 1485,
+      "line": 1438,
       "previousKey": "prop:tau-injective",
       "sameProof": true,
       "sameStatement": true,
@@ -651,7 +651,7 @@
     {
       "change": "unchanged",
       "key": "cor:components-totally-ordered-by-arrival-index",
-      "line": 1491,
+      "line": 1444,
       "previousKey": "cor:components-totally-ordered-by-arrival-index",
       "sameProof": true,
       "sameStatement": true,
@@ -660,7 +660,7 @@
     {
       "change": "unchanged",
       "key": "lem:labelled-finite-set-natural-projection-injective",
-      "line": 1500,
+      "line": 1453,
       "previousKey": "lem:labelled-finite-set-natural-projection-injective",
       "sameProof": true,
       "sameStatement": true,
@@ -669,7 +669,7 @@
     {
       "change": "unchanged",
       "key": "defn:sorting-finite-sets",
-      "line": 1511,
+      "line": 1464,
       "previousKey": "defn:sorting-finite-sets",
       "sameProof": true,
       "sameStatement": true,
@@ -678,16 +678,16 @@
     {
       "change": "unchanged",
       "key": "defn:minimum-sorting-rule",
-      "line": 1540,
+      "line": 1493,
       "previousKey": "defn:minimum-sorting-rule",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1550:rem:77",
-      "line": 1550,
+      "change": "moved",
+      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1503:rem:77",
+      "line": 1503,
       "previousKey": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1550:rem:77",
       "sameProof": true,
       "sameStatement": true,
@@ -696,25 +696,25 @@
     {
       "change": "unchanged",
       "key": "prop:minimum-sorting-map-is-sorting-map",
-      "line": 1560,
+      "line": 1513,
       "previousKey": "prop:minimum-sorting-map-is-sorting-map",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "cor:minimum-sorting-map-idempotent",
-      "line": 1595,
+      "line": 1548,
       "previousKey": "cor:minimum-sorting-map-idempotent",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
       "change": "unchanged",
       "key": "exmp:sort-discont",
-      "line": 1617,
+      "line": 1570,
       "previousKey": "exmp:sort-discont",
       "sameProof": true,
       "sameStatement": true,
@@ -723,7 +723,7 @@
     {
       "change": "unchanged",
       "key": "thm:measurable-partition",
-      "line": 1651,
+      "line": 1604,
       "previousKey": "thm:measurable-partition",
       "sameProof": true,
       "sameStatement": true,
@@ -732,7 +732,7 @@
     {
       "change": "unchanged",
       "key": "defn:permutation-map",
-      "line": 1677,
+      "line": 1630,
       "previousKey": "defn:permutation-map",
       "sameProof": true,
       "sameStatement": true,
@@ -741,7 +741,7 @@
     {
       "change": "unchanged",
       "key": "prop:permuting-continuous",
-      "line": 1690,
+      "line": 1643,
       "previousKey": "prop:permuting-continuous",
       "sameProof": true,
       "sameStatement": true,
@@ -750,7 +750,7 @@
     {
       "change": "unchanged",
       "key": "prop:permutations-countable",
-      "line": 1725,
+      "line": 1678,
       "previousKey": "prop:permutations-countable",
       "sameProof": true,
       "sameStatement": true,
@@ -759,7 +759,7 @@
     {
       "change": "unchanged",
       "key": "defn:sorting-valid-elements",
-      "line": 1738,
+      "line": 1691,
       "previousKey": "defn:sorting-valid-elements",
       "sameProof": true,
       "sameStatement": true,
@@ -768,7 +768,7 @@
     {
       "change": "unchanged",
       "key": "cor:tuple-space-covered-by-sorting-valid-elements",
-      "line": 1748,
+      "line": 1701,
       "previousKey": "cor:tuple-space-covered-by-sorting-valid-elements",
       "sameProof": true,
       "sameStatement": true,
@@ -777,7 +777,7 @@
     {
       "change": "unchanged",
       "key": "cor:local-continuity-sorting",
-      "line": 1763,
+      "line": 1716,
       "previousKey": "cor:local-continuity-sorting",
       "sameProof": true,
       "sameStatement": true,
@@ -786,34 +786,34 @@
     {
       "change": "unchanged",
       "key": "lem:permutations-inherit-order",
-      "line": 1774,
+      "line": 1727,
       "previousKey": "lem:permutations-inherit-order",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "lem:sorting-valid-first-choice-partition-covers",
-      "line": 1788,
+      "line": 1740,
       "previousKey": "lem:sorting-valid-first-choice-partition-covers",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
       "change": "unchanged",
       "key": "prop:induced-sorting",
-      "line": 1815,
+      "line": 1767,
       "previousKey": "prop:induced-sorting",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1840:rem:91",
-      "line": 1840,
+      "change": "moved",
+      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1792:rem:91",
+      "line": 1792,
       "previousKey": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1840:rem:91",
       "sameProof": true,
       "sameStatement": true,
@@ -822,7 +822,7 @@
     {
       "change": "unchanged",
       "key": "prop:measurable-partition-sorting",
-      "line": 1844,
+      "line": 1796,
       "previousKey": "prop:measurable-partition-sorting",
       "sameProof": true,
       "sameStatement": true,
@@ -831,7 +831,7 @@
     {
       "change": "unchanged",
       "key": "thm:measurable-sorting-exists",
-      "line": 1879,
+      "line": 1831,
       "previousKey": "thm:measurable-sorting-exists",
       "sameProof": true,
       "sameStatement": true,
@@ -840,16 +840,16 @@
     {
       "change": "unchanged",
       "key": "cor:many-measurable-sorting-exists",
-      "line": 1888,
+      "line": 1840,
       "previousKey": "cor:many-measurable-sorting-exists",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/2_chapter_market_representations.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1899:rem:95",
-      "line": 1899,
+      "change": "moved",
+      "key": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1851:rem:95",
+      "line": 1851,
       "previousKey": "source:1 - theoretical foundations/2_chapter_market_representations.tex:1899:rem:95",
       "sameProof": true,
       "sameStatement": true,
@@ -858,7 +858,7 @@
     {
       "change": "unchanged",
       "key": "thm:minimal-sorting-measurable",
-      "line": 1905,
+      "line": 1857,
       "previousKey": "thm:minimal-sorting-measurable",
       "sameProof": true,
       "sameStatement": true,
@@ -1027,30 +1027,30 @@
       "source": "1 - theoretical foundations/3_market_actions.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:analytic-properties-actions",
       "line": 273,
       "previousKey": "thm:analytic-properties-actions",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/3_market_actions.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "cor:sorted-operations-measurable",
       "line": 382,
       "previousKey": "cor:sorted-operations-measurable",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/3_market_actions.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:identifier-cancel-continuous",
       "line": 401,
       "previousKey": "prop:identifier-cancel-continuous",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/3_market_actions.tex"
     },
     {
@@ -1072,20 +1072,20 @@
       "source": "1 - theoretical foundations/3_market_actions.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "cor:action-metrisation",
       "line": 525,
       "previousKey": "cor:action-metrisation",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/3_market_actions.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:application-continuous",
       "line": 561,
       "previousKey": "prop:application-continuous",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/3_market_actions.tex"
     },
@@ -1099,20 +1099,20 @@
       "source": "1 - theoretical foundations/3_market_actions.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:composite-application-continuous",
       "line": 584,
       "previousKey": "thm:composite-application-continuous",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/3_market_actions.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:composition-continuous",
       "line": 23,
       "previousKey": "prop:composition-continuous",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
@@ -1126,12 +1126,12 @@
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:characteristic-functions-tuple",
       "line": 67,
       "previousKey": "prop:characteristic-functions-tuple",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
     {
@@ -1162,12 +1162,12 @@
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:tuple-projection-continuous",
       "line": 128,
       "previousKey": "prop:tuple-projection-continuous",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
     {
@@ -1189,11 +1189,11 @@
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:separation-continuous",
       "line": 221,
       "previousKey": "prop:separation-continuous",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
@@ -1216,11 +1216,11 @@
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:minimal-sorting-measurable",
       "line": 362,
       "previousKey": "prop:minimal-sorting-measurable",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
@@ -1234,7 +1234,7 @@
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
     {
-      "change": "proof",
+      "change": "changed",
       "key": "prop:executable-volume-uniform-price",
       "line": 475,
       "previousKey": "prop:executable-volume-uniform-price",
@@ -1243,11 +1243,11 @@
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:index-measurable",
       "line": 519,
       "previousKey": "thm:index-measurable",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
@@ -1306,11 +1306,11 @@
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "lem:state-functionals-permutation-invariant",
       "line": 809,
       "previousKey": "lem:state-functionals-permutation-invariant",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/4_market_clearing.tex"
     },
@@ -1351,12 +1351,12 @@
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "statement",
+      "change": "unchanged",
       "key": "lem:helpful-point-process",
       "line": 67,
       "previousKey": "lem:helpful-point-process",
       "sameProof": true,
-      "sameStatement": false,
+      "sameStatement": true,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
@@ -1380,7 +1380,7 @@
     {
       "change": "unchanged",
       "key": "defn:permutative-equality",
-      "line": 277,
+      "line": 279,
       "previousKey": "defn:permutative-equality",
       "sameProof": true,
       "sameStatement": true,
@@ -1389,7 +1389,7 @@
     {
       "change": "unchanged",
       "key": "prop:perm-equal-equiv",
-      "line": 285,
+      "line": 287,
       "previousKey": "prop:perm-equal-equiv",
       "sameProof": true,
       "sameStatement": true,
@@ -1398,7 +1398,7 @@
     {
       "change": "unchanged",
       "key": "defn:permuted-tuple-quotient-space",
-      "line": 310,
+      "line": 312,
       "previousKey": "defn:permuted-tuple-quotient-space",
       "sameProof": true,
       "sameStatement": true,
@@ -1407,7 +1407,7 @@
     {
       "change": "unchanged",
       "key": "rem:permuted-tuple-notation",
-      "line": 321,
+      "line": 323,
       "previousKey": "rem:permuted-tuple-notation",
       "sameProof": true,
       "sameStatement": true,
@@ -1416,7 +1416,7 @@
     {
       "change": "unchanged",
       "key": "prop:finite-equivalence-classes",
-      "line": 325,
+      "line": 327,
       "previousKey": "prop:finite-equivalence-classes",
       "sameProof": true,
       "sameStatement": true,
@@ -1425,7 +1425,7 @@
     {
       "change": "unchanged",
       "key": "defn:permuted-tuple-hausdorff-distance",
-      "line": 356,
+      "line": 358,
       "previousKey": "defn:permuted-tuple-hausdorff-distance",
       "sameProof": true,
       "sameStatement": true,
@@ -1434,7 +1434,7 @@
     {
       "change": "unchanged",
       "key": "thm:permuted-tuple-hausdorff-metric-complete-separable",
-      "line": 373,
+      "line": 375,
       "previousKey": "thm:permuted-tuple-hausdorff-metric-complete-separable",
       "sameProof": true,
       "sameStatement": true,
@@ -1443,7 +1443,7 @@
     {
       "change": "unchanged",
       "key": "defn:tuple-induced-integer-valued-measure",
-      "line": 444,
+      "line": 448,
       "previousKey": "defn:tuple-induced-integer-valued-measure",
       "sameProof": true,
       "sameStatement": true,
@@ -1452,7 +1452,7 @@
     {
       "change": "unchanged",
       "key": "prop:tuple-induced-measure-continuous",
-      "line": 478,
+      "line": 482,
       "previousKey": "prop:tuple-induced-measure-continuous",
       "sameProof": true,
       "sameStatement": true,
@@ -1461,7 +1461,7 @@
     {
       "change": "unchanged",
       "key": "prop:tuple-measure-surjective",
-      "line": 521,
+      "line": 525,
       "previousKey": "prop:tuple-measure-surjective",
       "sameProof": true,
       "sameStatement": true,
@@ -1470,7 +1470,7 @@
     {
       "change": "unchanged",
       "key": "cor:tuple-induced-measure-permutation-invariant",
-      "line": 548,
+      "line": 552,
       "previousKey": "cor:tuple-induced-measure-permutation-invariant",
       "sameProof": true,
       "sameStatement": true,
@@ -1479,34 +1479,34 @@
     {
       "change": "unchanged",
       "key": "prop:permuted-tuple-measure-map-bijective",
-      "line": 565,
+      "line": 569,
       "previousKey": "prop:permuted-tuple-measure-map-bijective",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:permuted-tuple-measure-continuous",
-      "line": 602,
+      "line": 606,
       "previousKey": "prop:permuted-tuple-measure-continuous",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:inverse-permuted-tuple-measure-continuous",
-      "line": 628,
+      "line": 632,
       "previousKey": "prop:inverse-permuted-tuple-measure-continuous",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
       "change": "unchanged",
       "key": "thm:integer-measures-tuples-homeomorphic",
-      "line": 704,
+      "line": 708,
       "previousKey": "thm:integer-measures-tuples-homeomorphic",
       "sameProof": true,
       "sameStatement": true,
@@ -1515,7 +1515,7 @@
     {
       "change": "unchanged",
       "key": "lem:measurable-enumeration",
-      "line": 715,
+      "line": 719,
       "previousKey": "lem:measurable-enumeration",
       "sameProof": true,
       "sameStatement": true,
@@ -1524,7 +1524,7 @@
     {
       "change": "unchanged",
       "key": "rem:measurable-enumeration-adaptation",
-      "line": 718,
+      "line": 722,
       "previousKey": "rem:measurable-enumeration-adaptation",
       "sameProof": true,
       "sameStatement": true,
@@ -1533,7 +1533,7 @@
     {
       "change": "unchanged",
       "key": "thm:point-process-tuple",
-      "line": 724,
+      "line": 728,
       "previousKey": "thm:point-process-tuple",
       "sameProof": true,
       "sameStatement": true,
@@ -1542,7 +1542,7 @@
     {
       "change": "unchanged",
       "key": "defn:functional-and-operator",
-      "line": 795,
+      "line": 799,
       "previousKey": "defn:functional-and-operator",
       "sameProof": true,
       "sameStatement": true,
@@ -1551,7 +1551,7 @@
     {
       "change": "unchanged",
       "key": "defn:weak-linear-operator",
-      "line": 801,
+      "line": 805,
       "previousKey": "defn:weak-linear-operator",
       "sameProof": true,
       "sameStatement": true,
@@ -1560,7 +1560,7 @@
     {
       "change": "unchanged",
       "key": "defn:convex-cone",
-      "line": 840,
+      "line": 844,
       "previousKey": "defn:convex-cone",
       "sameProof": true,
       "sameStatement": true,
@@ -1569,7 +1569,7 @@
     {
       "change": "unchanged",
       "key": "defn:weakly-convex-operator",
-      "line": 847,
+      "line": 851,
       "previousKey": "defn:weakly-convex-operator",
       "sameProof": true,
       "sameStatement": true,
@@ -1578,7 +1578,7 @@
     {
       "change": "unchanged",
       "key": "prop:phi-subspace",
-      "line": 854,
+      "line": 858,
       "previousKey": "prop:phi-subspace",
       "sameProof": true,
       "sameStatement": true,
@@ -1587,7 +1587,7 @@
     {
       "change": "unchanged",
       "key": "prop:phi-extends",
-      "line": 858,
+      "line": 862,
       "previousKey": "prop:phi-extends",
       "sameProof": true,
       "sameStatement": true,
@@ -1596,7 +1596,7 @@
     {
       "change": "unchanged",
       "key": "defn:function-kernel-quotient-space",
-      "line": 866,
+      "line": 870,
       "previousKey": "defn:function-kernel-quotient-space",
       "sameProof": true,
       "sameStatement": true,
@@ -1605,7 +1605,7 @@
     {
       "change": "unchanged",
       "key": "rem:kernel-quotient-terminology",
-      "line": 873,
+      "line": 877,
       "previousKey": "rem:kernel-quotient-terminology",
       "sameProof": true,
       "sameStatement": true,
@@ -1614,7 +1614,7 @@
     {
       "change": "unchanged",
       "key": "prop:function-kernel-quotient-injective-extension",
-      "line": 877,
+      "line": 881,
       "previousKey": "prop:function-kernel-quotient-injective-extension",
       "sameProof": true,
       "sameStatement": true,
@@ -1623,25 +1623,25 @@
     {
       "change": "unchanged",
       "key": "thm:weak-linear-transport-vector-space-structure",
-      "line": 890,
+      "line": 894,
       "previousKey": "thm:weak-linear-transport-vector-space-structure",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "cor:weak-convex-transport-convex-cone-structure",
-      "line": 904,
+      "line": 908,
       "previousKey": "cor:weak-convex-transport-convex-cone-structure",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
       "change": "unchanged",
       "key": "prop:weak-linear-kernel-inner-product-space",
-      "line": 916,
+      "line": 920,
       "previousKey": "prop:weak-linear-kernel-inner-product-space",
       "sameProof": true,
       "sameStatement": true,
@@ -1650,70 +1650,70 @@
     {
       "change": "unchanged",
       "key": "defn:inner-product-kernel-space",
-      "line": 931,
+      "line": 935,
       "previousKey": "defn:inner-product-kernel-space",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:kernel-space-hilbert-iff-image-closed",
-      "line": 939,
+      "line": 943,
       "previousKey": "prop:kernel-space-hilbert-iff-image-closed",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "cor:bijective-weak-linear-transport-hilbert-structure",
-      "line": 946,
+      "line": 950,
       "previousKey": "cor:bijective-weak-linear-transport-hilbert-structure",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:kernel-space-separable",
-      "line": 950,
+      "line": 954,
       "previousKey": "prop:kernel-space-separable",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:completed-kernel-space",
-      "line": 963,
+      "line": 967,
       "previousKey": "defn:completed-kernel-space",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
       "change": "unchanged",
       "key": "thm:closed-convex-cone-closure-projection",
-      "line": 973,
+      "line": 977,
       "previousKey": "thm:closed-convex-cone-closure-projection",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:grothendieck-vector-space-from-convex-cone",
-      "line": 991,
+      "line": 995,
       "previousKey": "thm:grothendieck-vector-space-from-convex-cone",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:1 - theoretical foundations/5_stochastic_markets.tex:1296:cor:45",
-      "line": 1296,
+      "change": "moved",
+      "key": "source:1 - theoretical foundations/5_stochastic_markets.tex:1049:cor:45",
+      "line": 1049,
       "previousKey": "source:1 - theoretical foundations/5_stochastic_markets.tex:1296:cor:45",
       "sameProof": true,
       "sameStatement": true,
@@ -1722,244 +1722,289 @@
     {
       "change": "unchanged",
       "key": "cor:grothendieck-vectorization-inner-product-space",
-      "line": 1309,
+      "line": 1062,
       "previousKey": "cor:grothendieck-vectorization-inner-product-space",
       "sameProof": true,
       "sameStatement": true,
       "source": "1 - theoretical foundations/5_stochastic_markets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:supply-and-demand-curves",
-      "line": 41,
+      "line": 54,
       "previousKey": "defn:supply-and-demand-curves",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:excess-supply-and-completed-graph",
-      "line": 59,
+      "line": 74,
       "previousKey": "defn:excess-supply-and-completed-graph",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:crossing-price-and-equilibrium-operator",
-      "line": 74,
+      "line": 89,
       "previousKey": "defn:crossing-price-and-equilibrium-operator",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "new",
+      "key": "source:2 - day-ahead/2_clearing_operator_price_curves.tex:101:rem:4",
+      "line": 101,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
+    },
+    {
+      "change": "changed",
       "key": "defn:positively-matched-state-space-and-price-impact-curve",
-      "line": 94,
+      "line": 106,
       "previousKey": "defn:positively-matched-state-space-and-price-impact-curve",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:price-impact-curve-properties",
-      "line": 108,
+      "line": 119,
       "previousKey": "prop:price-impact-curve-properties",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:space-of-price-curves",
-      "line": 141,
+      "line": 157,
       "previousKey": "defn:space-of-price-curves",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:admissible-price-curve-parametrisation",
-      "line": 169,
+      "line": 170,
       "previousKey": "defn:admissible-price-curve-parametrisation",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:linear-parametrisation-operator",
-      "line": 199,
+      "line": 196,
       "previousKey": "defn:linear-parametrisation-operator",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:linear-parametrisation-convex",
-      "line": 217,
+      "line": 212,
       "previousKey": "prop:linear-parametrisation-convex",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:sided-essential-decomposition",
-      "line": 272,
+      "line": 271,
       "previousKey": "defn:sided-essential-decomposition",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:parametrisation-operator",
-      "line": 318,
+      "line": 291,
       "previousKey": "defn:parametrisation-operator",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "new",
+      "key": "prop:sided-parametrisation-injective",
+      "line": 300,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
+    },
+    {
+      "change": "new",
+      "key": "source:2 - day-ahead/2_clearing_operator_price_curves.tex:320:rem:14",
+      "line": 320,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
+    },
+    {
+      "change": "changed",
       "key": "defn:graph-tracing-pairs",
-      "line": 340,
+      "line": 325,
       "previousKey": "defn:graph-tracing-pairs",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:admissible-parametrisations-cone",
-      "line": 351,
+      "line": 337,
       "previousKey": "prop:admissible-parametrisations-cone",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "exmp:sided-average-not-canonical",
-      "line": 385,
+      "line": 373,
       "previousKey": "exmp:sided-average-not-canonical",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:pl-encoding-measurable",
-      "line": 481,
+      "line": 447,
       "previousKey": "prop:pl-encoding-measurable",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
     },
     {
-      "change": "unchanged",
+      "change": "new",
+      "key": "source:2 - day-ahead/2_clearing_operator_price_curves.tex:452:rem:19",
+      "line": 452,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "2 - day-ahead/2_clearing_operator_price_curves.tex"
+    },
+    {
+      "change": "changed",
       "key": "thm:conditional-expect-Hilbert",
-      "line": 132,
+      "line": 116,
       "previousKey": "thm:conditional-expect-Hilbert",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "2 - day-ahead/3_functional_data_analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "new",
+      "key": "source:2 - day-ahead/3_functional_data_analysis.tex:142:rem:2",
+      "line": 142,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "2 - day-ahead/3_functional_data_analysis.tex"
+    },
+    {
+      "change": "changed",
+      "key": "thm:scores-sigma-algebra",
+      "line": 147,
+      "previousKey": "thm:scores-sigma-algebra",
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "2 - day-ahead/3_functional_data_analysis.tex"
+    },
+    {
+      "change": "changed",
       "key": "thm:regression-theorem",
-      "line": 174,
+      "line": 161,
       "previousKey": "thm:regression-theorem",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/3_functional_data_analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "new",
+      "key": "source:2 - day-ahead/3_functional_data_analysis.tex:174:rem:5",
+      "line": 174,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "2 - day-ahead/3_functional_data_analysis.tex"
+    },
+    {
+      "change": "changed",
       "key": "defn:weak-stationarity",
-      "line": 208,
+      "line": 203,
       "previousKey": "defn:weak-stationarity",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/3_functional_data_analysis.tex"
     },
     {
-      "change": "unchanged",
-      "key": "prop:weak-stationarity",
-      "line": 220,
-      "previousKey": "prop:weak-stationarity",
-      "sameProof": true,
-      "sameStatement": true,
-      "source": "2 - day-ahead/3_functional_data_analysis.tex"
-    },
-    {
-      "change": "unchanged",
-      "key": "thm:scores-sigma-algebra",
-      "line": 287,
-      "previousKey": "thm:scores-sigma-algebra",
-      "sameProof": true,
-      "sameStatement": true,
-      "source": "2 - day-ahead/3_functional_data_analysis.tex"
-    },
-    {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:rolling-coordinate-scales",
-      "line": 187,
+      "line": 197,
       "previousKey": "defn:rolling-coordinate-scales",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/4_price_curve_analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "new",
+      "key": "defn:rectangular-simple-function",
+      "line": 39,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "2 - day-ahead/5_forecasting_impact.tex"
+    },
+    {
+      "change": "new",
+      "key": "defn:regression-tree-class",
+      "line": 149,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "2 - day-ahead/5_forecasting_impact.tex"
+    },
+    {
+      "change": "changed",
       "key": "defn:cell-impurity-split",
-      "line": 156,
+      "line": 164,
       "previousKey": "defn:cell-impurity-split",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "2 - day-ahead/5_forecasting_impact.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:gram-split-gain-bound",
-      "line": 236,
+      "line": 242,
       "previousKey": "prop:gram-split-gain-bound",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "2 - day-ahead/5_forecasting_impact.tex"
     },
     {
-      "change": "unchanged",
-      "key": "defn:battery-schedule-set",
-      "line": 249,
-      "previousKey": "defn:battery-schedule-set",
-      "sameProof": true,
-      "sameStatement": true,
-      "source": "2 - day-ahead/6_applications.tex"
-    },
-    {
-      "change": "unchanged",
-      "key": "defn:battery-value-functions",
-      "line": 280,
-      "previousKey": "defn:battery-value-functions",
-      "sameProof": true,
-      "sameStatement": true,
-      "source": "2 - day-ahead/6_applications.tex"
-    },
-    {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:battery-sublinear-scaling",
-      "line": 381,
+      "line": 293,
       "previousKey": "prop:battery-sublinear-scaling",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "2 - day-ahead/6_applications.tex"
     },
     {
@@ -1972,29 +2017,29 @@
       "source": "3 - intraday/2_lobs_and_tuples.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:best-price-and-tradeprice",
       "line": 108,
       "previousKey": "defn:best-price-and-tradeprice",
-      "sameProof": true,
-      "sameStatement": true,
-      "source": "3 - intraday/2_lobs_and_tuples.tex"
-    },
-    {
-      "change": "statement",
-      "key": "defn:single-stage-clearing-map",
-      "line": 140,
-      "previousKey": "defn:single-stage-clearing-map",
       "sameProof": true,
       "sameStatement": false,
       "source": "3 - intraday/2_lobs_and_tuples.tex"
     },
     {
       "change": "unchanged",
+      "key": "defn:single-stage-clearing-map",
+      "line": 140,
+      "previousKey": "defn:single-stage-clearing-map",
+      "sameProof": true,
+      "sameStatement": true,
+      "source": "3 - intraday/2_lobs_and_tuples.tex"
+    },
+    {
+      "change": "changed",
       "key": "prop:single-stage-execution",
       "line": 170,
       "previousKey": "prop:single-stage-execution",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "3 - intraday/2_lobs_and_tuples.tex"
     },
@@ -2026,147 +2071,138 @@
       "source": "3 - intraday/2_lobs_and_tuples.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:clearing-measurable",
       "line": 268,
       "previousKey": "thm:clearing-measurable",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "3 - intraday/2_lobs_and_tuples.tex"
     },
     {
-      "change": "statement",
-      "key": "defn:identifier-clearing-operator",
-      "line": 299,
-      "previousKey": "defn:identifier-clearing-operator",
+      "change": "new",
+      "key": "source:3 - intraday/2_lobs_and_tuples.tex:296:rem:9",
+      "line": 296,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "3 - intraday/2_lobs_and_tuples.tex"
+    },
+    {
+      "change": "changed",
+      "key": "defn:visible-order-book",
+      "line": 302,
+      "previousKey": "defn:visible-order-book",
       "sameProof": true,
       "sameStatement": false,
       "source": "3 - intraday/2_lobs_and_tuples.tex"
     },
     {
-      "change": "unchanged",
-      "key": "prop:identifier-clearing-properties",
-      "line": 370,
-      "previousKey": "prop:identifier-clearing-properties",
-      "sameProof": true,
-      "sameStatement": true,
-      "source": "3 - intraday/2_lobs_and_tuples.tex"
-    },
-    {
-      "change": "unchanged",
-      "key": "defn:visible-order-book",
-      "line": 395,
-      "previousKey": "defn:visible-order-book",
-      "sameProof": true,
-      "sameStatement": true,
-      "source": "3 - intraday/2_lobs_and_tuples.tex"
-    },
-    {
-      "change": "statement",
+      "change": "changed",
       "key": "defn:depth-restricted-step",
-      "line": 413,
+      "line": 320,
       "previousKey": "defn:depth-restricted-step",
       "sameProof": true,
       "sameStatement": false,
       "source": "3 - intraday/2_lobs_and_tuples.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:order-book-path-point-process",
       "line": 9,
       "previousKey": "defn:order-book-path-point-process",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "3 - intraday/3_inference_for_point_processes.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:block-bootstrap",
       "line": 31,
       "previousKey": "defn:block-bootstrap",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "3 - intraday/3_inference_for_point_processes.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:ensemble-mid-rank-coverage",
-      "line": 160,
+      "line": 159,
       "previousKey": "defn:ensemble-mid-rank-coverage",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "3 - intraday/3_inference_for_point_processes.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:midrank-coverage-expectations",
-      "line": 179,
+      "line": 178,
       "previousKey": "prop:midrank-coverage-expectations",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "3 - intraday/3_inference_for_point_processes.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:parser-inner-outer-programs",
-      "line": 342,
+      "line": 343,
       "previousKey": "defn:parser-inner-outer-programs",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "3 - intraday/4_simulation_of_the_lob.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:parser-two-level-exactness",
-      "line": 375,
+      "line": 372,
       "previousKey": "prop:parser-two-level-exactness",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "3 - intraday/4_simulation_of_the_lob.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:aa-retrieval-policy",
-      "line": 609,
+      "line": 612,
       "previousKey": "defn:aa-retrieval-policy",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "3 - intraday/4_simulation_of_the_lob.tex"
     },
     {
       "change": "unchanged",
       "key": "defn:aa-training-energy-score",
-      "line": 645,
+      "line": 648,
       "previousKey": "defn:aa-training-energy-score",
       "sameProof": true,
       "sameStatement": true,
       "source": "3 - intraday/4_simulation_of_the_lob.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:se-mandate",
       "line": 15,
       "previousKey": "defn:se-mandate",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "3 - intraday/5_applications.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:mandate-martingale",
       "line": 26,
       "previousKey": "prop:mandate-martingale",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "3 - intraday/5_applications.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:fixed-grid-representative",
       "line": 12,
       "previousKey": "defn:fixed-grid-representative",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/day-ahead-numerical-implementation.tex"
     },
     {
@@ -2179,75 +2215,75 @@
       "source": "A - appendices/day-ahead-numerical-implementation.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:app-isotonic-properties",
       "line": 47,
       "previousKey": "prop:app-isotonic-properties",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "A - appendices/day-ahead-numerical-implementation.tex"
     },
     {
       "change": "unchanged",
       "key": "defn:numerical-inner-product",
-      "line": 80,
+      "line": 97,
       "previousKey": "defn:numerical-inner-product",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/day-ahead-numerical-implementation.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:app-numerical-inner-product-exact",
-      "line": 91,
+      "line": 108,
       "previousKey": "prop:app-numerical-inner-product-exact",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/day-ahead-numerical-implementation.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "axiom:existence",
       "line": 11,
       "previousKey": "axiom:existence",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "axiom:extensionality",
       "line": 18,
       "previousKey": "axiom:extensionality",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "axiom:foundation",
       "line": 25,
       "previousKey": "axiom:foundation",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:subset",
       "line": 32,
       "previousKey": "defn:subset",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "axiom:scheme-of-comprehension",
       "line": 44,
       "previousKey": "axiom:scheme-of-comprehension",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
@@ -2260,93 +2296,93 @@
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:empty-set",
       "line": 62,
       "previousKey": "defn:empty-set",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:no-universal-set",
       "line": 66,
       "previousKey": "thm:no-universal-set",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "axiom:pairing",
       "line": 83,
       "previousKey": "axiom:pairing",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "axiom:union",
       "line": 90,
       "previousKey": "axiom:union",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
-      "key": "axiom:power-set",
-      "line": 101,
-      "previousKey": "axiom:power-set",
-      "sameProof": true,
-      "sameStatement": true,
-      "source": "A - appendices/sets.tex"
-    },
-    {
-      "change": "unchanged",
-      "key": "defn:power-set",
-      "line": 107,
-      "previousKey": "defn:power-set",
-      "sameProof": true,
-      "sameStatement": true,
-      "source": "A - appendices/sets.tex"
-    },
-    {
-      "change": "unchanged",
+      "change": "changed",
       "key": "axiom:replacement",
-      "line": 115,
+      "line": 101,
       "previousKey": "axiom:replacement",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "axiom:infinity",
-      "line": 122,
+      "line": 108,
       "previousKey": "axiom:infinity",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
+      "key": "axiom:power-set",
+      "line": 115,
+      "previousKey": "axiom:power-set",
+      "sameProof": true,
+      "sameStatement": false,
+      "source": "A - appendices/sets.tex"
+    },
+    {
+      "change": "changed",
+      "key": "defn:power-set",
+      "line": 121,
+      "previousKey": "defn:power-set",
+      "sameProof": true,
+      "sameStatement": false,
+      "source": "A - appendices/sets.tex"
+    },
+    {
+      "change": "changed",
       "key": "defn:product-space",
       "line": 132,
       "previousKey": "defn:product-space",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:relation",
       "line": 142,
       "previousKey": "defn:relation",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
@@ -2368,12 +2404,12 @@
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:function",
       "line": 175,
       "previousKey": "defn:function",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
@@ -2395,27 +2431,27 @@
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:empty-domain-function",
       "line": 194,
       "previousKey": "prop:empty-domain-function",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:bijection",
-      "line": 205,
+      "line": 201,
       "previousKey": "defn:bijection",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
       "change": "unchanged",
       "key": "rem:bijection-not-homeomorphism",
-      "line": 217,
+      "line": 213,
       "previousKey": "rem:bijection-not-homeomorphism",
       "sameProof": true,
       "sameStatement": true,
@@ -2424,307 +2460,307 @@
     {
       "change": "unchanged",
       "key": "defn:arbitrary-product-space",
-      "line": 221,
+      "line": 217,
       "previousKey": "defn:arbitrary-product-space",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:binary-product-space",
-      "line": 229,
+      "line": 225,
       "previousKey": "prop:binary-product-space",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "axiom:choice",
-      "line": 241,
+      "line": 237,
       "previousKey": "axiom:choice",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:ordered-sets",
-      "line": 248,
+      "line": 244,
       "previousKey": "defn:ordered-sets",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:well-ordering",
-      "line": 271,
+      "line": 267,
       "previousKey": "thm:well-ordering",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:zorns-lemma",
-      "line": 274,
+      "line": 271,
       "previousKey": "thm:zorns-lemma",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:induction",
-      "line": 288,
+      "line": 285,
       "previousKey": "prop:induction",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:recursion",
-      "line": 295,
+      "line": 292,
       "previousKey": "thm:recursion",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:cardinality",
-      "line": 305,
+      "line": 302,
       "previousKey": "defn:cardinality",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:cantor-schroeder-bernstein",
-      "line": 314,
+      "line": 311,
       "previousKey": "thm:cantor-schroeder-bernstein",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:sequence",
-      "line": 320,
+      "line": 317,
       "previousKey": "defn:sequence",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/sets.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:monoid",
       "line": 6,
       "previousKey": "defn:monoid",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:abelian-monoid",
       "line": 16,
       "previousKey": "defn:abelian-monoid",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:cancellation-property",
       "line": 25,
       "previousKey": "defn:cancellation-property",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:abelian-group",
       "line": 38,
       "previousKey": "defn:abelian-group",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:grothendieck-relation",
       "line": 48,
       "previousKey": "prop:grothendieck-relation",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:grothendieck-group",
       "line": 68,
       "previousKey": "defn:grothendieck-group",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:grothendieck-universal",
       "line": 76,
       "previousKey": "prop:grothendieck-universal",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "rem:group-completion-scope",
       "line": 94,
       "previousKey": "rem:group-completion-scope",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:field",
       "line": 100,
       "previousKey": "defn:field",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:real-vector-space",
       "line": 110,
       "previousKey": "defn:real-vector-space",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:vector-space-extension",
       "line": 124,
       "previousKey": "prop:vector-space-extension",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "A - appendices/algebra.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:A - appendices/analysis.tex:9:defn:1",
       "line": 9,
       "previousKey": "source:A - appendices/analysis.tex:9:defn:1",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:A - appendices/analysis.tex:20:defn:2",
       "line": 20,
       "previousKey": "source:A - appendices/analysis.tex:20:defn:2",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:A - appendices/analysis.tex:29:prop:3",
       "line": 29,
       "previousKey": "source:A - appendices/analysis.tex:29:prop:3",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:topology-base",
       "line": 53,
       "previousKey": "prop:topology-base",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:A - appendices/analysis.tex:64:defn:5",
       "line": 64,
       "previousKey": "source:A - appendices/analysis.tex:64:defn:5",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:Hausdorff",
       "line": 74,
       "previousKey": "defn:Hausdorff",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:second-countable",
       "line": 89,
       "previousKey": "defn:second-countable",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:A - appendices/analysis.tex:96:defn:8",
       "line": 96,
       "previousKey": "source:A - appendices/analysis.tex:96:defn:8",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:A - appendices/analysis.tex:104:defn:9",
       "line": 104,
       "previousKey": "source:A - appendices/analysis.tex:104:defn:9",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:A - appendices/analysis.tex:113:defn:10",
       "line": 113,
       "previousKey": "source:A - appendices/analysis.tex:113:defn:10",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:metric",
       "line": 121,
       "previousKey": "defn:metric",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "rem:extended-metric-convention",
       "line": 132,
       "previousKey": "rem:extended-metric-convention",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
@@ -2773,12 +2809,12 @@
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:hausdorff-distance",
       "line": 246,
       "previousKey": "prop:hausdorff-distance",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
@@ -2791,21 +2827,21 @@
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:pseudometric-quotient",
       "line": 278,
       "previousKey": "prop:pseudometric-quotient",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:Cauchy-sequence",
       "line": 295,
       "previousKey": "defn:Cauchy-sequence",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
@@ -2836,12 +2872,12 @@
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "source:A - appendices/analysis.tex:327:defn:25",
       "line": 327,
       "previousKey": "source:A - appendices/analysis.tex:327:defn:25",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
@@ -2863,12 +2899,12 @@
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:standard-borel-space",
       "line": 342,
       "previousKey": "defn:standard-borel-space",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
@@ -2881,12 +2917,12 @@
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:finite-metric-products",
       "line": 355,
       "previousKey": "prop:finite-metric-products",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
@@ -2935,45 +2971,45 @@
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "lem:regular-paths-bounded-borel",
-      "line": 448,
+      "line": 449,
       "previousKey": "lem:regular-paths-bounded-borel",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:A - appendices/analysis.tex:478:defn:37",
-      "line": 478,
+      "change": "moved",
+      "key": "source:A - appendices/analysis.tex:483:defn:37",
+      "line": 483,
       "previousKey": "source:A - appendices/analysis.tex:478:defn:37",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:skorokhod-metric",
-      "line": 493,
+      "line": 498,
       "previousKey": "prop:skorokhod-metric",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:A - appendices/analysis.tex:504:prop:39",
-      "line": 504,
+      "change": "changed",
+      "key": "source:A - appendices/analysis.tex:509:prop:39",
+      "line": 509,
       "previousKey": "source:A - appendices/analysis.tex:504:prop:39",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/analysis.tex"
     },
     {
       "change": "unchanged",
       "key": "defn:norm",
-      "line": 7,
+      "line": 8,
       "previousKey": "defn:norm",
       "sameProof": true,
       "sameStatement": true,
@@ -2982,25 +3018,25 @@
     {
       "change": "unchanged",
       "key": "defn:inner-product",
-      "line": 18,
+      "line": 19,
       "previousKey": "defn:inner-product",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/functional-analysis.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:norm-induced-by-inner-product",
-      "line": 30,
+      "line": 31,
       "previousKey": "prop:norm-induced-by-inner-product",
-      "sameProof": true,
+      "sameProof": false,
       "sameStatement": true,
       "source": "A - appendices/functional-analysis.tex"
     },
     {
       "change": "unchanged",
       "key": "prop:metric-induced-by-norm",
-      "line": 46,
+      "line": 47,
       "previousKey": "prop:metric-induced-by-norm",
       "sameProof": true,
       "sameStatement": true,
@@ -3009,7 +3045,7 @@
     {
       "change": "unchanged",
       "key": "cor:metric-induced-by-inner-product",
-      "line": 58,
+      "line": 59,
       "previousKey": "cor:metric-induced-by-inner-product",
       "sameProof": true,
       "sameStatement": true,
@@ -3018,7 +3054,7 @@
     {
       "change": "unchanged",
       "key": "defn:banach-hilbert-separable",
-      "line": 70,
+      "line": 71,
       "previousKey": "defn:banach-hilbert-separable",
       "sameProof": true,
       "sameStatement": true,
@@ -3027,7 +3063,7 @@
     {
       "change": "unchanged",
       "key": "prop:finite-products",
-      "line": 80,
+      "line": 81,
       "previousKey": "prop:finite-products",
       "sameProof": true,
       "sameStatement": true,
@@ -3036,7 +3072,7 @@
     {
       "change": "unchanged",
       "key": "defn:bounded-linear-operator",
-      "line": 96,
+      "line": 98,
       "previousKey": "defn:bounded-linear-operator",
       "sameProof": true,
       "sameStatement": true,
@@ -3045,7 +3081,7 @@
     {
       "change": "unchanged",
       "key": "defn:operator-norm",
-      "line": 106,
+      "line": 108,
       "previousKey": "defn:operator-norm",
       "sameProof": true,
       "sameStatement": true,
@@ -3054,7 +3090,7 @@
     {
       "change": "unchanged",
       "key": "prop:bounded-iff-continuous",
-      "line": 118,
+      "line": 120,
       "previousKey": "prop:bounded-iff-continuous",
       "sameProof": true,
       "sameStatement": true,
@@ -3063,7 +3099,7 @@
     {
       "change": "unchanged",
       "key": "defn:dual-space",
-      "line": 123,
+      "line": 125,
       "previousKey": "defn:dual-space",
       "sameProof": true,
       "sameStatement": true,
@@ -3072,7 +3108,7 @@
     {
       "change": "unchanged",
       "key": "thm:riesz-representation",
-      "line": 132,
+      "line": 134,
       "previousKey": "thm:riesz-representation",
       "sameProof": true,
       "sameStatement": true,
@@ -3081,27 +3117,36 @@
     {
       "change": "unchanged",
       "key": "defn:adjoint-compact-operators",
-      "line": 144,
+      "line": 146,
       "previousKey": "defn:adjoint-compact-operators",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/functional-analysis.tex"
     },
     {
-      "change": "unchanged",
-      "key": "defn:frechet-derivative",
-      "line": 154,
-      "previousKey": "defn:frechet-derivative",
-      "sameProof": true,
-      "sameStatement": true,
+      "change": "new",
+      "key": "defn:trace-class",
+      "line": 156,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "A - appendices/functional-analysis.tex"
     },
     {
-      "change": "unchanged",
-      "key": "lem:squared-loss-gradient",
-      "line": 167,
-      "previousKey": "lem:squared-loss-gradient",
+      "change": "changed",
+      "key": "defn:frechet-derivative",
+      "line": 166,
+      "previousKey": "defn:frechet-derivative",
       "sameProof": true,
+      "sameStatement": false,
+      "source": "A - appendices/functional-analysis.tex"
+    },
+    {
+      "change": "changed",
+      "key": "lem:squared-loss-gradient",
+      "line": 179,
+      "previousKey": "lem:squared-loss-gradient",
+      "sameProof": false,
       "sameStatement": true,
       "source": "A - appendices/functional-analysis.tex"
     },
@@ -3124,27 +3169,36 @@
       "source": "A - appendices/measure.tex"
     },
     {
+      "change": "new",
+      "key": "defn:borel-sigma-algebra",
+      "line": 34,
+      "previousKey": null,
+      "sameProof": false,
+      "sameStatement": false,
+      "source": "A - appendices/measure.tex"
+    },
+    {
       "change": "unchanged",
       "key": "defn:atom-diffuse",
-      "line": 34,
+      "line": 42,
       "previousKey": "defn:atom-diffuse",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:atomic",
-      "line": 51,
+      "line": 59,
       "previousKey": "thm:atomic",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
       "change": "unchanged",
       "key": "defn:measurable-function",
-      "line": 64,
+      "line": 72,
       "previousKey": "defn:measurable-function",
       "sameProof": true,
       "sameStatement": true,
@@ -3153,7 +3207,7 @@
     {
       "change": "unchanged",
       "key": "defn:trace-sigma-algebra",
-      "line": 73,
+      "line": 81,
       "previousKey": "defn:trace-sigma-algebra",
       "sameProof": true,
       "sameStatement": true,
@@ -3162,7 +3216,7 @@
     {
       "change": "unchanged",
       "key": "prop:measurable-restrictions",
-      "line": 82,
+      "line": 90,
       "previousKey": "prop:measurable-restrictions",
       "sameProof": true,
       "sameStatement": true,
@@ -3171,7 +3225,7 @@
     {
       "change": "unchanged",
       "key": "prop:push-forward",
-      "line": 111,
+      "line": 119,
       "previousKey": "prop:push-forward",
       "sameProof": true,
       "sameStatement": true,
@@ -3180,25 +3234,25 @@
     {
       "change": "unchanged",
       "key": "defn:simple-function",
-      "line": 123,
+      "line": 131,
       "previousKey": "defn:simple-function",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:bochner-integral",
-      "line": 162,
+      "line": 170,
       "previousKey": "defn:bochner-integral",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
       "change": "unchanged",
       "key": "prop:bochner-integrability",
-      "line": 209,
+      "line": 217,
       "previousKey": "prop:bochner-integrability",
       "sameProof": true,
       "sameStatement": true,
@@ -3207,61 +3261,61 @@
     {
       "change": "unchanged",
       "key": "defn:expected-value",
-      "line": 217,
+      "line": 225,
       "previousKey": "defn:expected-value",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:lp-spaces",
-      "line": 228,
+      "line": 236,
       "previousKey": "defn:lp-spaces",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "rem:lp-point-evaluation",
-      "line": 268,
+      "line": 276,
       "previousKey": "rem:lp-point-evaluation",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:lp-banach",
-      "line": 272,
+      "line": 280,
       "previousKey": "prop:lp-banach",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:cadlag-caglad-l2",
-      "line": 288,
+      "line": 296,
       "previousKey": "prop:cadlag-caglad-l2",
-      "sameProof": true,
-      "sameStatement": true,
+      "sameProof": false,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:product-measure",
-      "line": 303,
+      "line": 311,
       "previousKey": "defn:product-measure",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
       "change": "unchanged",
       "key": "thm:tonelli-fubini",
-      "line": 312,
+      "line": 320,
       "previousKey": "thm:tonelli-fubini",
       "sameProof": true,
       "sameStatement": true,
@@ -3270,7 +3324,7 @@
     {
       "change": "unchanged",
       "key": "defn:markov-kernel",
-      "line": 329,
+      "line": 336,
       "previousKey": "defn:markov-kernel",
       "sameProof": true,
       "sameStatement": true,
@@ -3279,148 +3333,161 @@
     {
       "change": "unchanged",
       "key": "thm:measure-disintegration",
-      "line": 342,
+      "line": 349,
       "previousKey": "thm:measure-disintegration",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:regular-conditional-distribution",
-      "line": 359,
+      "line": 366,
       "previousKey": "thm:regular-conditional-distribution",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
       "change": "unchanged",
       "key": "defn:finite-integer-valued-measures",
-      "line": 383,
+      "line": 390,
       "previousKey": "defn:finite-integer-valued-measures",
       "sameProof": true,
       "sameStatement": true,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "thm:prokhorov-metric",
-      "line": 398,
+      "line": 405,
       "previousKey": "thm:prokhorov-metric",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "defn:kallenberg-random-measure",
-      "line": 424,
+      "line": 431,
       "previousKey": "defn:kallenberg-random-measure",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
-      "key": "source:A - appendices/measure.tex:438:prop:25",
-      "line": 438,
+      "change": "changed",
+      "key": "source:A - appendices/measure.tex:445:prop:26",
+      "line": 445,
       "previousKey": "source:A - appendices/measure.tex:438:prop:25",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
     },
     {
-      "change": "unchanged",
+      "change": "changed",
       "key": "prop:mean-measure",
-      "line": 451,
+      "line": 458,
       "previousKey": "prop:mean-measure",
       "sameProof": true,
-      "sameStatement": true,
+      "sameStatement": false,
       "source": "A - appendices/measure.tex"
+    }
+  ],
+  "previousSnapshot": "68b1860d1350324d57eef412815212af9af92653:bridge-data/review/snapshot.json",
+  "previousSourceCommit": "f493c9a81c266c885aba71a7e367b99b721fee73",
+  "removedBlocks": [
+    {
+      "key": "prop:weak-stationarity",
+      "line": 220,
+      "source": "2 - day-ahead/3_functional_data_analysis.tex"
     },
     {
-      "change": "unchanged",
+      "key": "defn:battery-schedule-set",
+      "line": 249,
+      "source": "2 - day-ahead/6_applications.tex"
+    },
+    {
+      "key": "defn:battery-value-functions",
+      "line": 280,
+      "source": "2 - day-ahead/6_applications.tex"
+    },
+    {
+      "key": "defn:identifier-clearing-operator",
+      "line": 299,
+      "source": "3 - intraday/2_lobs_and_tuples.tex"
+    },
+    {
+      "key": "prop:identifier-clearing-properties",
+      "line": 370,
+      "source": "3 - intraday/2_lobs_and_tuples.tex"
+    },
+    {
       "key": "defn:frechet-martingale",
       "line": 15,
-      "previousKey": "defn:frechet-martingale",
-      "sameProof": true,
-      "sameStatement": true,
       "source": "A - appendices/extended-research-directions.tex"
     },
     {
-      "change": "unchanged",
       "key": "defn:cdf-constraint-selection",
       "line": 52,
-      "previousKey": "defn:cdf-constraint-selection",
-      "sameProof": true,
-      "sameStatement": true,
       "source": "A - appendices/extended-research-directions.tex"
     },
     {
-      "change": "unchanged",
       "key": "prop:cdf-constraint-properties",
       "line": 79,
-      "previousKey": "prop:cdf-constraint-properties",
-      "sameProof": true,
-      "sameStatement": true,
       "source": "A - appendices/extended-research-directions.tex"
     }
   ],
-  "previousSnapshot": "341a8f38be9e94cd76c4c1432dcc1f8c871cbb52:bridge-data/review/snapshot.json",
-  "previousSourceCommit": "0936b1e544bd7348463baf4680f42a9d2c3aa5ba",
-  "removedBlocks": [],
-  "revision": 7,
+  "revision": 8,
   "scope": "Git-tracked TeX, style and bibliography files. The formal inventory follows master.tex recursively.",
-  "sourceCommit": "f493c9a81c266c885aba71a7e367b99b721fee73",
+  "sourceCommit": "19d45841390ebaa1d03e1df6532a2b2ba705fd6d",
   "sourceHashNormalization": "CRLF-to-LF",
   "sourceHashes": {
-    "0 - introduction/1_climatechange.tex": "64dc4a332fafbef1f322b735af65fa8e3d029cc2f7112ca78fe11fae0781125d",
-    "0 - introduction/2_description.tex": "c0b2ae08e757402738d9b70868894ea13879aba2b984be20bcfa4a9600b02903",
-    "0 - introduction/3_finance.tex": "eae280cae498dd55cbb2c0b983b7dde08546eb8d8c62c6e444ac9f720fbebe33",
-    "0 - introduction/4_problemstatement.tex": "0f757c432613fb13ce6edd6a1d6515b73fea83fefd8ca1f11ce45dc1596d5cae",
-    "1 - theoretical foundations/1_economics.tex": "6b876e87a16e1bd3f7caf5775cdd40849d35290810682930c5cf7f7a016cff01",
-    "1 - theoretical foundations/2_chapter_market_representations.tex": "1b445804443b47969760755752a71c407d541706a89c7936071e0684901c7be2",
-    "1 - theoretical foundations/3_market_actions.tex": "0fb9ebbe7bafc7e15c787b43b94c1ea5bffb4b2b87987f0a8ecdbb41efb2cc89",
-    "1 - theoretical foundations/4_market_clearing.tex": "1816cec3eeca7067865ce442cfc5d152081d297471f7a0e3279e14c26edb8114",
-    "1 - theoretical foundations/5_stochastic_markets.tex": "71dcf81c729a375f6f8cf5cd689d8ef3c303d85b2dd8e4f3fbc20f099eeb13ee",
-    "2 - day-ahead/1_introduction.tex": "0e35fc0f1cc7d8d25752c8dde3f645c051ed6e8bccbea03650739ac432307937",
-    "2 - day-ahead/2_clearing_operator_price_curves.tex": "d6191ccf4bc05bdfb2fb8378261daa2e724168438fbd41f1fb03f5c1f074d1aa",
-    "2 - day-ahead/3_functional_data_analysis.tex": "36ad2e0c320add57676eb6e608f219e0b8a1c6d5c4ef7e8612fcf717358b0006",
-    "2 - day-ahead/4_price_curve_analysis.tex": "6d486ed3f2f2eaff6c815f0b406053ed4babdc4f72d8a5113c61edb922a4d9ae",
-    "2 - day-ahead/5_forecasting_impact.tex": "06f8e672634e65a111d1686023731819a03abd81e78f3f7772fdb43cb5538187",
-    "2 - day-ahead/6_applications.tex": "def52e4ba80f2aabdfc19addddd6857aa5807a099339e88012ebbe5aa0d5a36f",
-    "3 - intraday/1_introduction.tex": "2b1e41c7831a43dff69513614d0b6b9f5314f85a36a88fae5c07168af769e8ee",
-    "3 - intraday/2_lobs_and_tuples.tex": "e543053794e40ef7c4cc84793ff021d303e0d5c65a0957a0d1debc8f9d97dbe1",
-    "3 - intraday/3_inference_for_point_processes.tex": "79428a5bb510efbbdf7fd7aab3d35b54df58feb4e1238c99dede304a093799d9",
-    "3 - intraday/4_simulation_of_the_lob.tex": "d3f01f6284bd92254ad5459321feb512bcf1c5c75b35440fe5ad9feb0a8aef23",
-    "3 - intraday/5_applications.tex": "6095e0d4be85d939f38966ad053efb7722dbdedbcdfbe0000aa44f9d1c49d133",
-    "4 - conclusion/conclusion.tex": "de979452f0b5e2473c3951f97b65a5b7c4ff50b93d8d76c1e101a3e4f828ff9c",
-    "A - appendices/algebra.tex": "edd104db54c54c63c4799ca8fa5824ce058e6719fb0e1f1e50453f25c4588e08",
-    "A - appendices/analysis.tex": "b61b8180119afa0157e488e285dc624118a50fceef845a20f3c846ea02859575",
-    "A - appendices/day-ahead-battery-panels.tex": "dbea55d8241947ae00d4e406eee183649cfc8e1b838fe7a106578d12ebb1841c",
-    "A - appendices/day-ahead-numerical-implementation.tex": "de7b011c61cba2d1c3c4e5fb3447447099d749b56b7c72087e1310437978fc8f",
-    "A - appendices/extended-research-directions.tex": "f04986fd0b54f15293304f3100a25d9f5563a8dcfccbb502bb609858899f7bb8",
-    "A - appendices/functional-analysis.tex": "6f77914a39ef9f37ca938f4df3997d79c345bbd2dee7f46bfab12db2b4070cb6",
-    "A - appendices/intraday-policy-details.tex": "d6fbe6fb17f1c5edaab36d4e3eec557fd1643c270e4e3a2c01542e6210326eaa",
-    "A - appendices/intraday-reconstruction-details.tex": "02a21553f01f867e9bb0003688dda66a5139c792ddfcbdd4ce54b99f58ea098d",
-    "A - appendices/intraday-simulator-details.tex": "1b8e306387b39126eca6b3a16e835f7b502c40a6d1a6c536f713a7df8f728e79",
-    "A - appendices/intraday-technical-implementation.tex": "221db4f76e981231c4b7da2c96a8d9fab90c3b3862d6f89daf3fc2d36e845554",
-    "A - appendices/measure.tex": "d8f673500563f4623748fccb4db46002fc56308a3ffa3328f389772bc672b6ad",
-    "A - appendices/sets.tex": "12240e16b2970e8d9363342d73742aa3160f59fc78b4ffb6432565c4bd977e2c",
+    "0 - introduction/1_climatechange.tex": "6e6891843d7362d735d3fc40c1b1d63ff1acbab81510126b5c025b70e5ca4396",
+    "0 - introduction/2_description.tex": "774ac5d48540d5fec29a8a3d66e2de1f99616eb444d24d40f61663db7c4867bd",
+    "0 - introduction/3_finance.tex": "d190df2ee30cdc715753856b3434222fd3d614af4fe9fc7922f144c6755a790a",
+    "0 - introduction/4_problemstatement.tex": "f9930d5f62b52e1ac0b443901d87261ab6af9d875ab14006c1d403dd1ec96cd9",
+    "1 - theoretical foundations/1_economics.tex": "a0dbf46e927b1c1e197a2b5aad052230cd924c167a701ff4f6d10518484e22b1",
+    "1 - theoretical foundations/2_chapter_market_representations.tex": "c45a083b8c394235f79aca8d95017f9b2130ba3b36809c4798a63bdd1f89ee38",
+    "1 - theoretical foundations/3_market_actions.tex": "306c23e4c3d5d79a66178f3a999e0e5b318e65616efe7bdcbd7cbcc1216d50e1",
+    "1 - theoretical foundations/4_market_clearing.tex": "955e906cd0c77eba42d9c419699073574b633489ec250d51fd001e0cd1a4ee39",
+    "1 - theoretical foundations/5_stochastic_markets.tex": "ffdd3c7c186c1fe0fe91f96075c36fe7392564fb8585476872c7723788cfe855",
+    "2 - day-ahead/1_introduction.tex": "0a2d307cba0b05f343c5782a1272d3146a5f5c5bdde4f45244409fec508fa208",
+    "2 - day-ahead/2_clearing_operator_price_curves.tex": "3cf45324cb155849c056e4b0acac27caa9803df63d84df14e3d3924f66502cca",
+    "2 - day-ahead/3_functional_data_analysis.tex": "df730c057aa126652df29c33031385d860e2df8f962b0b47293290656a0297d9",
+    "2 - day-ahead/4_price_curve_analysis.tex": "8cb0a027bb1cffad52cd2a692a945bfe60642d03d970a7936b48dee34fdee999",
+    "2 - day-ahead/5_forecasting_impact.tex": "bdd68840574cad745ada8047d75d81359d321d2b5876e3c59bee0308ba2e0feb",
+    "2 - day-ahead/6_applications.tex": "c7caca35286eaa0561b0cb5f230d3bbe0ead0947e0f30e0bfffd0d7c8728cba4",
+    "3 - intraday/1_introduction.tex": "71734c8343e370ee933fa7420d35be5be652caf44a2521864e8bcb9453afd1f3",
+    "3 - intraday/2_lobs_and_tuples.tex": "15610202018a7792a59cb39eb065723512c6940603c021b19a9f65e2c56d1876",
+    "3 - intraday/3_inference_for_point_processes.tex": "4aaed6a1e786bf6c3c7d3d93885ba95fbeab0f3ed51876304c2c66669ebaaf84",
+    "3 - intraday/4_simulation_of_the_lob.tex": "f32d9756b5083e00522dfde739d388f0ab701fe4a7642576e3f033e8338fe0f8",
+    "3 - intraday/5_applications.tex": "836b1c484db90793804abf3ea4640c0e1bc31f9d46321a2c13e94803881fd5af",
+    "4 - conclusion/conclusion.tex": "bbd627236a59f30a209774ce88b1b4b93e03739cd1f67fc8e7b0f04e3669f85d",
+    "A - appendices/algebra.tex": "1344d985d6318276ed90cec677c544c4c5e44f67e1a06bdfc7456264dadd4010",
+    "A - appendices/analysis.tex": "c7a2d745d046e3c75c431a13cafd195a897d749d9005693b5250b075dd643f78",
+    "A - appendices/day-ahead-battery-panels.tex": "f84dc153dcc1c0fb9a31934b1e52289919a0940676bc11024e92f851677ad31e",
+    "A - appendices/day-ahead-numerical-implementation.tex": "04eb00b4a6d7b07ba324bd400985494fce7fcbcaef5a16bf39c55295c40b3a94",
+    "A - appendices/functional-analysis.tex": "50e9bbeb987b75117fff0857b3c1266d78f53edf365876b454b80b82040ee47b",
+    "A - appendices/intraday-policy-details.tex": "a53a08cc68b345569db8dc9cdcff8d76f74ea165d446d399561f4c990ed73aca",
+    "A - appendices/intraday-reconstruction-details.tex": "43cf4a32a31baa9d78ecbd3b9618e584fc73092ea61323cf99fe74e3da56c198",
+    "A - appendices/intraday-simulator-details.tex": "bdb21d0c99239cc5c900cfc5f2002081005a91ffc95336bfb3edd7cfd24857eb",
+    "A - appendices/intraday-technical-implementation.tex": "7e9435472aa9b17bb8594c48c0589c828b8f422e21a5d21da221cc9f5b224793",
+    "A - appendices/measure.tex": "17177364115dad1b5b289df821bde3ece41c6cc2e9701679f69f68781d6f4d3b",
+    "A - appendices/sets.tex": "ded0047e43b029c3b5d0325d00d00d8979ccc8d94bc646d1ccf89991de0be6cc",
     "aaumath.sty": "cf454fb63281cea4f08be50f191880e8ae2fe21bdc4b261f4cbfcb72df6849a1",
     "fig/analogue_attention/aa_styles.tex": "8fcf11b8eeac10b7cf95eaf85ac91343a5474d80f2ba62226eea2d602a7878c8",
-    "fig/analogue_attention/tikz/aa_attention_example.tex": "2c18d52dd9751068c5b34913fd93143c10e4575fcb5175ca9b020ff45d368c79",
-    "fig/analogue_attention/tikz/aa_chain.tex": "be4455e7176632bed5e5d286768e34e30051a1072f850ddf3b62f40f36df850c",
-    "fig/analogue_attention/tikz/aa_embedding_space.tex": "b31963f1ed719aec1d0db25e9373d9c146ed1bd28b3db9916e200be8c1af29de",
-    "fig/analogue_attention/tikz/aa_encoder.tex": "91dd6f1b2b8741e7a235882e5d59073e0d27e4079795c68b26cccf9473bf5d03",
-    "fig/analogue_attention/tikz/aa_library_gate.tex": "cf0ef483c624ffd62dbaf41d76212f7365f800b9b67d0eadc32f844f2c079f43",
-    "fig/analogue_attention/tikz/aa_overview.tex": "56c8d720092c3bde257faaa5d318ac2e1105553f2c1766e5819baef4db59fde1",
+    "fig/analogue_attention/tikz/aa_attention_example.tex": "3b55f48e6c416eb06d499933156fd5a80031261606eff3fe810dd6225b112013",
+    "fig/analogue_attention/tikz/aa_chain.tex": "6c824582840a499f6c857ac07ba33a15837c719ea55b1d80258fc70fca0751e1",
+    "fig/analogue_attention/tikz/aa_embedding_space.tex": "1c2e5196495b53df1948c5b2d6ab6c3730dffaff83856ae6aaf83a8cc3e7a660",
+    "fig/analogue_attention/tikz/aa_encoder.tex": "9691cb28dd5702f0a65159135d3a89eebaf76bae548ae08cc5b9bab850a053f5",
+    "fig/analogue_attention/tikz/aa_library_gate.tex": "b8d7220d2490c24e5124d14302d70e2328dd3debe281c930f23bc083f5d9c729",
+    "fig/analogue_attention/tikz/aa_overview.tex": "e2c3131f0fe09a185e6546e2bfe811f8245f3f88d653bc856fb72ec01a88b25d",
     "fig/analogue_attention/tikz/aa_replay.tex": "bccdce3561dc708ead60da773c03fce8d3672400c7531b10df45b32b40a67520",
     "fig/analogue_attention/tikz/aa_retrieval.tex": "7e32c818f5a4031ea5c4c9b57a798068810402cdadacd1b8b1ea2e21944405d8",
     "fig/analogue_attention/tikz/aa_rolling.tex": "cb70a54d94329f39f117a5e9c9cacff0ecca50a1b684368d99e649dd9668839e",
-    "fig/analogue_attention/tikz/aa_sources.tex": "d4759d4d5b08a42dfe6a2b65c48e7218a2b1671372782bb9f8fb9a16f0f04afa",
-    "fig/analogue_attention/tikz/aa_tokens.tex": "07323ed3a16611256bd9cc82afe8ed73c4747637e6d46c47d60a801294cc6108",
+    "fig/analogue_attention/tikz/aa_sources.tex": "2ed9c7d5138b08478566118ff4bd35190c58588ddad766fcb91a11c34d55222a",
+    "fig/analogue_attention/tikz/aa_tokens.tex": "9fd836f2cbce0bd7834bd295eac983a2e3441a7748bb3549f198a1ec00906aeb",
     "fig/analogue_attention/tikz/se_strategies.tex": "eab7d1748240d993f40d924048e2e63e6a0699e68c83b0262c6484166de941a1",
     "fig/theory/addition.tex": "159fe729ea991595ae67d99ea1d5782fc31d2379b5ebb87e1f7cfd1deeeae606",
     "fig/theory/composite-action.tex": "95934e66a0bb9f4f0e3d7e7e322738ab9b4d30d50c0d73f2c6c160dfbd6ac864",
@@ -3435,27 +3502,27 @@
     "fig/theory/tuplefilter.tex": "b8b727beff41ccc15d9968b0aa7da239dddcfc928ca1bfa9361d3a9f9d7eea79",
     "fig/tikz/aau-badge.tex": "2b9685568a7fca40f843eb15810af77deb41e3e4b698c25bb3a79c91ee5d37a2",
     "fig/tuplehausdorff-corrected.tex": "b5c656199f69eb795eac8d846ff0638972a537eaa2a580a7a0c5ae7fb63410e7",
-    "incl/bib/articles.bib": "e3a8b4e6246e27c836c952387d95248fff989f9faf09d2560ef701b1cabe5330",
-    "incl/bib/books.bib": "ccb410d8b9064338ccda753062d6adc220c589d77ff7f1013f843ae2e4b5c1f5",
+    "incl/bib/articles.bib": "b8576a7080ea89cf1f0839c44f7721c69267605cd5e0526ede1f41aee5aa7eaf",
+    "incl/bib/books.bib": "8adf778068f7261757c91e54f132fd39396e66448d09ed14397f141663897261",
     "incl/bib/software.bib": "fba1312313ee6e5acbed5751a0c6f9a6869b62c77dc471e11d2d4d4278640284",
-    "incl/misc/abstract.tex": "04ba809ff6bd5e1376e4b332cf9b0d7b00d2267d281b126c9a6785eb405c26c7",
+    "incl/misc/abstract.tex": "834b1e64d6795b455dc23999011aeaf53d733b0515be88257285b94e67618e9c",
     "incl/misc/contents.tex": "b46d0abea24a4067f0f6b60942ed6e456c9e92e10d5b02013827fdac27c14a69",
     "incl/misc/frontpage.tex": "9e2c1052ec3d2920a08273296b72c7220e48829376e739209e6774cee4775392",
-    "incl/misc/notation.tex": "b6f378127b0ac214541ef3e71ed35b1b143840d87abb06fe7b14f89d111a9358",
-    "incl/misc/preface.tex": "01fcac383f81604bd0a25a7c7db7d00ba0995cfc3e833e912ed197fcbf943fc0",
-    "incl/misc/resume.tex": "fd9c1e90f02c7984581d174fe9e730e99da10cc53688bff49bd08b608a21732d",
+    "incl/misc/notation.tex": "3f0783002b984e2e99024296e70ba2b3958df2e280fb8503d7e38c38f5f0e38f",
+    "incl/misc/preface.tex": "2a96a525df695a1ae15ba0b685d0bc442c7b12d260ce1b94b57e443b009c05f8",
+    "incl/misc/resume.tex": "4e659b36270f3851afaf114bc8cdfc4d6f6f7255efd29c989ae16c8d47a90c10",
     "incl/misc/titlepage.tex": "55a2d92f45c0eff30264e978f2e03395e3fb07420b2eb122c3059052b64afee6",
     "incl/pre/cmds.tex": "3f52e91f40c981498eb224c2b3150dfdabb3c68988cf539710755271dbcd5bb1",
     "incl/pre/conf.tex": "79d8ecf31e3313d8129d7e757fff385f3b1c473a6890882b4514647dbe5e133f",
     "incl/pre/figstyle.tex": "4328e15dc3273091b9a6f822855815468ab5e42208dccfc5bb605e5664a3c5f5",
-    "incl/pre/pkgs.tex": "ee1dec10b15c1812d261f10887541754dbdfcea7a6e070280f26126a08664500",
+    "incl/pre/pkgs.tex": "204f496cd6440a54d56eddc8f10e2a8fbac83b6edbde649cf92fcc0e40cf9145",
     "master.tex": "8bc95974e87d98d84bda4ef63751ede8f108278846383406aa2a67193435f749",
     "parts/0-introduction.tex": "b229573967733fe04894b179f84c492c9de80eb401a171c9c246fb1fa6dcc5b2",
     "parts/1-foundations.tex": "9a8465253f584b61b562c5007283ad30f5072bb5df94ddb1ff80e6085ee79eee",
     "parts/2-day-ahead.tex": "5d8c2117c755c0ac6dba92b68ae2f80a151e4fd7bbc55e98b174cfae19feb0d1",
     "parts/3-intraday.tex": "15f99577e6de4891ddb05918873aa1a104e9033bfbd449b654154b644f4bcae6",
     "parts/4-conclusion.tex": "3482e25dae50492459f0e0a0dd59ce256db33c5615f59d8c20188a62f23391e9",
-    "parts/appendices.tex": "180924ca93a4e6e5f9b53e01bbb3391b392353dca66d7c5a6eef68ea5b8aab0b",
+    "parts/appendices.tex": "d72124b0c525ebd5bf9cf2073df56609752ffc37d45bcc1985427faae12e30e2",
     "parts/bibliography.tex": "92d09184e63dd4cfa54f6cff5419681fe1854e84051cf727b277f06f46d2017e",
     "parts/closing.tex": "8eed1529598db475f47d7411ad9c0c1a6accaff3ee37f2789e362300a06efbe8",
     "parts/index.tex": "0b0c0be12c34080df6872eb231c8dd24646a119f3f047210106d9337206b5106"
@@ -3463,21 +3530,21 @@
   "sourceRoot": "Doctoral Thesis",
   "summary": {
     "duplicateLabels": {},
-    "environmentCount": 374,
+    "environmentCount": 377,
     "environmentKinds": {
       "axiom": 10,
       "cor": 25,
-      "defn": 146,
+      "defn": 145,
       "exmp": 11,
       "lem": 14,
-      "prop": 96,
-      "rem": 30,
+      "prop": 94,
+      "rem": 36,
       "thm": 42
     },
-    "labeledEnvironmentCount": 345,
-    "proofSvgCount": 132,
-    "sourceCount": 74,
-    "svgCount": 374,
-    "unlabeledEnvironmentCount": 29
+    "labeledEnvironmentCount": 342,
+    "proofSvgCount": 130,
+    "sourceCount": 70,
+    "svgCount": 377,
+    "unlabeledEnvironmentCount": 35
   }
 }

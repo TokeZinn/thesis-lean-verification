@@ -786,7 +786,7 @@ abbrev RegularPath (a b : ℝ) (X : Type u) [PseudoMetricSpace X]
   {f : ClosedInterval a b → X // IsOneSidedRegularPath side f}
 
 /--
-Original block id: `source:A - appendices/analysis.tex:478:defn:37`
+Original block id: `source:A - appendices/analysis.tex:483:defn:37`
 
 Informal statement: `Λ([a,b])` consists of strictly increasing bijections of
 the interval to itself; their logarithmic distortion is the supremum of the

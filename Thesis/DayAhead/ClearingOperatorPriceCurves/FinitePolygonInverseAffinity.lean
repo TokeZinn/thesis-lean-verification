@@ -1,5 +1,6 @@
 import Thesis.DayAhead.ClearingOperatorPriceCurves.FinitePricePathSource
 import Thesis.DayAhead.ClearingOperatorPriceCurves.FinitePolygonInverse
+import Thesis.DayAhead.ClearingOperatorPriceCurves.PLCanonicalEncoding
 
 /-! # Affinity between consecutive transposed vertex quantities
 
@@ -22,7 +23,8 @@ theorem level_strict_order {lo hi q r p s : ℝ} {E : ℝ → ℝ}
   have hh := hE.rightLim_le_leftLim (lt_of_not_ge h)
   linarith [hp.2.1, hs.2.2]
 
-/-- On the interior of a segment of positive quantity width, the actual
+/-- Original label: `prop:price-impact-curve-properties`.
+On the interior of a segment of positive quantity width, the actual
 midpoint inverse is precisely the transposed affine interpolation. -/
 theorem midpoint_eq_interpolate {lo hi : ℝ} {E : ℝ → ℝ}
     (hE : Monotone E) {a b : ℝ × ℝ} (hp : a.1 ≤ b.1) (hq : a.2 < b.2)
@@ -52,7 +54,8 @@ theorem midpoint_eq_interpolate {lo hi : ℝ} {E : ℝ → ℝ}
     exact level_strict_order hE hselected (hline r hr) hqr
   exact le_antisymm hu hl
 
-/-- A quantity interval containing no polygon vertex lies on one transposed
+/-- Original label: `prop:price-impact-curve-properties`.
+A quantity interval containing no polygon vertex lies on one transposed
 positive-width piece. The hypotheses refer to the actual completed graph,
 not to a certificate assuming the inverse is affine. -/
 theorem midpoint_affine_on_vertex_gap {ι : Type*}
@@ -88,5 +91,97 @@ theorem midpoint_affine_on_vertex_gap {ι : Type*}
   rw [midpoint_eq_interpolate hE (hp i) hw hsub ⟨ha.trans_lt hqq.1, hqq.2.trans_le hb⟩]
   unfold interpolate
   ring
+
+/-- Original label: `prop:price-impact-curve-properties`.
+The vertex quantities split the physical domain into singleton prices and
+open gaps. On every gap the midpoint price follows one transposed segment. -/
+theorem midpointPrice_affine_between_vertices {n : ℕ} (x : Fin (n + 1) → ℝ)
+    (hx : StrictMono x) (E : ℝ → ℝ) (hE : Monotone E) (buy sell : ℝ)
+    (hb : 0 ≤ buy) (hs : 0 ≤ sell) (hl : ∀ p < x 0, E p = -buy)
+    (hr : ∀ p, x (Fin.last n) < p → E p = sell)
+    (haff : ∀ j : Fin n, ∃ a b : ℝ, ∀ p ∈ Ioo (x j.castSucc) (x j.succ), E p = a * p + b) :
+    ∃ V : Finset ℝ, -buy ∈ V ∧ sell ∈ V ∧
+      ∀ u ∈ Icc (-buy) sell, ∀ v ∈ Icc (-buy) sell, u < v →
+        (∀ z ∈ V, z ∉ Ioo u v) → ∃ A B : ℝ, ∀ q ∈ Ioo u v,
+          midpointPrice (x 0) (x (Fin.last n)) E q = A * q + B := by
+  classical
+  let a : Fin (n + 1) ⊕ Fin n → ℝ × ℝ :=
+    Sum.elim (fun i => lower E (x i)) (fun j => upper E (x j.castSucc))
+  let b : Fin (n + 1) ⊕ Fin n → ℝ × ℝ :=
+    Sum.elim (fun i => upper E (x i)) (fun j => lower E (x j.succ))
+  let V := insert (-buy) (insert sell
+    (Finset.univ.image (fun i => (a i).2) ∪ Finset.univ.image (fun i => (b i).2)))
+  refine ⟨V, by simp [V], by simp [V], ?_⟩
+  intro u hu v hv huv hgap
+  apply midpoint_affine_on_vertex_gap hE a b
+  · rintro (i | j)
+    · exact le_rfl
+    · exact (hx Fin.castSucc_lt_succ).le
+  · rintro (i | j)
+    · exact hE.leftLim_le_rightLim le_rfl
+    · exact hE.rightLim_le_leftLim (hx Fin.castSucc_lt_succ)
+  · rw [completedGraph_eq_polygon x hx E hE haff, polygon_eq_iUnion, iUnion_sum]
+    rfl
+  · exact huv
+  · intro i
+    exact ⟨hgap _ (by simp [V]),
+      hgap _ (by simp [V])⟩
+  · exact ((midpointPrice_properties x hx E hE buy sell hb hs hl hr haff).1 _
+      ⟨by linarith [hu.1], by linarith [hv.2]⟩).1
+
+/-- Realise the vertex subdivision as disjoint intervals and singleton cells. -/
+private theorem partition_of_vertex_gaps (L R : ℝ) (hLR : L ≤ R) (F : ℝ → ℝ)
+    (V : Finset ℝ) (hL : L ∈ V) (hR : R ∈ V)
+    (gaps : ∀ u ∈ Icc L R, ∀ v ∈ Icc L R, u < v → (∀ z ∈ V, z ∉ Ioo u v) →
+      ∃ A B : ℝ, ∀ q ∈ Ioo u v, F q = A * q + B) :
+    Nonempty (PiecewiseAffinePriceCurves.AffinePartition (Icc L R) F) := by
+  classical
+  let W := V.filter (· ∈ Icc L R)
+  have hl : L ∈ W := Finset.mem_filter.mpr ⟨hL, le_rfl, hLR⟩
+  have hr : R ∈ W := Finset.mem_filter.mpr ⟨hR, hLR, le_rfl⟩
+  let nw : W.Nonempty := ⟨_, hl⟩
+  let g := PLCanonicalEncoding.enumeration W nw
+  have bounds i : g i ∈ Icc L R := (Finset.mem_filter.mp
+    (PLCanonicalEncoding.enumeration_mem W nw i)).2
+  have first : g 0 = L := PLCanonicalEncoding.enumeration_first W nw L
+    ⟨hl, fun _ ht => (Finset.mem_filter.mp ht).2.1⟩
+  have last : g (Fin.last _) = R := PLCanonicalEncoding.enumeration_last W nw R
+    ⟨hr, fun _ ht => (Finset.mem_filter.mp ht).2.2⟩
+  let G := OfferedPartition.partition g (fun _ => 0) g.monotone monotone_const rfl
+  let D := G.restrict (Icc L R) ordConnected_Icc
+  refine ⟨{ count := D.count, piece := D.piece, interval := D.interval,
+            disjoint := D.disjoint, cover := fun q => by simpa using D.cover q, affine := ?_ }⟩
+  intro k
+  letI : Fintype (Set.range g) := (Set.finite_range g).fintype
+  let i := (Fintype.equivFin (OfferedPartition.Index g)).symm k
+  change ∃ A B : ℝ, ∀ q ∈ OfferedPartition.piece g i ∩ Icc L R, F q = A * q + B
+  rcases i with v | j | t
+  · exact ⟨0, F v.val, fun q hq => by simp [show q = v.val from hq.1]⟩
+  · obtain ⟨A, B, h⟩ := gaps _ (bounds j.castSucc) _ (bounds j.succ)
+      (g.strictMono Fin.castSucc_lt_succ) (by
+        intro z hz hinside
+        have hW : z ∈ W := Finset.mem_filter.mpr ⟨hz,
+          (bounds j.castSucc).1.trans hinside.1.le, hinside.2.le.trans (bounds j.succ).2⟩
+        have hmem : z ∈ range g := by rw [PLCanonicalEncoding.enumeration_range W nw]; exact hW
+        obtain ⟨m, rfl⟩ := hmem
+        exact OfferedPartition.node_not_open g g.monotone m j hinside)
+    exact ⟨A, B, fun q hq => h q hq.1⟩
+  · refine ⟨0, 0, fun q hq => False.elim ?_⟩
+    fin_cases t
+    · have hq' : q < g 0 := by simpa [OfferedPartition.piece] using hq.1
+      exact (not_lt_of_ge hq.2.1) (first ▸ hq')
+    · have hq' : g (Fin.last _) < q := by simpa [OfferedPartition.piece] using hq.1
+      exact (not_lt_of_ge hq.2.2) (last ▸ hq')
+
+/-- Original label: `prop:price-impact-curve-properties`.
+The completed inverse has a finite affine partition on its full quantity domain. -/
+theorem midpointPrice_affinePartition {n : ℕ} (x : Fin (n + 1) → ℝ) (hx : StrictMono x)
+    (E : ℝ → ℝ) (hE : Monotone E) (buy sell : ℝ) (hb : 0 ≤ buy) (hs : 0 ≤ sell)
+    (hl : ∀ p < x 0, E p = -buy) (hr : ∀ p, x (Fin.last n) < p → E p = sell)
+    (haff : ∀ j : Fin n, ∃ a b : ℝ, ∀ p ∈ Ioo (x j.castSucc) (x j.succ), E p = a * p + b) :
+    Nonempty (PiecewiseAffinePriceCurves.AffinePartition (Icc (-buy) sell)
+      (midpointPrice (x 0) (x (Fin.last n)) E)) := by
+  obtain ⟨V, hL, hR, h⟩ := midpointPrice_affine_between_vertices x hx E hE buy sell hb hs hl hr haff
+  exact partition_of_vertex_gaps _ _ ((neg_nonpos.mpr hb).trans hs) _ V hL hR h
 
 end Thesis.DayAhead.FinitePolygonInverseAffinity

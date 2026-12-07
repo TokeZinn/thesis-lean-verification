@@ -47,6 +47,24 @@ class GraphArtifactTests(unittest.TestCase):
                     self.assertIn(match["declaration"],
                                   {r["declaration"] for r in self.nodes[match["nodeId"]].get("lean", [])})
 
+    def test_formal_scope_and_source_locations(self):
+        results = [b for b in self.coverage["blocks"] if b["core"]]
+        summary = self.graph["summary"]
+        self.assertEqual(summary["formalResults"], len(results))
+        self.assertEqual(summary["formalResultsWithProof"], sum(b["hasProof"] for b in results))
+        self.assertEqual(summary["flaggedFormalResults"], sum(b["alignmentStatus"] == "partial" for b in results))
+        for b in self.coverage["blocks"]:
+            node = self.nodes[b["key"]]
+            self.assertEqual(node["thesisSvg"]["source"], b["source"])
+            if not b["core"]:
+                self.assertEqual(node["status"], "context")
+            elif not b["hasProof"] and b["alignmentStatus"] == "aligned":
+                self.assertEqual(node["status"], "statement-only")
+        for r in self.metadata["results"]:
+            if r["proof"]:
+                proof = self.nodes[r["id"]]["thesisProof"]
+                self.assertEqual((proof["source"], proof["line"]), (r["proof"]["source"], r["proof"]["line"]))
+
     def test_graph_cannot_promote_partial_or_stale_evidence(self):
         for block in self.coverage["blocks"]:
             node = self.nodes[block["key"]]

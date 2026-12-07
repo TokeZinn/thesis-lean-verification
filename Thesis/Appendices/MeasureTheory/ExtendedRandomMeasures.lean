@@ -6,7 +6,7 @@ namespace Thesis.Foundations.Preliminary.MeasureTheory
 
 open _root_.MeasureTheory
 
-/-- Original block id: `source:A - appendices/measure.tex:438:prop:25`.
+/-- Original block id: `source:A - appendices/measure.tex:445:prop:26`.
 The metric used for Prokhorov's distance is exactly the source's capped
 extended metric. Its topology and Borel sets agree with those of the original
 extended metric; no finiteness of the original base distance is required. -/

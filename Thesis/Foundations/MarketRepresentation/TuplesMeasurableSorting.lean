@@ -7833,7 +7833,7 @@ Informal statement: if the partial order is Borel, then a Borel measurable
 sorting rule exists.
 
 Original block id:
-`source:1 - theoretical foundations/2_chapter_market_representations.tex:1840:rem:91`.
+`source:1 - theoretical foundations/2_chapter_market_representations.tex:1792:rem:91`.
 
 Lean strategy / thesis relation note: as in the current manuscript, only the
 Borel order relation in the product topology is needed. The coordinate-pair
