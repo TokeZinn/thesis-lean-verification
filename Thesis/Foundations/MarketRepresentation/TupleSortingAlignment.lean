@@ -16,7 +16,7 @@ variable {X : Type u}
 
 /--
 Original block id:
-`source:1 - theoretical foundations/2_chapter_market_representations.tex:985:rem:50`.
+`source:1 - theoretical foundations/2_chapter_market_representations.tex:961:rem:50`.
 The literal positive-natural-valued tuple associated to a finite permutation.
 Adding one translates the internal `Fin n` indices to the source's 1,...,n. -/
 def positiveFinitePermutationTuple (π : FinitePermutations) : Tuple ℕ+ :=
@@ -24,7 +24,7 @@ def positiveFinitePermutationTuple (π : FinitePermutations) : Tuple ℕ+ :=
 
 /--
 Original block id:
-`source:1 - theoretical foundations/2_chapter_market_representations.tex:985:rem:50`.
+`source:1 - theoretical foundations/2_chapter_market_representations.tex:961:rem:50`.
 -/
 theorem positiveFinitePermutationTuple_injective :
     Function.Injective positiveFinitePermutationTuple := by
@@ -41,7 +41,7 @@ theorem positiveFinitePermutationTuple_injective :
 
 /--
 Original block id:
-`source:1 - theoretical foundations/2_chapter_market_representations.tex:985:rem:50`.
+`source:1 - theoretical foundations/2_chapter_market_representations.tex:961:rem:50`.
 The permutation tuples form a proper subset: the length-one tuple (2) is not
 a permutation of {1}. -/
 theorem positiveFinitePermutationTuple_range_proper :
@@ -87,7 +87,7 @@ theorem segment_count_le_length [Preorder X] (x : Tuple X) :
 
 /--
 Original block id:
-`source:1 - theoretical foundations/2_chapter_market_representations.tex:1550:rem:77`.
+`source:1 - theoretical foundations/2_chapter_market_representations.tex:1503:rem:77`.
 Concatenation need not commute, as witnessed by the singleton tuples (0)
 and (1). -/
 theorem tuple_concat_not_commutative :

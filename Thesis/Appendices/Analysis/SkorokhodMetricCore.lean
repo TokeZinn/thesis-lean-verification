@@ -122,7 +122,7 @@ theorem exists_timeChange_le_add (f g : RegularPath a b X side)
   obtain ⟨e, he⟩ := iInf_lt_iff.mp hlt
   exact ⟨e, he.le⟩
 
-/-- Original block id: `source:A - appendices/analysis.tex:504:prop:39`.
+/-- Original block id: `source:A - appendices/analysis.tex:509:prop:39`.
 The forward time-change criterion, proved for arbitrary metric state spaces. -/
 theorem skorokhodConvergence_has_timeChanges (hab : a ≤ b)
     (fseq : ℕ → RegularPath a b X side) (f : RegularPath a b X side)

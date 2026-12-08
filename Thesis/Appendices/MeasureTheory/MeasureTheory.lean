@@ -590,7 +590,7 @@ def IsProkhorovBorelMeasurable
     (fun ω => _root_.MeasureTheory.LevyProkhorov.ofMeasure (Ξ ω))
 
 /--
-Original block id: `source:A - appendices/measure.tex:438:prop:25`.
+Original block id: `source:A - appendices/measure.tex:445:prop:26`.
 
 Informal statement: on finite Borel measures over a Polish space, a
 measure-valued map is measurable for the Prokhorov Borel sigma-algebra if and

@@ -58,7 +58,7 @@ theorem diagonal_tensor_implies_binary_injection {X : Type*}
 abbrev LargeDiscrete := Set (ℕ → Bool)
 
 /-- Original block id:
-`source:1 - theoretical foundations/2_chapter_market_representations.tex:1840:rem:91`.
+`source:1 - theoretical foundations/2_chapter_market_representations.tex:1792:rem:91`.
 The diagonal can fail to belong to the tensor product even though both
 coordinate sigma algebras contain every subset. Cantor's theorem rules out
 the injection forced by a tensor-measurable diagonal. -/
@@ -139,7 +139,7 @@ theorem largeDiscrete_nonseparable :
   exact Function.cantor_injective (code ∘ f) (hcode.comp hf)
 
 /-- Original block id:
-`source:1 - theoretical foundations/2_chapter_market_representations.tex:1840:rem:91`.
+`source:1 - theoretical foundations/2_chapter_market_representations.tex:1792:rem:91`.
 Componentwise Borel random elements always give a tensor-measurable pair;
 comparison events follow if the order set belongs to that tensor sigma algebra. -/
 theorem comparison_event_of_tensor_order {Ω X : Type*} [MeasurableSpace Ω]

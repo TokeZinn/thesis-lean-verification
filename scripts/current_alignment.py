@@ -9,6 +9,9 @@ from thesis_config import review_inputs
 from inventory_common import implementation_fingerprint
 
 
+FORMAL_RESULT_ENVS = frozenset({"thm", "lem", "prop", "cor"})
+
+
 def fingerprint(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -25,6 +28,11 @@ def load_clause_reviews(root: Path, records: list[dict]) -> dict[str, dict]:
     for record in records:
         key = str(record.get("label") or record["id"])
         review = by_key.get(key, {}).get("implementationReview", {})
+        kind = record.get("environment", record.get("kind"))
+        if kind not in FORMAL_RESULT_ENVS:
+            result[key] = {"status": "context", "fresh": False, "invalidationReasons": [],
+                           "notes": "Included for the definitions and context of the formal results."}
+            continue
         status = review.get("status", "pending-review")
         if status == "pending-clause-audit":
             status = "pending-review"
@@ -36,6 +44,10 @@ def load_clause_reviews(root: Path, records: list[dict]) -> dict[str, dict]:
             if (record.get("sourceFileSha256") and
                 record["sourceFileSha256"] != snapshot.get("sourceHashes", {}).get(record.get("source"))):
                 reasons.append("surrounding thesis source changed")
+            proof = record.get("proof") or {}
+            if (proof.get("sourceFileSha256") and proof["sourceFileSha256"] !=
+                    snapshot.get("sourceHashes", {}).get(proof.get("source"))):
+                reasons.append("surrounding thesis proof source changed")
             if review.get("sourceStatementSha256") != statement_hash:
                 reasons.append("thesis statement changed")
             if review.get("sourceProofSha256") != proof_hash:
@@ -62,12 +74,16 @@ def load_clause_reviews(root: Path, records: list[dict]) -> dict[str, dict]:
 def display_status(proof_status: str, review: dict) -> str:
     """Never turn a checked counterexample into a verified thesis claim."""
     status = review.get("status", "pending-review")
+    if status == "context":
+        return "context"
     if status == "source-counterexample":
         return "incorrect-statement"
     if status == "partial":
         return "needs-alignment"
     if status == "needs-review" or (status == "pending-review" and proof_status == "verified"):
         return "needs-review"
+    if proof_status == "verified" and review.get("proofStrategy") == "no-manuscript-proof":
+        return "statement-only"
     return proof_status
 
 

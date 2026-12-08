@@ -225,6 +225,11 @@ def functionEquiv (X Y : ZFSet.{u}) : (X → Y) ≃ {f : ZFSet.{u} // ZFSet.IsFu
   left_inv := evaluate_graph
   right_inv f := Subtype.ext (graph_equals_function f.property)
 
+/-- Original label: `prop:empty-domain-function`.
+Both graph conditions for the empty relation hold vacuously. -/
+theorem empty_is_function (Y : ZFSet.{u}) : ZFSet.IsFunc ∅ Y ∅ :=
+  ⟨fun z hz => (ZFSet.notMem_empty z hz).elim, fun x hx => (ZFSet.notMem_empty x hx).elim⟩
+
 theorem empty_domain_function {Y f : ZFSet.{u}} (hf : ZFSet.IsFunc ∅ Y f) : f = ∅ := by
   apply (ZFSet.eq_empty f).mpr
   intro z hz

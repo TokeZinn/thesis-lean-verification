@@ -35,8 +35,7 @@ theorem above_anti {n : ℕ} (p : Fin n → ℝ) (q : Fin n → Quantity) :
   · simp only [if_neg hi]
     exact zero_le _
 
-/-- Original label: `prop:executable-volume-uniform-price`.
-An ask from a maximizing feasible pair attains the finite threshold maximum at
+/-- An ask from a maximizing feasible pair attains the finite threshold maximum at
 a common price. In the zero-volume case any price suffices. -/
 theorem thresholdVolume_attained {n m : ℕ}
     (ps : Fin n → ℝ) (qs : Fin n → Quantity) (pb : Fin m → ℝ) (qb : Fin m → Quantity) :
@@ -59,6 +58,18 @@ theorem thresholdVolume_attained {n m : ℕ}
     rw [hij, if_pos hp]
     exact min_le_min le_rfl (above_anti pb qb hp)
 
+/-- The nonempty qualifying initial segment ends at its largest index. -/
+private theorem last_prefix {n : ℕ} (q : Fin n → Quantity) (C : Fin n → Prop)
+    [DecidablePred C] (hC : ∀ {i j}, i ≤ j → C j → C i) (hne : ∃ i, C i) :
+    ∃ k, C k ∧ prefixQuantity q k = ∑ i, if C i then q i else 0 := by
+  let S := Finset.univ.filter C
+  have hs : S.Nonempty := by obtain ⟨i, hi⟩ := hne; exact ⟨i, by simp [S, hi]⟩
+  let k := S.max' hs
+  have hk : C k := (Finset.mem_filter.mp (Finset.max'_mem S hs)).2
+  refine ⟨k, hk, Finset.sum_congr rfl fun i _ => ?_⟩
+  have h : i ≤ k ↔ C i := ⟨fun hi => hC hi hk, fun hi => Finset.le_max' _ _ (by simp [S, hi])⟩
+  simp only [h]
+
 /-- Original label: `prop:executable-volume-uniform-price`.
 The manuscript's maximum is an attained greatest element, rather than merely
 a supremum. `Quantity` is the nonnegative real type. -/
@@ -68,11 +79,40 @@ theorem executableVolume_uniformPrice {n m : ℕ}
     IsGreatest (Set.range (fun r : ℝ ↦ min (below ps qs r) (above pb qb r)))
       (equilibriumQuantity ((cumulativeQuantityTuple ⟨n, qs⟩, ⟨n, ps⟩),
         (cumulativeQuantityTuple ⟨m, qb⟩, ⟨m, pb⟩))) := by
-  rw [equilibrium_eq_thresholdVolume ps qs pb qb hs hb]
-  obtain ⟨r, hr⟩ := thresholdVolume_attained ps qs pb qb
-  refine ⟨⟨r, hr.symm⟩, ?_⟩
-  rintro _ ⟨t, rfl⟩
-  exact arbitrary_threshold_le ps qs pb qb t t le_rfl
+  classical
+  let v := fun r => min (below ps qs r) (above pb qb r)
+  have hfin : (Set.range v).Finite := by
+    let B (s : Finset (Fin n) × Finset (Fin m)) := min (∑ i ∈ s.1, qs i) (∑ j ∈ s.2, qb j)
+    apply (Set.finite_range B).subset
+    rintro _ ⟨r, rfl⟩
+    exact ⟨(Finset.univ.filter (fun i => ps i ≤ r), Finset.univ.filter (fun j => r ≤ pb j)),
+      by simp [B, v, below, above, Finset.sum_filter]⟩
+  obtain ⟨_, ⟨p, rfl⟩, hmax⟩ := Set.exists_max_image _ id hfin (Set.range_nonempty v)
+  have upper (r : ℝ) : v r ≤ cumulativeVolume ps qs pb qb := by
+    by_cases h₁ : ∃ i, ps i ≤ r
+    · by_cases h₂ : ∃ j, r ≤ pb j
+      · obtain ⟨i, hi, hqs⟩ := last_prefix qs (fun i => ps i ≤ r) (fun h he => (hs h).trans he) h₁
+        obtain ⟨j, hj, hqb⟩ := last_prefix qb (fun j => r ≤ pb j) (fun h he => he.trans (hb h)) h₂
+        have h := Finset.le_sup (f := fun ij : Fin n × Fin m =>
+          if ps ij.1 ≤ pb ij.2 then min (prefixQuantity qs ij.1) (prefixQuantity qb ij.2) else 0)
+          (Finset.mem_univ (i, j))
+        simpa only [if_pos (hi.trans hj), hqs, hqb] using h
+      · push Not at h₂
+        have hz : above pb qb r = 0 := Finset.sum_eq_zero fun j _ => if_neg (not_le.mpr (h₂ j))
+        simp [v, hz]
+    · push Not at h₁
+      have hz : below ps qs r = 0 := Finset.sum_eq_zero fun i _ => if_neg (not_le.mpr (h₁ i))
+      simp [v, hz]
+  have lower : cumulativeVolume ps qs pb qb ≤ v p := by
+    apply Finset.sup_le
+    intro ij _
+    split_ifs with hp
+    · exact (min_le_min (prefix_le_below ps qs hs ij.1)
+        ((prefix_le_above pb qb hb ij.2).trans (above_anti pb qb hp))).trans
+        (hmax _ ⟨ps ij.1, rfl⟩)
+    · exact zero_le _
+  rw [equilibrium_eq_cumulativeVolume, le_antisymm lower (upper p)]
+  exact ⟨⟨p, rfl⟩, fun _ hr => hmax _ hr⟩
 
 /-- Original label: `lem:state-functionals-permutation-invariant`.
 The volume part, for the actual sorted cumulative quantity formula. The two

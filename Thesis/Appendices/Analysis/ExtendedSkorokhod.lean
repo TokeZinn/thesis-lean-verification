@@ -278,7 +278,7 @@ theorem alignedPathError_truncated (g f : ExtendedRegularPath a b X side)
       min (extendedAlignedPathError g f e) 1 :=
   supPathEDistance_truncated _ _
 
-/-- Original block id: `source:A - appendices/analysis.tex:504:prop:39`.
+/-- Original block id: `source:A - appendices/analysis.tex:509:prop:39`.
 Both implications of the time-change criterion, retaining the original
 extended distances in the Skorokhod and aligned-error formulas. -/
 theorem extendedSkorokhodConvergence_iff_timeChanges

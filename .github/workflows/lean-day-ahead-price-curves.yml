@@ -81,6 +81,7 @@ jobs:
             Thesis.DayAhead.ClearingOperatorPriceCurves.PLParameterMeasure
             Thesis.DayAhead.ClearingOperatorPriceCurves.PLParametrisation
             Thesis.DayAhead.ClearingOperatorPriceCurves.PLSourceRepresentative
+            Thesis.DayAhead.ClearingOperatorPriceCurves.PLSidedInjectivity
             Thesis.DayAhead.ClearingOperatorPriceCurves.PiecewiseAffinePriceCurves
             Thesis.DayAhead.ClearingOperatorPriceCurves.PolygonalInverse
             Thesis.DayAhead.ClearingOperatorPriceCurves.PriceCurveBlockCounts

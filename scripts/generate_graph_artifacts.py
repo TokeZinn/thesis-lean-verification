@@ -10,7 +10,7 @@ from pathlib import Path
 
 from build_lean_inventory import build_inventory as build_lean_inventory
 from audit_formal_scope import load_statuses
-from current_alignment import load_clause_reviews, display_status, current_finding_payload
+from current_alignment import FORMAL_RESULT_ENVS, load_clause_reviews, display_status, current_finding_payload
 from inventory_common import audit_labels_in
 from scrape_thesis_environments import build_inventory as build_thesis_inventory
 from thesis_config import (THESIS_ROOT, review_inputs, source_fingerprint, source_name,
@@ -109,6 +109,14 @@ OBSOLETE_OR_OUT_OF_SCOPE_LABELS = {
 }
 
 STATUS_PALETTE = {
+    "context": {
+        "color": "#647279", "label": "context",
+        "description": "A definition, axiom, example or remark used for context.",
+    },
+    "statement-only": {
+        "color": "#526781", "label": "statement checked",
+        "description": "Lean checks the statement. The manuscript gives no proof to compare.",
+    },
     "verified": {
         "color": "#2f6f59",
         "label": "kernel checked",
@@ -532,7 +540,9 @@ def extract_thesis_metadata(thesis_root: Path) -> dict[str, object]:
                 "sourceFileSha256": record["sourceFileSha256"],
                 "references": list(record.get("references", [])),
                 "proof": {
-                    "line": (proof_record or {}).get("line"),
+                    "line": proof_record["line"],
+                    "source": proof_record["source"],
+                    "sourceFileSha256": proof_record["sourceFileSha256"],
                     "text": proof_text,
                     "references": list((proof_record or {}).get("references", [])),
                     "steps": proof_steps(proof_text),
@@ -676,6 +686,11 @@ def identifier_tokens(value: str) -> set[str]:
 
 
 REPRESENTATIVE_DECLARATION_OVERRIDES = {
+    "prop:sided-parametrisation-injective": "sided_equivalences",
+    "prop:price-impact-curve-properties": "midpointPrice_properties",
+    "prop:battery-sublinear-scaling": "sublinear_scaling",
+    "prop:app-isotonic-properties": "priceFit_eq_clip",
+    "prop:parser-two-level-exactness": "twoLevelExact",
     "prop:executable-volume-uniform-price": "executableVolume_uniformPrice",
     "prop:identifier-clearing-properties": "clearing_properties",
     "defn:identifier-clearing-operator": "clearMarket",
@@ -706,12 +721,29 @@ REPRESENTATIVE_DECLARATION_OVERRIDES = {
 }
 
 NODE_NARRATIVE_OVERRIDES = {
+    "prop:sided-parametrisation-injective": {
+        "explanation": "Two curves have the same normalised graph exactly when their sided representatives agree pointwise or in L². The induced distance makes the normalised graphs isometric to their image.",
+        "strategy": "Continuity recovers the first coordinate everywhere. Its finitely many affine pieces send the exceptional null set to a null set. The price coordinates therefore agree on a dense set of physical quantities. Right limits and the terminal left limit give equality on the whole interval. A singleton domain is handled separately.",
+    },
+    "prop:price-impact-curve-properties": {
+        "explanation": "For a monotone excess function with constant tails and affine price gaps, each admissible quantity has a nonempty compact interval of clearing prices. The interval midpoints form a nondecreasing piecewise-affine curve.",
+        "strategy": "Join the vertical segments at price nodes to the intervening affine segments. Horizontal slices are compact and nonempty. Monotonicity orders the slices. Sorting their vertex quantities gives singleton cells and open intervals on which the midpoint follows a transposed segment.",
+    },
+    "prop:app-isotonic-properties": {
+        "strategy": "Use projection onto the closed convex sets. Two-sided perturbations on fitted level blocks give orthogonality of the residual to the clipped fit. The coordinatewise clipping inequality then gives the variational inequality for the bounded projection.",
+    },
+    "prop:battery-sublinear-scaling": {
+        "strategy": "Rescale a feasible large schedule by the reciprocal of the scale factor. Homogeneity of the conversion map and interval convexity preserve hourly feasibility. Split the cash comparison by the sign of the converted quantity, sum over hours and take the attained maxima.",
+    },
+    "lem:regular-paths-bounded-borel": {
+        "explanation": "The existing Lean declarations give one-sided measurability and boundedness for finite-valued metrics.",
+        "strategy": "The manuscript takes limits of grid step functions and uses a monotone subsequence for boundedness. The existing Lean declarations use open neighbourhoods and compact local boundedness. The continuous extended-metric clause remains open here.",
+    },
     "prop:executable-volume-uniform-price": {
         "strategy": (
-            "The thesis bounds feasible prefix pairs by common-price volume, then chooses "
-            "the last qualifying indices for the reverse bound. Lean factors these comparisons "
-            "through the finite maximum over price-cut pairs. An ask from a maximizing pair "
-            "attains that volume at a common price. If the maximum is zero, zero is a witness price."
+            "The finite set of qualifying order subsets gives an attained maximum over prices. "
+            "At a common price the last qualifying indices give both prefix sums. Conversely, "
+            "each feasible prefix pair is bounded by the volume available at its ask price."
         ),
     },
     "prop:identifier-clearing-properties": {
@@ -1168,16 +1200,24 @@ def load_overrides() -> dict[str, object]:
 
 
 def make_summary(nodes: list[dict[str, object]], edges: list[dict[str, str]]) -> dict[str, int]:
+    visible = [n for n in nodes if n.get("thesisRefs")]
+    results = [n for n in visible if n["kind"] in FORMAL_RESULT_ENVS]
     summary = {
+        "visibleNodes": len(visible),
+        "hiddenLeanKeys": len(nodes) - len(visible),
+        "formalResults": len(results),
+        "kernelCheckedResults": sum(n["proofStatus"] == "verified" for n in results),
+        "formalResultsWithProof": sum(bool(n.get("thesisProof")) for n in results),
+        "flaggedFormalResults": sum(n["alignmentStatus"] == "partial" for n in results),
         "nodes": len(nodes),
         "edges": len(edges),
-        "mappedToLean": sum(bool(node["mappedToLean"]) for node in nodes),
+        "mappedToLean": sum(bool(node["mappedToLean"]) for node in visible),
         "renderedThesisSvgs": sum(bool((node.get("thesisSvg") or {}).get("svg")) for node in nodes),
         "renderedThesisProofSvgs": sum(bool((node.get("thesisProof") or {}).get("svg")) for node in nodes),
         "thesisIssues": sum(bool(node.get("thesisIssue")) for node in nodes),
     }
     for status in STATUS_PALETTE:
-        summary[status.replace("-", "_")] = sum(node["status"] == status for node in nodes)
+        summary[status.replace("-", "_")] = sum(node["status"] == status for node in visible)
     return summary
 
 
@@ -1217,7 +1257,7 @@ def build_bridge_payload(
         if svg.get("path"):
             statement_svg = {
                 "svg": svg["path"],
-                "source": source or svg.get("source", ""),
+                "source": source,
                 "line": thesis.get("line") if thesis else svg.get("line"),
                 "repoPath": svg.get("repoPath"),
             }
@@ -1227,7 +1267,7 @@ def build_bridge_payload(
         if proof or proof_svg:
             thesis_proof = {
                 "svg": proof_svg,
-                "source": source or svg.get("source", ""),
+                "source": (proof or {}).get("source") or svg.get("proofSource") or source,
                 "line": (proof or {}).get("line") or svg.get("proofLine"),
                 "text": (proof or {}).get("text", ""),
                 "references": (proof or {}).get("references", []),
@@ -1387,14 +1427,15 @@ def build_bridge_payload(
             "sourceRoot": metadata.get("sourceRoot"),
             "status": ("formal-review-complete" if all(
                 node.get("alignmentStatus") in {"aligned", "model-assumptions-aligned", "source-counterexample"}
-                for node in nodes if node.get("thesisRefs")) else "needs-review"),
+                for node in nodes if node.get("thesisRefs") and node["kind"] in FORMAL_RESULT_ENVS)
+                else "needs-review"),
             "scope": "formal-statements-and-proofs",
             "findings": current_finding_payload(PROJECT_ROOT)["issues"],
             "resolvedFindings": current_finding_payload(PROJECT_ROOT)["resolvedIssues"],
             "qualifications": current_finding_payload(PROJECT_ROOT).get("qualifications", []),
             "reviewReport": current_finding_payload(PROJECT_ROOT).get("report"),
             "findingsSourceMatches": metadata.get("sourceHashes") == current_finding_payload(PROJECT_ROOT)["sourceHashes"],
-            "notice": "Inventories the formal blocks selected by the current master.tex. Kernel checks, source links and manual clause alignment are separate. The linked review records qualifications about empirical results.",
+            "notice": "Scope follows the lemmas, propositions, theorems and corollaries in the active master. Each review identifies the available manuscript proof and any outstanding difference.",
         },
         "generatedAt": None,
         "source": {

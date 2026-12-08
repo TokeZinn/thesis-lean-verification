@@ -41,7 +41,8 @@ theorem norm_cellMean_sq (s : Finset ι) (y : ι → H) :
   rw [cellMean, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, gramBlock_eq_inner,
     real_inner_self_eq_norm_sq]
 
-/-- Chapter 5, lines 344–348. -/
+/-- Original label: `prop:gram-split-gain-bound`.
+Chapter 5, lines 344–348. -/
 theorem impurity_eq_secondMoment_sub_mean (s : Finset ι) (hs : s.Nonempty) (y : ι → H) :
     impurity s y = (s.card : ℝ)⁻¹ * (∑ i ∈ s, ‖y i‖ ^ 2) - ‖cellMean s y‖ ^ 2 := by
   have h := cell_sum_squares s hs y 0
@@ -69,7 +70,8 @@ theorem impurity_eq_pairwise (s : Finset ι) (hs : s.Nonempty) (y : ι → H) :
   have hn : (s.card : ℝ) ≠ 0 := by exact_mod_cast hs.card_ne_zero
   field_simp
 
-/-- Chapter 5, line 365: the complete Gram-block formula for impurity. -/
+/-- Original label: `prop:gram-split-gain-bound`.
+Chapter 5, line 365: the complete Gram-block formula for impurity. -/
 theorem impurity_eq_gram (s : Finset ι) (hs : s.Nonempty) (y : ι → H) :
     impurity s y = (s.card : ℝ)⁻¹ * (∑ i ∈ s, inner ℝ (y i) (y i)) -
       (s.card : ℝ)⁻¹ ^ 2 * gramBlock s s y := by

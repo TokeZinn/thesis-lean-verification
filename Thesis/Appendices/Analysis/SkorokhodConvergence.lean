@@ -41,7 +41,7 @@ theorem alignedPathError_interpolation_le (f g : RegularPath a b X side)
   rw [hfirst] at h
   exact h.trans (add_le_add le_rfl hsecond)
 
-/-- Original block id: `source:A - appendices/analysis.tex:504:prop:39`.
+/-- Original block id: `source:A - appendices/analysis.tex:509:prop:39`.
 The reverse implication is valid for arbitrary metric state spaces. -/
 theorem skorokhodConvergence_of_timeChanges_core (hab : a ≤ b)
     (F : ℕ → RegularPath a b X side) (f : RegularPath a b X side)

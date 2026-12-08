@@ -53,6 +53,7 @@ jobs:
             Thesis.Appendices.DayAheadNumerical.EmpiricalCalendar
             Thesis.Appendices.DayAheadNumerical.ForecastReader
             Thesis.Appendices.DayAheadNumerical.GridFits
+            Thesis.Appendices.DayAheadNumerical.IsotonicClipping
             Thesis.Appendices.DayAheadNumerical.GridPAVA
             Thesis.Appendices.DayAheadNumerical.NumericalDecoding
             Thesis.Appendices.DayAheadNumerical.NumericalEmbedding

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from build_thesis_fixes import _audit_fix_sources
-from scrape_thesis_environments import CHAPTER_COMMAND_RE, HEADING_RE
+from scrape_thesis_environments import CHAPTER_COMMAND_RE, HEADING_RE, optional_title
 from inventory_common import latex_plain_text
 from thesis_config import REVIEW_RELATIVE, review_inputs, stored_path_name, validate_release_metadata
 
@@ -28,6 +28,23 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(HEADING_RE.search(text).group(1), "chapter")
         self.assertEqual(latex_plain_text(r"\modifiedtext{Hilbert-Valued Curve\\Processes}"),
                          "Hilbert-Valued Curve Processes")
+
+    def test_citation_brackets_in_environment_title(self) -> None:
+        text = r"[A theorem {\citep[Chapter 2]{book}}] Let $X$ be a set."
+        title, end = optional_title(text, 0)
+        self.assertIn(r"\citep[Chapter 2]{book}", title)
+        self.assertEqual(text[end:].strip(), "Let $X$ be a set.")
+
+    def test_appendix_proof_locations(self) -> None:
+        for label, source in {
+            "prop:pl-encoding-measurable": "A - appendices/day-ahead-numerical-implementation.tex",
+            "thm:scores-sigma-algebra": "A - appendices/functional-analysis.tex",
+        }.items():
+            block = self.thesis["environments"][self.thesis["byId"][self.thesis["byLabel"][label]]]
+            self.assertNotEqual(block["source"], source)
+            self.assertEqual(block["proof"]["source"], source)
+            self.assertGreater(block["proof"]["line"], 1)
+            self.assertTrue(block["proof"]["svg"])
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -142,7 +159,10 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(summary["unmappedBlockCount"],
                          sum(not b["leanDeclarations"] for b in self.coverage["blocks"]))
         for block in self.coverage["blocks"]:
-            self.assertTrue(block["clauseReview"]["fresh"], block["key"])
+            if block["environment"] in {"thm", "lem", "prop", "cor"}:
+                self.assertTrue(block["clauseReview"]["fresh"], block["key"])
+            else:
+                self.assertEqual(block["alignmentStatus"], "context", block["key"])
             if block["leanDeclarations"]:
                 self.assertEqual(block["verificationStatus"], "kernel-checked", block["key"])
             if block["alignmentStatus"] == "partial":
@@ -160,9 +180,9 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(regression["alignmentStatus"], "aligned")
         truncation = next(r for r in self.coverage["blocks"]
                           if r["key"] == "rem:extended-metric-convention")
-        self.assertEqual(truncation["alignmentStatus"], "aligned")
+        self.assertEqual(truncation["alignmentStatus"], "context")
         void = next(row for row in self.coverage["blocks"] if row["label"] == "rem:void-modification")
-        self.assertEqual(void["alignmentStatus"], "aligned")
+        self.assertEqual(void["alignmentStatus"], "context")
 
     def test_fix_source_audit_rejects_wrong_replacement_base(self) -> None:
         with self.assertRaisesRegex(ValueError, "same-stem replacement base"):

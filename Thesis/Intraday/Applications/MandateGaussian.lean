@@ -265,7 +265,8 @@ theorem GaussianInput.martingale {Ω : Type*} [MeasurableSpace Ω]
   rw [information_eq_nat]
   exact (g.martingale_nat TV hTV).condExp_ae_eq hij
 
-/-- The source proposition as a conjunction: exact total variation almost
+/-- Original label: `prop:mandate-martingale`.
+The source proposition as a conjunction: exact total variation almost
 surely, a uniformly bounded path, and its actual natural-filtration martingale.
 Both strict source positivity hypotheses are stronger than those needed here. -/
 theorem GaussianInput.specification {Ω : Type*} [MeasurableSpace Ω]

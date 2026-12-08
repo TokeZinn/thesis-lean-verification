@@ -635,6 +635,15 @@
       "projectAxioms": [],
       "status": "kernel-checked"
     },
+    "Thesis.DayAhead.BatteryValuation.FeasibleWith": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
     "Thesis.DayAhead.BatteryValuation.Schedule": {
       "axioms": [
         "Classical.choice",
@@ -725,6 +734,15 @@
       "projectAxioms": [],
       "status": "kernel-checked"
     },
+    "Thesis.DayAhead.BatteryValuation.payoffWith": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
     "Thesis.DayAhead.BatteryValuation.payoff_scale_le": {
       "axioms": [
         "Classical.choice",
@@ -780,6 +798,15 @@
       "status": "kernel-checked"
     },
     "Thesis.DayAhead.BatteryValuation.stored_scale": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.BatteryValuation.sublinear_scaling": {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2785,6 +2812,24 @@
       "projectAxioms": [],
       "status": "kernel-checked"
     },
+    "Thesis.DayAhead.FinitePolygonInverseAffinity.midpointPrice_affinePartition": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.FinitePolygonInverseAffinity.midpointPrice_affine_between_vertices": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
     "Thesis.DayAhead.FinitePolygonInverseAffinity.midpoint_affine_on_vertex_gap": {
       "axioms": [
         "Classical.choice",
@@ -2975,6 +3020,15 @@
       "status": "kernel-checked"
     },
     "Thesis.DayAhead.FinitePricePathSource.mem_vertical": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.FinitePricePathSource.midpointPrice_properties": {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -4334,6 +4388,15 @@
       "status": "kernel-checked"
     },
     "Thesis.DayAhead.GridFits.priceFit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.GridFits.priceFit_eq_clip": {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -10863,6 +10926,51 @@
       "status": "kernel-checked"
     },
     "Thesis.DayAhead.PLParametrisation.value_monotone": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.PLSidedInjectivity.graphEncoding_injective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.PLSidedInjectivity.graphEncoding_isometry": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.PLSidedInjectivity.graphPointwise_injective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.PLSidedInjectivity.normalGraph_eq_of_hilbert_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.PLSidedInjectivity.sided_equivalences": {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35462,6 +35570,14 @@
       "projectAxioms": [],
       "status": "kernel-checked"
     },
+    "Thesis.Foundations.Preliminary.SetTheory.ZFC.empty_is_function": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
     "Thesis.Foundations.Preliminary.SetTheory.ZFC.evaluate": {
       "axioms": [
         "Classical.choice",
@@ -38792,6 +38908,15 @@
       "status": "kernel-checked"
     },
     "Thesis.Foundations.Stochastic.KernelHilbert.grothendieckRel_equivalence": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.Foundations.Stochastic.KernelHilbert.grothendieckRel_iff_difference_eq": {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -51420,25 +51545,25 @@
   "schemaVersion": 1,
   "scope": "transitive Lean axiom dependencies; prose alignment requires separate review",
   "sourceHashes": {
-    "Formalization.lean": "b952daa79c83c44a8cef0cf575ae673f8da798f1c8337bc9a0f544a4072731bb",
+    "Formalization.lean": "8a9a183e1b87257fbcecc50d5f530dcd8c1094593fca0b1d9b9faaf543698a64",
     "Thesis/Appendices/Algebra/Algebra.lean": "0a816dd5b54da16034941a6fd1f914db98095181f5e34ab8b1f55ed15ffd4526",
     "Thesis/Appendices/Algebra/CompletionScope.lean": "d7830e01f5560b341465c710829cca924746a096537e86309a560cca68b65d82",
     "Thesis/Appendices/Algebra/DoctoralAlgebra.lean": "949451a3d38fddeaebad74e11ced1ab1eeb5edc69c9b3df11f781b02a83052fa",
     "Thesis/Appendices/Algebra/GroupCompletion.lean": "6ab74765889360f10aa004a190132505df144362193cc6c036338e2e7fb3a898",
-    "Thesis/Appendices/Analysis/Analysis.lean": "56f1006810472120a98aa26250947415f43a484cae9274b5c95a5e2174aa7055",
-    "Thesis/Appendices/Analysis/AnalysisBasic.lean": "64437ed5dea053c6d3dbbb34610b0a5e6e24c055b7c2e1e2dd8750882acb6e0a",
+    "Thesis/Appendices/Analysis/Analysis.lean": "88ec102bf60df8c2c5a3d9b170db124521e682bba6b5a32c0f9c69957fed3a25",
+    "Thesis/Appendices/Analysis/AnalysisBasic.lean": "331b7c9298bacf47cdd21640dd3c09daf3ba97c4aea4528c34f147265dcbcc37",
     "Thesis/Appendices/Analysis/BoundedMetric.lean": "13ef96b7f7fdd2a7a2dedb59e5cc788733ab0ce1a6ecd06122c7d74093300b9e",
     "Thesis/Appendices/Analysis/ContinuousPathSource.lean": "b303b28f0a3634cdaa636ba9321fe932e2c5d06376b05aa875fef85009c2c056",
     "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
     "Thesis/Appendices/Analysis/DoctoralPolish.lean": "bbe9a54d798f6987a72a0486ae993eedb802d6d0e6c9b55297229b056a66959d",
     "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
-    "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "3f75fa48eb22961e33e524a67179a3ad8714f13c436a2254dc421957b40863f0",
+    "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
     "Thesis/Appendices/Analysis/RegularPathSupremum.lean": "ef9a8734371bc3a0efec548009c4ca0fb0b49056983ae1b7822ee395c30279c4",
     "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
     "Thesis/Appendices/Analysis/SkorokhodCompleteness.lean": "06ca49f7e36f90a22a42ba244294bd8cb1db7e20484df983fbd2edc6984e6e7f",
-    "Thesis/Appendices/Analysis/SkorokhodConvergence.lean": "bab3a0b8cbd827140a98887cd145ed6049460140bc78f65edea657102a255a32",
+    "Thesis/Appendices/Analysis/SkorokhodConvergence.lean": "a66a32f95daa799c461c566d39471f0c0e9ec0ce7e3262a67b373a676b9adae1",
     "Thesis/Appendices/Analysis/SkorokhodInterpolation.lean": "1d57014724306d71a218468305ec9a843bb73d0ef866b4a64f890159a6f16fae",
-    "Thesis/Appendices/Analysis/SkorokhodMetricCore.lean": "30121e8120be1af79005f224bb51c6d1978dfdb47efbc58b5a13cbb670746abf",
+    "Thesis/Appendices/Analysis/SkorokhodMetricCore.lean": "aaa1b886096fea390957a60e9cb7e2b8dcb11d53c19b438259809472461a2d8f",
     "Thesis/Appendices/Analysis/SkorokhodPartitions.lean": "87d1e58614241934686bc20583f983e63ec41e8ceeba26b093b65ccebf8b58f5",
     "Thesis/Appendices/Analysis/SkorokhodRegularity.lean": "0296e4508c097c7775e809ccfa3223be452885635341c7def0a3765a063edb29",
     "Thesis/Appendices/Analysis/SkorokhodReversal.lean": "62a123a900c657593d770d80e8fd4ff21d79f4312bdd23ce499527d53675d1c4",
@@ -51454,6 +51579,7 @@
     "Thesis/Appendices/DayAheadNumerical/ForecastReader.lean": "0acd8998135f269c9db3d95e6540580a292a81ae5272503a5610111f70a1a59b",
     "Thesis/Appendices/DayAheadNumerical/GridFits.lean": "a3486942103edbf5eef351145b1c004edbd2dcedda3b12260f09fe9bfc32e97e",
     "Thesis/Appendices/DayAheadNumerical/GridPAVA.lean": "798c95f7902982231d22c1c69b6e923371d084673259681e88cf036cd6bb6ae1",
+    "Thesis/Appendices/DayAheadNumerical/IsotonicClipping.lean": "83be24af1ead1b17f84e0efa0ca795ea79ffaaaae8c88e1238a1b3516b052a7a",
     "Thesis/Appendices/DayAheadNumerical/NumericalDecoding.lean": "73ba9e65efd30052a1015a46a91b6ea52381852a4babca75a716febe371b837d",
     "Thesis/Appendices/DayAheadNumerical/NumericalEmbedding.lean": "f0b22a52bcd597c5e8df4422944e6977b22e4bbe7294370766907ee6efe7c963",
     "Thesis/Appendices/DayAheadNumerical/NumericalRepresentation.lean": "3ee40abec2cb6a27d9129cf7bcd7ca55eefcd8679d02f1177e62925d30b50c42",
@@ -51485,23 +51611,23 @@
     "Thesis/Appendices/MeasureTheory/ConditionalDistribution.lean": "4247bccb0450489297e9846417e7f782776d090439a5299ec20dc1a431302001",
     "Thesis/Appendices/MeasureTheory/ExtendedFubini.lean": "98eb52f16ff66f5da422b4f90f3b79fa5838ec16bf2182bf6391762d118b5889",
     "Thesis/Appendices/MeasureTheory/ExtendedProkhorov.lean": "d9dac27d771e02a47dbaa1d8e0840075edac5c8adc622bead6593818d3003eeb",
-    "Thesis/Appendices/MeasureTheory/ExtendedRandomMeasures.lean": "0b73baa45ebc222a0c235928133a730553cdb25dd004c0a8f0dfd02d250cc73c",
-    "Thesis/Appendices/MeasureTheory/MeasureTheory.lean": "884071b84c7a800a65163f119c67e740329c1408d18817dac60c1801d450b1ea",
+    "Thesis/Appendices/MeasureTheory/ExtendedRandomMeasures.lean": "df0997007c48d8617c197462087cc72e09e5d4f6bd6ca54cc12a53c956b9f2e2",
+    "Thesis/Appendices/MeasureTheory/MeasureTheory.lean": "c526db34ced55bc24748809eac0934c62d8ff0208dfb43b94918f3c8780845e0",
     "Thesis/Appendices/MeasureTheory/RegularPathRecovery.lean": "9726d1717fb2014c0bedb5acf6267e7b2961f1b3f0c48e8ae30f19316968d904",
     "Thesis/Appendices/SetTheory/AppendixSourceProofs.lean": "a0b1fabd92d6850fe101fd63e8eb0268ad8d1c50998f1557072c6e60b9f5056f",
     "Thesis/Appendices/SetTheory/DoctoralSetTheory.lean": "9789667f3c83a33a8cc515d779293834f21153fc1b69fd40d245125a51df032a",
     "Thesis/Appendices/SetTheory/SetConstructions.lean": "265f952ce19195c1be22e2e096b606341bf5a9727bb1093d4584fcea21234e8f",
     "Thesis/Appendices/SetTheory/SetTheory.lean": "02abef4a0e2bea5397209d92646a72c193459280d3c031a7e1a0a9d82f455eed",
-    "Thesis/Appendices/SetTheory/ZFCFoundations.lean": "3c9f835ae1a3061c6f7ea880d1c4349dfa3067753977901957212a688a69d7ba",
+    "Thesis/Appendices/SetTheory/ZFCFoundations.lean": "f04d4f94401c8eb7df690c4dc8048a696efc1ef17fdfc53b4eafdcbb8b8c4eab",
     "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e",
     "Thesis/Context/External.lean": "d947615c0546f934e1d7d7e6ba48da844d32d4d4598d5bcce5ce15a4d9bedd02",
     "Thesis/Context/MarketPrinciples.lean": "92b7543aa4ec493be490d9ff4f7356e19e7193c7e3786c3ab9822d9dd17c8316",
     "Thesis/Context/MoorePenrose.lean": "c9e108c76a8c122c45ac2e59f1d9022bb1aaa9b483a704300823def450660a64",
     "Thesis/Context/ReviewScopeRepairs.lean": "dd2e63ff588d4406599299df02e10f56829879a8d9bd29180753fbb84621f2de",
-    "Thesis/Context/ThesisContext.lean": "a7c38989ad250d81150349d1607eed14bf7aa0ae86e26bba7ec37088dd40c87f",
+    "Thesis/Context/ThesisContext.lean": "89620336c2763f14830ad766663de1435a6c8b85eb0a74482f1bb42aa3831258",
     "Thesis/DayAhead/Applications/BatteryControl.lean": "55c63317ee2839860f18e9f8b7b149be778c91eac43939721c6caa45e1d7a5af",
-    "Thesis/DayAhead/Applications/BatterySourceScope.lean": "528b0ddc6d54084fcf1a28b33fed0d3c373e09e688e9f8bde7ae60f298525e25",
-    "Thesis/DayAhead/Applications/BatteryValuation.lean": "9394d39b548883c0f093f01835f3110c18a18c9250fb70e634e1818171649b60",
+    "Thesis/DayAhead/Applications/BatterySourceScope.lean": "d2dc3a6de73398460f9fb2ee5f6869a2f6ec3140ef55ab7ece251193c53f16a9",
+    "Thesis/DayAhead/Applications/BatteryValuation.lean": "4965e12e277b6db6ec619e12e5f2249fc80209c77120529b527834cb58e035df",
     "Thesis/DayAhead/Applications/RenewablePayoff.lean": "1996347cf2e77cee290a2e7d79f838ddebbb855c9022ee982320268ae26f5a87",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/CanonicalSidedCertificate.lean": "c9a82388b6d19ac8936e16921099a2523c5f58af823d7c415b9f9d6df049a7d7",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/CanonicalSidedEncoding.lean": "2324f761bb117e7d1bc2a60772bfe63bb88b8ca11a14a35294b6e009128f5765",
@@ -51522,8 +51648,8 @@
     "Thesis/DayAhead/ClearingOperatorPriceCurves/ExcessSupply.lean": "f1cc74333f8fb8845f75410cb188d0869b8c7154668ae4bf3e775a220607103d",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/FiniteNodeEnumeration.lean": "337b224334ebcc934ecb512cff90361685083fb7aeae64488c97d1d11ba12b43",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/FinitePolygonInverse.lean": "02091c4a9cfcb849b86dde8edef90953bf8e4b9171976901a1ce9f1a21815ab9",
-    "Thesis/DayAhead/ClearingOperatorPriceCurves/FinitePolygonInverseAffinity.lean": "8d71e5cd0eff01c32ce669594e33e21591801613899671e3bfc4d6a88e7f36c5",
-    "Thesis/DayAhead/ClearingOperatorPriceCurves/FinitePricePathSource.lean": "cd1e444c656b0bb92491ec88e16251585441c7abaa3ae3b219449c0a4b8cb986",
+    "Thesis/DayAhead/ClearingOperatorPriceCurves/FinitePolygonInverseAffinity.lean": "14fb90f06caeaaf3bd3392a6b9c19e2215f44b8d47c5e3b124568b0ca8494c25",
+    "Thesis/DayAhead/ClearingOperatorPriceCurves/FinitePricePathSource.lean": "af2504a8868d32585282eaf8d2bbf279f5f89662821b37ebc5a9867829b2b15b",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/GraphAdmissibleCone.lean": "8a500ad67af443e409e57615cd6bc8e428b0fe959ebf7a48be6692f145ab47b3",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/ImpactBaseline.lean": "3702e1fa8dd5a0be9f1507d08eac3c0df2637ef3bce4dfbc23bad61dfe57bdf4",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/ImpactBooks.lean": "0e545bfe718a16890ded069d887b18f866b43bde72059a757e3ddf1a47213ad1",
@@ -51562,6 +51688,7 @@
     "Thesis/DayAhead/ClearingOperatorPriceCurves/PLLinearCone.lean": "4546b3358125bb55e84066b597b6f597ce35a4ead7b82191781ed902865e8177",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/PLParameterMeasure.lean": "716c61f7b77cb7fcef2bb7e08baf366ed27472d80616f4bde1401a64913457b7",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/PLParametrisation.lean": "2b07ea301bbefd36466e33a91b00439833ed1b583b63bc070417c2d7c98bdb74",
+    "Thesis/DayAhead/ClearingOperatorPriceCurves/PLSidedInjectivity.lean": "3e9abf908d87f315487093e3888be31edc6c6c4ba6ff22f94783c8542d1a9320",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/PLSourceRepresentative.lean": "08470b680f9ad722c9996bdde9402fb837924b8b1f8c8d26c703d32e6794ea69",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/PiecewiseAffinePriceCurves.lean": "1fc950e0db63866959c84989994429ae467c569c09733a33b064d77df1f1d79b",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/PolygonalInverse.lean": "4c4a76f442a620e6c3f36858804dfbb6ac965ed821eb799f286ef5e0176681d3",
@@ -51611,7 +51738,7 @@
     "Thesis/DayAhead/ForecastingImpact/ShapleyPermutations.lean": "088389aebf1de9f1488090068de51dfdba7a133ad8ff5000d0612f273fd88175",
     "Thesis/DayAhead/ForecastingImpact/ShapleySampling.lean": "5cf78f4abf53638d6dd90239cc24002357b16c2b698e2bedfe4fc6dfa94b6c8d",
     "Thesis/DayAhead/ForecastingImpact/SpectralSplitBound.lean": "33f6284d64ac4c425c67641461a5cb51ec370dfbef33610ba28d5233d986d8a4",
-    "Thesis/DayAhead/ForecastingImpact/TreeImpurity.lean": "6696f8be9291914b24954dc99d1e57266e60c87afe8516745877bc723a63a429",
+    "Thesis/DayAhead/ForecastingImpact/TreeImpurity.lean": "929dd52ee445bbb439014693047783b66a620e7eb884c8e29ef38333c452f106",
     "Thesis/DayAhead/FunctionalDataAnalysis/ConditionalBasisSource.lean": "ffdeecd6960a2837815085fd4004287235275e358c62cd81c4daecf7bdf8c331",
     "Thesis/DayAhead/FunctionalDataAnalysis/FunctionalData.lean": "7fe585d4af3d99ac87b9f85e72c506fff199baf416500f396ce71ce0c0923b67",
     "Thesis/DayAhead/FunctionalDataAnalysis/HilbertSchmidtCovariance.lean": "769bc754108f843a8edd7c13f1e65cef4653ce0bcbeff85be65538caab349888",
@@ -51634,7 +51761,7 @@
     "Thesis/Foundations/MarketClearing/Alignment.lean": "7a7920b381825726a7329e7c5ecc757549ad2c3a4e4701c250bbdda40d1cc4a9",
     "Thesis/Foundations/MarketClearing/DoctoralLayerBorel.lean": "024d9baeed10b31e2f883a9c4b8a7a51ad27bab57dcc6e315b31a4ab2aa02b0b",
     "Thesis/Foundations/MarketClearing/DoctoralPermutation.lean": "42e41ff7ead6ce09966fab7c560d7f3405c2821679b3d693ff3c3ac2b833c1dc",
-    "Thesis/Foundations/MarketClearing/DoctoralResults.lean": "927466f19542637969a9f464df75b76d87ecd062d8e743882550bbec52423c7a",
+    "Thesis/Foundations/MarketClearing/DoctoralResults.lean": "bf976fca6336be4bcf23121d6c484cc10db6292bae1228494c37154ea2537d29",
     "Thesis/Foundations/MarketClearing/DoctoralSemicontinuity.lean": "7b56769314381ab3509c92933daf2f758079d892885d15172651317dddbdaa17",
     "Thesis/Foundations/MarketClearing/DoctoralSemicontinuitySource.lean": "39102ae586c2c63eaa5cc2747e59c0e33991a06b35cabda8573818cbda15a77d",
     "Thesis/Foundations/MarketClearing/Equilibrium.lean": "1ce38c7811bc0d720e5d54e0ebbdbd67162222370719a0cbd6b2368fe0ad9b81",
@@ -51647,7 +51774,7 @@
     "Thesis/Foundations/MarketClearing/Sorting.lean": "1b0ce1b804441f09e6f7a1e4a756145019db8dca6a19c3f438804269580bf46b",
     "Thesis/Foundations/MarketClearing/ThresholdClearing.lean": "8c09c9b35e0647d473b6dc0dd1345bf415f9b9d2be88ccc783ebbfa33507b106",
     "Thesis/Foundations/MarketClearing/ThresholdMarginals.lean": "710786248651d13af4df6b198a5fc59714ff3d746b274d5358bef377309e685e",
-    "Thesis/Foundations/MarketRepresentation/BorelProductScope.lean": "a7f4ffaf3abd7d2948cec46efb028eb2d6c039a630075546c819ab7f10e3ba05",
+    "Thesis/Foundations/MarketRepresentation/BorelProductScope.lean": "03027806692b6b9154e5a151133d28299d394f4777d7e15c932e1f63f48ad88d",
     "Thesis/Foundations/MarketRepresentation/ConfigurationScope.lean": "7658d91be6701064dc9b32772308c97c699b94cb0f3e89825f3f1417fa965e63",
     "Thesis/Foundations/MarketRepresentation/DisjointUnion.lean": "8aef4341965e0c7f85c5c8dcb811afb16862807322d75b4e0631aad049c2df95",
     "Thesis/Foundations/MarketRepresentation/DisjointUnionTopology.lean": "040aaa3fd6741cd6afe8c39de84b650639035ea7021f73f6e6fe87d440c1fa87",
@@ -51662,10 +51789,10 @@
     "Thesis/Foundations/MarketRepresentation/OrderTies.lean": "2a30035519e646be670a1916288a6aa539577eda44c8ffdd73cae41dfe77080b",
     "Thesis/Foundations/MarketRepresentation/OrderTopology.lean": "e2c243098b02dff7f956ec9150c90728731fc090e2e7bd78408db2ea31db58c1",
     "Thesis/Foundations/MarketRepresentation/TupleIsometries.lean": "42dfcc8339c85f0a34f2df36c9eb2beca4543a0a579d99dfd8a7efb9e49d31d8",
-    "Thesis/Foundations/MarketRepresentation/TupleSortingAlignment.lean": "e90ab968793230ccb0ccc4c82bfe52e38a39506a8838f132813aa6e24ea75e52",
+    "Thesis/Foundations/MarketRepresentation/TupleSortingAlignment.lean": "9dcb95535471010312f151f64860d0684e55d1c6d4021a22f399e92b13ed0e43",
     "Thesis/Foundations/MarketRepresentation/TupleTopologyAlignment.lean": "d1b706084079cf4e73dbf10ea078849861d840d1e47f5473777bfff82ada5960",
     "Thesis/Foundations/MarketRepresentation/TuplesBasic.lean": "c0ec29cd4c8905b3be2682c6e73e67ca6eeed7a2b1d089b81af4385e1e67653d",
-    "Thesis/Foundations/MarketRepresentation/TuplesMeasurableSorting.lean": "cc7ad8100506bc0464345e01074fa5552c0a1d202a7459b55f29c345590fd5b8",
+    "Thesis/Foundations/MarketRepresentation/TuplesMeasurableSorting.lean": "6e4d785f82bcbb1a054be0374900345ff6c0d851b6ce6996f8765a294a635e27",
     "Thesis/Foundations/MarketRepresentation/TuplesMetricTopology.lean": "88c710866f25bb17764cce97a8d214bfffae4a8faf43915d7dba5d161bb5d527",
     "Thesis/Foundations/MarketRepresentation/TuplesSorting.lean": "d60f4ed7e84a8ad8b2b73ba7887ea82d704a4c61fc4823f6b4b87b96d9d25c96",
     "Thesis/Foundations/Stochastic/AtomicDecomposition.lean": "207e94461a48c73985f1ca5c787fd831c0b260e9b97c77378423098deae5ed09",
@@ -51675,10 +51802,10 @@
     "Thesis/Foundations/Stochastic/FiniteMeasureCompleteness.lean": "787b2a46309f7355339756064248c362e35f4ee99652fd8a5f456555ccd7746b",
     "Thesis/Foundations/Stochastic/FiniteMeasureDensity.lean": "e7bd9f833c6827369f056075bae0bbc985418b81526c0b7cc0c5a50e4244c76e",
     "Thesis/Foundations/Stochastic/FiniteMeasureProkhorov.lean": "1815f0f60bdcab4dfc28f3c3575f49d8e997f36c0d078c3206d96280d02d60d3",
-    "Thesis/Foundations/Stochastic/GrothendieckSource.lean": "1edfc3a891d6a0a9bd78acdb545a3f721af9a2784cd4cfd1f291a15984135946",
+    "Thesis/Foundations/Stochastic/GrothendieckSource.lean": "dc8c798ee9876d82bd0867392f1f7a2cb8af200917931ca9fa6c346b6d40f0de",
     "Thesis/Foundations/Stochastic/IntegerMeasureCompleteness.lean": "13b42c8c4869856a02ffe80ff32ab9881534bad1b2bc7cdc2220c6c236aa9ae1",
     "Thesis/Foundations/Stochastic/IntegerMeasureSeparability.lean": "ae8a6906399ab6218e43f5f99b7746fbae49cf4a1866846b3c74cb1b2206affd",
-    "Thesis/Foundations/Stochastic/KernelHilbert.lean": "6df7ddabfaa4d8c333931e50a7a21e4842d6b35fb2c5b31850da8d5dd8bba118",
+    "Thesis/Foundations/Stochastic/KernelHilbert.lean": "e58a5023d3adbdfb7f5cdac96206b0a86990bbbec987c8cf8d55a9b9b264f397",
     "Thesis/Foundations/Stochastic/KernelHilbertAlignment.lean": "0b0f1255eee4f8f566c137c4fa7aad1ce003e615bbc0d5a540d7e865de07c68c",
     "Thesis/Foundations/Stochastic/KernelMetric.lean": "15e55354c6bae7aef56c029fdb9cbee842740e5b710dabd44482230793b454f6",
     "Thesis/Foundations/Stochastic/MatchingSourceProof.lean": "8231a1ac2907e6d0693dd7d7655d07660a4a6c6c4815c8366213828932fe07ac",
@@ -51693,7 +51820,7 @@
     "Thesis/Foundations/Stochastic/PointProcesses.lean": "9ba5d49cf13e4a569426362480e067921f821d2922612243c4aaac305bec13da",
     "Thesis/Foundations/Stochastic/TupleMeasures.lean": "35359c7b88ec60a128a7c2a8500b179ee2c439020e9304e0a62b804583bdaf89",
     "Thesis/Intraday/Applications/Mandate.lean": "efb4cdfecb77124d8c3ce3f36e93320f22b45efa0f22122c6222c88993a41882",
-    "Thesis/Intraday/Applications/MandateGaussian.lean": "80bdb6d4715b4f21a6d1f4299bdc5898db49e78d44878212c2502bc99d64896e",
+    "Thesis/Intraday/Applications/MandateGaussian.lean": "533fc7db961958e63dca542cf3bd8b463c9b3930307fa84cd355e9f748b5a53a",
     "Thesis/Intraday/InferencePointProcesses/BookPath.lean": "fbf645a48205c4cd393c3e9e2b6c1ea1472e4526b53318e5fafa2da35f2c4701",
     "Thesis/Intraday/InferencePointProcesses/EnsembleCalibration.lean": "e2b9eee9bb0ec1434f16597551bb86e0ebe7a73c89bfc4c9a9cc68e201a81278",
     "Thesis/Intraday/InferencePointProcesses/EnsembleRanks.lean": "644c7788ff37404e2c144b48da023795f22dfb2716f7333601e9da5decba3524",
@@ -51730,7 +51857,7 @@
     "Thesis/Intraday/Simulation/LifecycleResolver.lean": "ed383a57d2f381a53fb23c78d644fb9e930c31cef0a7db274e5a4b532c8ab059",
     "Thesis/Intraday/Simulation/LiveLedger.lean": "ceeea9c04504fab56830f4332bd5d26047cdad2b659a468f35c2decfdf1b137c",
     "Thesis/Intraday/Simulation/MappedQuantityUpdate.lean": "25146460ece1b3812016fb0db98196e80d52b5db21abede3e75277c3d596664f",
-    "Thesis/Intraday/Simulation/ParserAssembly.lean": "6dc538afb5c993ed5b54bf041dd25e719379e2e2158061e846e8dc409dd91136",
+    "Thesis/Intraday/Simulation/ParserAssembly.lean": "0d9d238aeccfbcb8e0e0b7b662cdc9278f08736385b5e158255d74e1986d202e",
     "Thesis/Intraday/Simulation/ParserDecomposition.lean": "96efd7eade7b9b0f9c50c5aaa7a26e9e8c0c6b5c57063a6a380c2ed42e2fad80",
     "Thesis/Intraday/Simulation/ParserLinks.lean": "570be06cfb836eda84f249e1df9d4c8c9150ae9e31d22eadd7c5cd68c405edb6",
     "Thesis/Intraday/Simulation/ParserMatching.lean": "89bdd4a447cfe4d39bf9ddd7c62574ac98f3f951e7a2dc12c3cb430782633cb1",
@@ -51749,7 +51876,7 @@
   "sourceStableDuringQuery": true,
   "summary": {
     "external": 0,
-    "kernel-checked": 5847,
+    "kernel-checked": 5861,
     "unproved": 0,
     "unverified": 0
   },

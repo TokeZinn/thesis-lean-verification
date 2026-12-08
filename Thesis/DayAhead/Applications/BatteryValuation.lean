@@ -22,11 +22,14 @@ abbrev Schedule (n : ℕ) := Fin n → ℝ
 def stored {n : ℕ} (start : ℝ) (a : Schedule n) (k : ℕ) : ℝ :=
   start + ∑ h ∈ Finset.univ.filter (fun h : Fin n => h.val < k), a h
 
-/-- Original label: `defn:battery-schedule-set`. -/
-def Feasible {n : ℕ} (G R : Finset ℝ) (η : Efficiency) (start stop : ℝ)
+/-- The state, terminal and hourly market-domain constraints for a conversion map. -/
+def FeasibleWith {n : ℕ} (G R : Finset ℝ) (τ : ℝ → ℝ) (start stop : ℝ)
     (domain : Fin n → Set ℝ) (a : Schedule n) : Prop :=
   (∀ h, a h ∈ R) ∧ (∀ h : Fin n, stored start a (h.val + 1) ∈ G) ∧
-    stored start a n = stop ∧ ∀ h, gridEnergy η (a h) ∈ domain h
+    stored start a n = stop ∧ ∀ h, τ (a h) ∈ domain h
+
+abbrev Feasible {n : ℕ} (G R : Finset ℝ) (η : Efficiency) :=
+  FeasibleWith (n := n) G R (gridEnergy η)
 
 theorem feasible_finite {n : ℕ} (G R : Finset ℝ) (η : Efficiency) (start stop : ℝ)
     (domain : Fin n → Set ℝ) : {a | Feasible G R η start stop domain a}.Finite := by
@@ -84,10 +87,12 @@ theorem feasible_rescale {n : ℕ} (G R : Finset ℝ) (η : Efficiency)
       (sub_nonneg.mpr hinvle) hinv.le (sub_add_cancel 1 α⁻¹)
     simpa only [smul_eq_mul, mul_zero, zero_add] using hmem
 
-/-- Original label: `defn:battery-value-functions`, objective for any horizon. -/
-def payoff {n : ℕ} (η : Efficiency) (cost : ℝ) (P : Fin n → ℝ → ℝ)
+def payoffWith {n : ℕ} (τ : ℝ → ℝ) (cost : ℝ) (P : Fin n → ℝ → ℝ)
     (a : Schedule n) : ℝ :=
-  ∑ h, (-gridEnergy η (a h) * P h (gridEnergy η (a h)) - cost * |a h|)
+  ∑ h, (-τ (a h) * P h (τ (a h)) - cost * |a h|)
+
+def payoff {n : ℕ} (η : Efficiency) (cost : ℝ) (P : Fin n → ℝ → ℝ)
+    (a : Schedule n) : ℝ := payoffWith (gridEnergy η) cost P a
 
 /-- A nonempty feasible transition attains its plug-in value for arbitrary
 finite grids, without any continuity assumption on its price functions. -/
@@ -123,6 +128,63 @@ theorem monotone_cash_scale (P : ℝ → ℝ) (hP : Monotone P)
   cash_scale_le_of_monotoneOn P Set.univ (hP.monotoneOn _) q α hα (Set.mem_univ _)
     (Set.mem_univ _)
 
+/-- Original label: `prop:battery-sublinear-scaling`.
+Rescale any feasible large schedule. Positive homogeneity and the interval
+from zero give feasibility on the original grid. Compare cash flows according
+to the sign of each converted quantity and take the two attained maxima. -/
+theorem sublinear_scaling {n : ℕ} (G R : Finset ℝ) (τ : ℝ → ℝ)
+    (hτ : ∀ β > 0, ∀ x, τ (β * x) = β * τ x) (cost start stop : ℝ)
+    (domain : Fin n → Set ℝ) (P : Fin n → ℝ → ℝ) (hP : ∀ h, MonotoneOn (P h) (domain h))
+    (hd : ∀ h, Convex ℝ (domain h)) (hz : ∀ h, 0 ∈ domain h)
+    (α : ℝ) (hα : 1 ≤ α)
+    (hne : ∃ a, FeasibleWith (scaledGrid α G) (scaledGrid α R) τ
+      (α * start) (α * stop) domain a) :
+    ∃ small large : ℝ,
+      IsGreatest (payoffWith τ cost P '' {a | FeasibleWith G R τ start stop domain a}) small ∧
+      IsGreatest (payoffWith τ cost P '' {a | FeasibleWith (scaledGrid α G) (scaledGrid α R)
+        τ (α * start) (α * stop) domain a}) large ∧ large ≤ α * small := by
+  have hp := zero_lt_one.trans_le hα
+  have hi := inv_pos.mpr hp
+  have hine := (ne_of_gt hp)
+  have hlo : α⁻¹ ≤ 1 := (inv_le_one₀ hp).mpr hα
+  have finite (G R : Finset ℝ) (s t : ℝ) :
+      {a | FeasibleWith G R τ s t domain a}.Finite :=
+    (Set.Finite.pi' (fun _ : Fin n => R.finite_toSet)).subset (fun _ ha => ha.1)
+  obtain ⟨b, hb, hmax⟩ := Set.exists_max_image _ (payoffWith τ cost P)
+    (finite (scaledGrid α G) (scaledGrid α R) _ _) hne
+  let c := scale α⁻¹ b
+  have stored_c (k : ℕ) : stored start c k = α⁻¹ * stored (α * start) b k := by
+    simpa [c, ← mul_assoc, hine] using stored_scale α⁻¹ (α * start) b k
+  have hc : FeasibleWith G R τ start stop domain c := by
+    refine ⟨fun h => rescale_mem_grid hine R (hb.1 h), ?_, ?_, ?_⟩
+    · intro h
+      rw [stored_c]
+      exact rescale_mem_grid hine G (hb.2.1 h)
+    · rw [stored_c, hb.2.2.1]; simp [hine]
+    · intro h
+      change τ (α⁻¹ * b h) ∈ domain h
+      rw [hτ _ hi]
+      simpa only [smul_eq_mul, mul_zero, zero_add] using
+        hd h (hz h) (hb.2.2.2 h) (sub_nonneg.mpr hlo) hi.le (sub_add_cancel 1 α⁻¹)
+  obtain ⟨a, ha, hamax⟩ := Set.exists_max_image _ (payoffWith τ cost P)
+    (finite G R _ _) ⟨c, hc⟩
+  refine ⟨payoffWith τ cost P a, payoffWith τ cost P b,
+    ⟨⟨a, ha, rfl⟩, ?_⟩, ⟨⟨b, hb, rfl⟩, ?_⟩, ?_⟩
+  · rintro _ ⟨j, hj, rfl⟩; exact hamax j hj
+  · rintro _ ⟨j, hj, rfl⟩; exact hmax j hj
+  apply le_trans _ (mul_le_mul_of_nonneg_left (hamax c hc) hp.le)
+  rw [payoffWith, payoffWith, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro h _
+  have he : α * c h = b h := by simp [c, scale, hine]
+  have het : α * τ (c h) = τ (b h) := (hτ _ hp _).symm.trans (congrArg τ he)
+  have hcash := cash_scale_le_of_monotoneOn (P h) (domain h) (hP h)
+    (τ (c h)) α hα (hc.2.2.2 h) (het.symm ▸ hb.2.2.2 h)
+  rw [het] at hcash
+  have hab : |b h| = α * |c h| := by rw [← he, abs_mul, abs_of_pos hp]
+  rw [hab]
+  linarith
+
 /-- Original label: `prop:battery-sublinear-scaling`, schedule inequality.
 Thesis proof, hourly inequality: for a schedule `a` whose grid energies lie in the
 declared interval domains, and whose `α`-scaled grid energies do too, compare the two
@@ -136,7 +198,7 @@ theorem payoff_scale_le_of_monotoneOn {n : ℕ} (η : Efficiency) (cost : ℝ)
     (hlarge : ∀ h, gridEnergy η (scale α a h) ∈ domain h) :
     payoff η cost P (scale α a) ≤ α * payoff η cost P a := by
   have hαpos : 0 < α := lt_trans zero_lt_one hα
-  simp only [payoff, scale, gridEnergy_scale η hαpos, Finset.mul_sum]
+  simp only [payoff, payoffWith, scale, gridEnergy_scale η hαpos, Finset.mul_sum]
   apply Finset.sum_le_sum
   intro h _
   rw [abs_mul, abs_of_pos hαpos]
