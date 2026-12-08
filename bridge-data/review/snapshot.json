@@ -3440,7 +3440,7 @@
   ],
   "revision": 8,
   "scope": "Git-tracked TeX, style and bibliography files. The formal inventory follows master.tex recursively.",
-  "sourceCommit": "19d45841390ebaa1d03e1df6532a2b2ba705fd6d",
+  "sourceCommit": "570ab8486c9f3fd9780203cc8e0bc8baa77a8ccf",
   "sourceHashNormalization": "CRLF-to-LF",
   "sourceHashes": {
     "0 - introduction/1_climatechange.tex": "6e6891843d7362d735d3fc40c1b1d63ff1acbab81510126b5c025b70e5ca4396",

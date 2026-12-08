@@ -1,6 +1,6 @@
 # Proof alignment on review-revisions
 
-The comparison uses the active `master.tex` at thesis commit `19d45841390ebaa1d03e1df6532a2b2ba705fd6d`.
+The comparison uses the active `master.tex` at thesis commit `570ab8486c9f3fd9780203cc8e0bc8baa77a8ccf`.
 
 | Manuscript scope | Count |
 | --- | ---: |
@@ -14,7 +14,7 @@ Every formal result links to kernel-checked declarations. For 45 statements the 
 
 ## Open flag
 
-**RR-001. Regular paths are Borel and bounded** (`lem:regular-paths-bounded-borel`). The manuscript proves Borel measurability by approximating the path with endpoint step functions. It proves boundedness by taking a monotone subsequence and using a one-sided limit. The current Lean declarations use an open-neighbourhood criterion for measurability and compact local boundedness for finite-valued metrics. A faithful formalisation of the two arguments remains open, including boundedness of continuous paths for extended metrics. The subsequent Banach-valued `L²` membership proposition uses the finite-metric conclusions. [Manuscript proof](https://github.com/TokeZinn/Doctoral-Thesis/blob/19d45841390ebaa1d03e1df6532a2b2ba705fd6d/A%20-%20appendices/analysis.tex#L457) · [Lean declarations](Thesis/Appendices/Analysis/RegularPaths.lean)
+**RR-001. Regular paths are Borel and bounded** (`lem:regular-paths-bounded-borel`). The manuscript proves Borel measurability by approximating the path with endpoint step functions. It proves boundedness by taking a monotone subsequence and using a one-sided limit. The current Lean declarations use an open-neighbourhood criterion for measurability and compact local boundedness for finite-valued metrics. A faithful formalisation of the two arguments remains open, including boundedness of continuous paths for extended metrics. The subsequent Banach-valued `L²` membership proposition uses the finite-metric conclusions. [Manuscript proof](https://github.com/TokeZinn/Doctoral-Thesis/blob/570ab8486c9f3fd9780203cc8e0bc8baa77a8ccf/A%20-%20appendices/analysis.tex#L457) · [Lean declarations](Thesis/Appendices/Analysis/RegularPaths.lean)
 
 ## Revised proofs
 

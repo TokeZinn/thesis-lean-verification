@@ -2,7 +2,7 @@
 
 [![Lean Global](https://github.com/TokeZinn/thesis-lean-verification/actions/workflows/lean-global.yml/badge.svg?branch=review-revisions)](https://github.com/TokeZinn/thesis-lean-verification/actions/workflows/lean-global.yml)
 
-Lean 4 and Mathlib formalization of *Mathematical Modelling of Financial Markets*. On the `review-revisions` branch the active manuscript contains 175 lemmas, propositions, theorems and corollaries. It supplies proofs for 130 of them. The 202 definitions, axioms, examples and remarks appear as context in the explorer. The review records a proof-strategy gap for the regular-path lemma. [Thesis revision 19d4584](https://github.com/TokeZinn/Doctoral-Thesis/tree/19d45841390ebaa1d03e1df6532a2b2ba705fd6d) · [Proof alignment review](REVIEW_REVISIONS.md)
+Lean 4 and Mathlib formalization of *Mathematical Modelling of Financial Markets*. On the `review-revisions` branch the active manuscript contains 175 lemmas, propositions, theorems and corollaries. It supplies proofs for 130 of them. The 202 definitions, axioms, examples and remarks appear as context in the explorer. The review records a proof-strategy gap for the regular-path lemma. [Thesis revision 570ab84](https://github.com/TokeZinn/Doctoral-Thesis/tree/570ab8486c9f3fd9780203cc8e0bc8baa77a8ccf) · [Proof alignment review](REVIEW_REVISIONS.md)
 
 Each badge is the GitHub Actions build (`lake build --wfail`) of exactly the modules in that directory; the Global badge builds the whole formalization, audits its axioms and checks the generated thesis-to-Lean bridge data.
 

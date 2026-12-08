@@ -62082,5 +62082,5 @@ window.LEAN_BRIDGE_DATA = {
     "verified": 129,
     "visibleNodes": 377
   },
-  "thesisCommit": "19d45841390ebaa1d03e1df6532a2b2ba705fd6d"
+  "thesisCommit": "570ab8486c9f3fd9780203cc8e0bc8baa77a8ccf"
 };
