@@ -28,6 +28,86 @@
         "textSha256": "97cb16f40c963faee3283b731c9d2b4f196fa77af5d439a592b649fed436026a"
       }
     },
+    "lem:regular-paths-bounded-borel": {
+      "step-1": {
+        "matches": [
+          {
+            "declaration": "measurable_grid",
+            "nodeId": "lem:regular-paths-bounded-borel"
+          }
+        ],
+        "note": "The grid uses m = n + 1 cells. The finite cell index makes each endpoint step measurable even before measurability of the path is known.",
+        "textSha256": "c3c1b24b7c4f39e392ffb9dfe2f92167d147f062a147ceb106ff833d29f61d7e"
+      },
+      "step-2": {
+        "matches": [
+          {
+            "declaration": "measurable_grid",
+            "nodeId": "lem:regular-paths-bounded-borel"
+          }
+        ],
+        "note": "The distance to the chosen endpoint is at most one mesh width. This gives convergence from the right without requiring monotonicity in m.",
+        "textSha256": "d9e6b69801fbc11d4b443fe074eb2e5dbfed9f6bf3d1cab1c0e3ff7e8dd2b4e3"
+      },
+      "step-3": {
+        "matches": [
+          {
+            "declaration": "measurable_limit",
+            "nodeId": "lem:regular-paths-bounded-borel"
+          }
+        ],
+        "note": "The distance to the complement is continuous. Eventually exceeding some positive reciprocal threshold characterises membership in the open set.",
+        "textSha256": "e1d5f3f25282e0d998b6c7536f2ca7d999df9e282d07e9728e2d3b5cae55ab0d"
+      },
+      "step-4": {
+        "matches": [
+          {
+            "declaration": "measurable_grid",
+            "nodeId": "lem:regular-paths-bounded-borel"
+          },
+          {
+            "declaration": "regular_paths_borel_bounded",
+            "nodeId": "lem:regular-paths-bounded-borel"
+          }
+        ],
+        "note": "Measuring the grid backwards from the right endpoint gives the left-continuous case. Continuous paths are measurable directly.",
+        "textSha256": "fea11c8bd2888a697cda098d6aadda918c85bf7ec6af35ee38ee4a756c3e16d3"
+      },
+      "step-5": {
+        "matches": [
+          {
+            "declaration": "regular_paths_borel_bounded",
+            "nodeId": "lem:regular-paths-bounded-borel"
+          }
+        ],
+        "note": "The finite-distance component of the initial value is open and closed. A connected image meeting it stays inside it.",
+        "textSha256": "99c27550e97c4520da050b6400bf3ae147cbc67a602c71d4f04a7af51222a269"
+      },
+      "step-6": {
+        "matches": [
+          {
+            "declaration": "bounded_by_subsequence",
+            "nodeId": "lem:regular-paths-bounded-borel"
+          }
+        ],
+        "note": "After extracting a convergent subsequence of times, discard the limit time and choose successive terms strictly closer on one side. Order reversal gives the decreasing case.",
+        "textSha256": "f1e9347bbb5693f84851d93579c81af5a94638184cbae4703acc6cb7012da9e6"
+      },
+      "step-7": {
+        "matches": [
+          {
+            "declaration": "bounded_by_subsequence",
+            "nodeId": "lem:regular-paths-bounded-borel"
+          },
+          {
+            "declaration": "regular_paths_borel_bounded",
+            "nodeId": "lem:regular-paths-bounded-borel"
+          }
+        ],
+        "note": "The one-sided limit lies in the same closed finite-distance component. Its distance to the initial value cannot equal infinity.",
+        "textSha256": "98bc0aa6f1d024f185fa40b81cc74c028407d17d1845c4a245a5c26ab849f16b"
+      }
+    },
     "prop:app-isotonic-properties": {
       "step-1": {
         "matches": [
@@ -163,6 +243,54 @@
           }
         ],
         "textSha256": "75214c06a13b79f1c55c2251b0f0666444d4005a25865e2cb255e3c473f9a2ef"
+      }
+    },
+    "prop:pl-encoding-measurable": {
+      "step-10": {
+        "matches": [
+          {
+            "declaration": "measurable_Z",
+            "nodeId": "prop:pl-encoding-measurable"
+          },
+          {
+            "declaration": "measurable_crossing",
+            "nodeId": "prop:pl-encoding-measurable"
+          }
+        ],
+        "textSha256": "4c02c56a218decc10e3d9e643806f03c509b240b4a3c5e650d11e65570dd42ca"
+      },
+      "step-11": {
+        "matches": [
+          {
+            "declaration": "integrable_squared_norm",
+            "nodeId": "prop:pl-encoding-measurable"
+          }
+        ],
+        "textSha256": "ac8dadfa2cc7257a7bce9d5026e16813df4823adbac7039dec0031d6225f83c4"
+      },
+      "step-3": {
+        "matches": [
+          {
+            "declaration": "measurable_sorted",
+            "nodeId": "prop:pl-encoding-measurable"
+          },
+          {
+            "declaration": "knotOrders_recover",
+            "nodeId": "prop:pl-encoding-measurable"
+          }
+        ],
+        "note": "The tie-break uses cumulative volume before differencing. Taking prefix sums in the same order recovers every running maximum. Sorting the increments again can change the curve.",
+        "textSha256": "398b1fd50ca4190c2ed94658498a0e8bf7dfd849d68a80b13bfdc7e20f46593e"
+      },
+      "step-4": {
+        "matches": [
+          {
+            "declaration": "parsedBook_curves",
+            "nodeId": "prop:pl-encoding-measurable"
+          }
+        ],
+        "note": "Both interpolation formulae use the sorted prices and the corresponding running maxima, including repeated cumulative quantities. The boundary anchors need not occur in the published lists.",
+        "textSha256": "2fc9c2bab022df892f845dcd0be4526726219e65f865540d36a12f8156e6a4d7"
       }
     },
     "prop:price-impact-curve-properties": {

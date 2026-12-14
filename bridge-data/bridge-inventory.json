@@ -13428,27 +13428,47 @@
       "label": "lem:regular-paths-bounded-borel",
       "lean": [
         {
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_of_right_continuous",
-          "id": "Thesis.Appendices.Analysis.RegularPaths:32:measurable_of_right_continuous",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_limit",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:116:measurable_limit",
           "kind": "theorem",
-          "line": 32,
+          "line": 116,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "measurable_of_right_continuous",
+          "name": "measurable_limit",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
         },
         {
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_range_of_right_continuous_left_limits",
-          "id": "Thesis.Appendices.Analysis.RegularPaths:58:bounded_range_of_right_continuous_left_limits",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_grid",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:173:measurable_grid",
           "kind": "theorem",
-          "line": 58,
+          "line": 173,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "bounded_range_of_right_continuous_left_limits",
+          "name": "measurable_grid",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
+        },
+        {
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:251:bounded_by_subsequence",
+          "kind": "theorem",
+          "line": 251,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "bounded_by_subsequence",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
+        },
+        {
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:297:regular_paths_borel_bounded",
+          "kind": "theorem",
+          "line": 297,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "regular_paths_borel_bounded",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
         }
       ],
       "leanDeclarationIds": [
-        "Thesis.Appendices.Analysis.RegularPaths:32:measurable_of_right_continuous",
-        "Thesis.Appendices.Analysis.RegularPaths:58:bounded_range_of_right_continuous_left_limits"
+        "Thesis.Appendices.Analysis.RegularPaths:116:measurable_limit",
+        "Thesis.Appendices.Analysis.RegularPaths:173:measurable_grid",
+        "Thesis.Appendices.Analysis.RegularPaths:251:bounded_by_subsequence",
+        "Thesis.Appendices.Analysis.RegularPaths:297:regular_paths_borel_bounded"
       ],
       "status": "linked",
       "thesis": [
@@ -19302,6 +19322,33 @@
           "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLMoment.lean"
         },
         {
+          "fullName": "Thesis.DayAhead.VendorPLParser.measurable_sorted",
+          "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:102:measurable_sorted",
+          "kind": "theorem",
+          "line": 102,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "measurable_sorted",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean"
+        },
+        {
+          "fullName": "Thesis.DayAhead.VendorPLParser.knotOrders_recover",
+          "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:164:knotOrders_recover",
+          "kind": "theorem",
+          "line": 164,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "knotOrders_recover",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean"
+        },
+        {
+          "fullName": "Thesis.DayAhead.VendorPLParser.parsedBook_curves",
+          "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:231:parsedBook_curves",
+          "kind": "theorem",
+          "line": 231,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "parsedBook_curves",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean"
+        },
+        {
           "fullName": "Thesis.DayAhead.VendorPLProposition.measurable_Z",
           "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:26:measurable_Z",
           "kind": "theorem",
@@ -19364,6 +19411,9 @@
         "Thesis.DayAhead.ClearingOperatorPriceCurves.PLCanonicalEndpointAssembly:327:measurable_endpointData",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLBorel:177:measurable_encoding_positive_layer",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLMoment:71:canonical_memLp_of_depth_second_moment",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:102:measurable_sorted",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:164:knotOrders_recover",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:231:parsedBook_curves",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:26:measurable_Z",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:31:measurable_crossing",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:50:integrable_squared_norm",
@@ -43218,27 +43268,47 @@
       "label": "lem:regular-paths-bounded-borel",
       "lean": [
         {
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_of_right_continuous",
-          "id": "Thesis.Appendices.Analysis.RegularPaths:32:measurable_of_right_continuous",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_limit",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:116:measurable_limit",
           "kind": "theorem",
-          "line": 32,
+          "line": 116,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "measurable_of_right_continuous",
+          "name": "measurable_limit",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
         },
         {
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_range_of_right_continuous_left_limits",
-          "id": "Thesis.Appendices.Analysis.RegularPaths:58:bounded_range_of_right_continuous_left_limits",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_grid",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:173:measurable_grid",
           "kind": "theorem",
-          "line": 58,
+          "line": 173,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "bounded_range_of_right_continuous_left_limits",
+          "name": "measurable_grid",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
+        },
+        {
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:251:bounded_by_subsequence",
+          "kind": "theorem",
+          "line": 251,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "bounded_by_subsequence",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
+        },
+        {
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:297:regular_paths_borel_bounded",
+          "kind": "theorem",
+          "line": 297,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "regular_paths_borel_bounded",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
         }
       ],
       "leanDeclarationIds": [
-        "Thesis.Appendices.Analysis.RegularPaths:32:measurable_of_right_continuous",
-        "Thesis.Appendices.Analysis.RegularPaths:58:bounded_range_of_right_continuous_left_limits"
+        "Thesis.Appendices.Analysis.RegularPaths:116:measurable_limit",
+        "Thesis.Appendices.Analysis.RegularPaths:173:measurable_grid",
+        "Thesis.Appendices.Analysis.RegularPaths:251:bounded_by_subsequence",
+        "Thesis.Appendices.Analysis.RegularPaths:297:regular_paths_borel_bounded"
       ],
       "status": "linked",
       "thesis": [
@@ -49092,6 +49162,33 @@
           "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLMoment.lean"
         },
         {
+          "fullName": "Thesis.DayAhead.VendorPLParser.measurable_sorted",
+          "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:102:measurable_sorted",
+          "kind": "theorem",
+          "line": 102,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "measurable_sorted",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean"
+        },
+        {
+          "fullName": "Thesis.DayAhead.VendorPLParser.knotOrders_recover",
+          "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:164:knotOrders_recover",
+          "kind": "theorem",
+          "line": 164,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "knotOrders_recover",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean"
+        },
+        {
+          "fullName": "Thesis.DayAhead.VendorPLParser.parsedBook_curves",
+          "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:231:parsedBook_curves",
+          "kind": "theorem",
+          "line": 231,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "parsedBook_curves",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean"
+        },
+        {
           "fullName": "Thesis.DayAhead.VendorPLProposition.measurable_Z",
           "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:26:measurable_Z",
           "kind": "theorem",
@@ -49154,6 +49251,9 @@
         "Thesis.DayAhead.ClearingOperatorPriceCurves.PLCanonicalEndpointAssembly:327:measurable_endpointData",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLBorel:177:measurable_encoding_positive_layer",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLMoment:71:canonical_memLp_of_depth_second_moment",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:102:measurable_sorted",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:164:knotOrders_recover",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:231:parsedBook_curves",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:26:measurable_Z",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:31:measurable_crossing",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:50:integrable_squared_norm",
@@ -73009,27 +73109,47 @@
       "label": "lem:regular-paths-bounded-borel",
       "lean": [
         {
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_of_right_continuous",
-          "id": "Thesis.Appendices.Analysis.RegularPaths:32:measurable_of_right_continuous",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_limit",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:116:measurable_limit",
           "kind": "theorem",
-          "line": 32,
+          "line": 116,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "measurable_of_right_continuous",
+          "name": "measurable_limit",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
         },
         {
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_range_of_right_continuous_left_limits",
-          "id": "Thesis.Appendices.Analysis.RegularPaths:58:bounded_range_of_right_continuous_left_limits",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_grid",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:173:measurable_grid",
           "kind": "theorem",
-          "line": 58,
+          "line": 173,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "bounded_range_of_right_continuous_left_limits",
+          "name": "measurable_grid",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
+        },
+        {
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:251:bounded_by_subsequence",
+          "kind": "theorem",
+          "line": 251,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "bounded_by_subsequence",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
+        },
+        {
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded",
+          "id": "Thesis.Appendices.Analysis.RegularPaths:297:regular_paths_borel_bounded",
+          "kind": "theorem",
+          "line": 297,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "regular_paths_borel_bounded",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean"
         }
       ],
       "leanDeclarationIds": [
-        "Thesis.Appendices.Analysis.RegularPaths:32:measurable_of_right_continuous",
-        "Thesis.Appendices.Analysis.RegularPaths:58:bounded_range_of_right_continuous_left_limits"
+        "Thesis.Appendices.Analysis.RegularPaths:116:measurable_limit",
+        "Thesis.Appendices.Analysis.RegularPaths:173:measurable_grid",
+        "Thesis.Appendices.Analysis.RegularPaths:251:bounded_by_subsequence",
+        "Thesis.Appendices.Analysis.RegularPaths:297:regular_paths_borel_bounded"
       ],
       "status": "linked",
       "thesis": [
@@ -78883,6 +79003,33 @@
           "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLMoment.lean"
         },
         {
+          "fullName": "Thesis.DayAhead.VendorPLParser.measurable_sorted",
+          "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:102:measurable_sorted",
+          "kind": "theorem",
+          "line": 102,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "measurable_sorted",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean"
+        },
+        {
+          "fullName": "Thesis.DayAhead.VendorPLParser.knotOrders_recover",
+          "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:164:knotOrders_recover",
+          "kind": "theorem",
+          "line": 164,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "knotOrders_recover",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean"
+        },
+        {
+          "fullName": "Thesis.DayAhead.VendorPLParser.parsedBook_curves",
+          "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:231:parsedBook_curves",
+          "kind": "theorem",
+          "line": 231,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "parsedBook_curves",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean"
+        },
+        {
           "fullName": "Thesis.DayAhead.VendorPLProposition.measurable_Z",
           "id": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:26:measurable_Z",
           "kind": "theorem",
@@ -78945,6 +79092,9 @@
         "Thesis.DayAhead.ClearingOperatorPriceCurves.PLCanonicalEndpointAssembly:327:measurable_endpointData",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLBorel:177:measurable_encoding_positive_layer",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLMoment:71:canonical_memLp_of_depth_second_moment",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:102:measurable_sorted",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:164:knotOrders_recover",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser:231:parsedBook_curves",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:26:measurable_Z",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:31:measurable_crossing",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition:50:integrable_squared_norm",
@@ -89374,7 +89524,7 @@
   "summary": {
     "labelCount": 423,
     "leanOnlyLabelCount": 46,
-    "linkedDeclarationCount": 1827,
+    "linkedDeclarationCount": 1832,
     "linkedEnvironmentCount": 367,
     "linkedLabelCount": 367,
     "thesisOnlyLabelCount": 10

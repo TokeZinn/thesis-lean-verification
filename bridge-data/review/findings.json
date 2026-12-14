@@ -1,17 +1,17 @@
 {
   "authoritativeSource": "Doctoral Thesis",
   "byLabel": {},
-  "issues": [
+  "issues": [],
+  "qualifications": [
     {
-      "classification": "proof-alignment",
-      "detail": "The manuscript proves Borel measurability by pointwise limits of endpoint step functions and boundedness by taking a monotone subsequence. The existing Lean declarations use an open-neighbourhood criterion and compact local boundedness. The continuous-path boundedness clause for an extended metric also lacks a corresponding checked declaration.",
-      "id": "RR-001",
-      "label": "lem:regular-paths-bounded-borel",
-      "status": "open",
-      "title": "Boundedness and measurability of regular paths"
+      "detail": "The grid endpoints approach from the indicated side. Monotonicity in the number of grid cells is unnecessary and can fail.",
+      "label": "lem:regular-paths-bounded-borel"
+    },
+    {
+      "detail": "The proof follows the published knots of Appendix A.4. Reapplying individual-order sorting to the differences can change the interpolated curve at equal prices.",
+      "label": "prop:pl-encoding-measurable"
     }
   ],
-  "qualifications": [],
   "report": "https://github.com/TokeZinn/thesis-lean-verification/blob/review-revisions/REVIEW_REVISIONS.md",
   "resolvedIssues": [
     {
@@ -598,6 +598,18 @@
       "resolution": "Clearing consumes in priority order. A lower-ranked order fills only if compatible volume reaches it; the post-clear book is uncrossed.",
       "source": "3 - intraday/2_lobs_and_tuples.tex",
       "status": "resolved-in-release"
+    },
+    {
+      "classification": "proof-alignment",
+      "detail": "The manuscript proves Borel measurability by pointwise limits of endpoint step functions and boundedness by taking a monotone subsequence. The existing Lean declarations use an open-neighbourhood criterion and compact local boundedness. The continuous-path boundedness clause for an extended metric also lacks a corresponding checked declaration.",
+      "evidenceFiles": [
+        "Thesis/Appendices/Analysis/RegularPaths.lean"
+      ],
+      "id": "RR-001",
+      "label": "lem:regular-paths-bounded-borel",
+      "resolution": "The interval theorem now follows the uniform endpoint grid and the strictly monotone subsequence argument, including the continuous extended-metric case.",
+      "status": "resolved",
+      "title": "Boundedness and measurability of regular paths"
     }
   ],
   "schemaVersion": 4,
@@ -665,5 +677,5 @@
     "parts/index.tex": "0b0c0be12c34080df6872eb231c8dd24646a119f3f047210106d9337206b5106"
   },
   "sourceRoot": "Doctoral Thesis",
-  "status": "proof-strategy-flagged"
+  "status": "formal-review-complete"
 }

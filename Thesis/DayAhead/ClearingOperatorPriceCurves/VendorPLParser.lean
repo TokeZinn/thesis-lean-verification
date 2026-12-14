@@ -5,8 +5,8 @@ import Mathlib.MeasureTheory.Order.Lattice
 /-! # Literal vendor cumulative-list preprocessing
 
 Each side is a finite list of price/cumulative-volume points. Sorting uses
-signed price and increasing volume within a price; cumulative entries are
-replaced by running maxima and then differenced into individual volumes.
+signed price and increasing cumulative volume within a price. Differencing
+the running maxima preserves the indices of these sorted knots.
 The resulting Book is the actual interpolated book, including zero-volume
 cells. Sorting measurability uses the source finite sorting-cell cover and
 continuous coordinate-permutation formulas on those cells.
@@ -97,7 +97,8 @@ theorem measurableSet_sortCell {n : ℕ} (buy : Bool) (σ : Equiv.Perm (Fin n)) 
   exact (measurableSet_lt hpi hpj).union
     ((measurableSet_eq_fun hpi hpj).inter
       (measurableSet_le (measurable_pi_apply (σ i)).snd (measurable_pi_apply (σ j)).snd))
-/-- Actual sorted point arrays are Borel by finite sorting-cell pasting. -/
+/-- Original label: `prop:pl-encoding-measurable`.
+Actual sorted point arrays are Borel by finite sorting-cell pasting. -/
 theorem measurable_sorted {n : ℕ} (buy : Bool) : Measurable (sorted (n := n) buy) := by
   apply measurable_pi_lambda
   intro i
@@ -152,6 +153,41 @@ theorem cumulative_incremental_eq {n : ℕ} (buy : Bool) (x : RawSide n) :
     rw [hr] at h
     linarith
 
+/-- Published knots are sorted *before* differencing. The index of a volume
+is the index of the right endpoint of its interpolation cell, even for ties. -/
+def knotOrders {n : ℕ} (buy : Bool) (x : RawSide n) : RawSide n := fun i =>
+  ((sorted buy x i).1, ⟨incrementalVolume buy x i, incrementalVolume_nonneg buy x i⟩)
+
+/-- Original label: `prop:pl-encoding-measurable`.
+The price and every cumulative quantity, including repeated ones, agree
+with the sorted, running-maximum knots. No order is dropped or moved. -/
+theorem knotOrders_recover {n : ℕ} (buy : Bool) (x : RawSide n) :
+    (∀ i, (knotOrders buy x i).1 = (sorted buy x i).1) ∧
+    InterpolatedSide.cumulative (fun i => (knotOrders buy x i).2) = cumulative buy x :=
+  ⟨fun _ => rfl, cumulative_incremental_eq buy x⟩
+
+/-- Sorting individual orders by the price-volume key after differencing
+preserves the published knot order exactly when tied increments are already
+nondecreasing. This comparison imposes no condition on the source space. -/
+theorem resort_knotOrders_eq_iff {n : ℕ} (buy : Bool) (x : RawSide n) :
+    sorted buy (knotOrders buy x) = knotOrders buy x ↔
+      ∀ i j, i ≤ j → (sorted buy x i).1 = (sorted buy x j).1 →
+        incrementalVolume buy x i ≤ incrementalVolume buy x j := by
+  constructor
+  · intro h i j hij hp
+    have hm := sorted_key_monotone buy (knotOrders buy x)
+    rw [h] at hm
+    exact (Prod.Lex.toLex_le_toLex'.mp (hm hij)).2 (by simp only [signedPrice, knotOrders, hp])
+  · intro h
+    apply sorted_eq_on_cell buy (Equiv.refl _)
+    intro i j hij
+    apply Prod.Lex.toLex_le_toLex'.mpr
+    refine ⟨(Prod.Lex.toLex_le_toLex'.mp (sorted_key_monotone buy x hij)).1, ?_⟩
+    intro heq
+    apply h i j hij
+    cases buy <;> simpa only [Equiv.refl_apply, signedPrice, knotOrders, Bool.false_eq_true,
+      ↓reduceIte, neg_inj] using heq
+
 def priceBounded {ns nb : ℕ} (lo hi : ℝ) (x : RawLayer ns nb) : Prop :=
   (∀ i, (x.1 i).1 ∈ Icc lo hi) ∧ (∀ j, (x.2 j).1 ∈ Icc lo hi)
 
@@ -182,12 +218,27 @@ def parsedBook {ns nb : ℕ} (lo hi : ℝ) (hlohi : lo ≤ hi)
 theorem parsedBook_sell_cumulative {ns nb : ℕ} (lo hi : ℝ) (hlohi : lo ≤ hi)
     (x : RawLayer ns nb) (hx : priceBounded lo hi x) :
     InterpolatedSide.cumulative (parsedBook lo hi hlohi x hx).sellVolume =
-      cumulative false x.1 := cumulative_incremental_eq false x.1
+      cumulative false x.1 := (knotOrders_recover false x.1).2
 
 theorem parsedBook_buy_cumulative {ns nb : ℕ} (lo hi : ℝ) (hlohi : lo ≤ hi)
     (x : RawLayer ns nb) (hx : priceBounded lo hi x) :
     InterpolatedSide.cumulative (parsedBook lo hi hlohi x hx).buyVolume =
-      cumulative true x.2 := cumulative_incremental_eq true x.2
+      cumulative true x.2 := (knotOrders_recover true x.2).2
+
+/-- Original label: `prop:pl-encoding-measurable`.
+Both sides of the actual book interpolate the sorted running-maximum knots
+of Appendix A.4, with the specified anchors at zero. -/
+theorem parsedBook_curves {ns nb : ℕ} (lo hi : ℝ) (hlohi : lo ≤ hi)
+    (x : RawLayer ns nb) (hx : priceBounded lo hi x) :
+    (parsedBook lo hi hlohi x hx).supply =
+      InterpolatedSide.curve (Fin.cases lo fun i => (sorted false x.1 i).1)
+        (cumulative false x.1) ∧
+    (parsedBook lo hi hlohi x hx).demand =
+      InterpolatedSide.curve (Fin.cases hi fun i => (sorted true x.2 i).1)
+        (cumulative true x.2) := by
+  unfold ExcessSupply.Book.supply ExcessSupply.Book.demand
+  rw [parsedBook_sell_cumulative, parsedBook_buy_cumulative]
+  exact ⟨rfl, rfl⟩
 
 /-- Running maxima are continuous finite maxima before differencing. -/
 theorem continuous_runningMax {n : ℕ} (i : Fin (n + 1)) :
@@ -270,5 +321,44 @@ theorem measurable_parsed_buyCumulative {lo hi : ℝ} (hlohi : lo ≤ hi) (ns nb
   simp only [parsedBook_buy_cumulative]
   exact ((measurable_pi_apply i).comp (measurable_cumulative true)).comp
     (measurable_snd.comp measurable_subtype_coe)
+
+/-- With two equal-price knots, a second sort would change the supply price
+at quantity 4 from 5 to 10, even though the total volume is unchanged. -/
+theorem equal_price_example :
+    let x : RawSide 2 := ![(10, 8), (10, 10)]
+    let supply := fun y : RawSide 2 =>
+      InterpolatedSide.curve (Fin.cases 0 fun i => (y i).1)
+        (InterpolatedSide.cumulative fun i => (y i).2) 4
+    supply (knotOrders false x) = 5 ∧ supply (sorted false (knotOrders false x)) = 10 := by
+  intro x supply
+  have hx : sorted false x = x := by
+    apply sorted_eq_on_cell false (Equiv.refl _)
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> norm_num at hij
+    all_goals norm_num [key, signedPrice, x, Prod.Lex.toLex_le_toLex]
+  have ho : knotOrders false x = ![(10, 8), (10, 2)] := by
+    funext i
+    apply Prod.ext
+    · fin_cases i <;> simp [knotOrders, hx, x]
+    · apply NNReal.eq
+      change incrementalVolume false x i = _
+      fin_cases i <;> norm_num [incrementalVolume, cumulative, runningMax, hx,
+        x, Finset.univ_fin2, Finset.filter_insert, Finset.filter_singleton, max_def]
+  have hs : sorted false (knotOrders false x) = ![(10, 2), (10, 8)] := by
+    rw [ho]
+    let σ : Equiv.Perm (Fin 2) := Equiv.swap 0 1
+    have hσ : (![(10, 8), (10, 2)] : RawSide 2) ∈ sortCell false σ := by
+      intro i j hij
+      fin_cases i <;> fin_cases j <;> norm_num at hij
+      all_goals norm_num [key, signedPrice, σ, Prod.Lex.toLex_le_toLex]
+    rw [sorted_eq_on_cell false σ hσ]
+    funext i
+    fin_cases i <;> simp [σ]
+  rw [hs, ho]
+  norm_num [supply, InterpolatedSide.curve, InterpolatedSide.cumulative, InterpolatedSide.cell,
+    InterpolatedSide.interpolate, Finset.univ_fin2, Finset.filter_insert, Finset.filter_singleton,
+    Fin.sum_univ_two]
+  change (6 * (10 : ℝ) + 20) / 8 = 10
+  norm_num
 
 end Thesis.DayAhead.VendorPLParser

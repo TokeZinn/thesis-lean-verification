@@ -13770,35 +13770,63 @@
       "workflow": "lean-market-representation.yml"
     },
     "lem:regular-paths-bounded-borel": {
-      "color": "#9b6428",
+      "color": "#2f6f59",
       "declarations": [
         {
-          "declaration": "measurable_of_right_continuous",
+          "declaration": "measurable_limit",
           "declarationKind": "theorem",
-          "explanation": "a right-continuous map from a second-countable linearly ordered space into a Borel space is Borel measurable (càdlàg paths; càglàd paths follow by order reversal, continuous paths as a special case)",
+          "explanation": "The countable open-set test uses distance to the complement. It works for nonseparable spaces and allows distances between components to be infinite",
           "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_of_right_continuous",
-          "informal": "A - appendices/analysis.tex, Lemma lem:regular-paths-bounded-borel. Informal statement: a right-continuous map from a second-countable linearly ordered space into a Borel space is Borel measurable (càdlàg paths; càglàd paths follow by order reversal, continuous paths as a special case). Lean strategy / thesis relation note: the thesis approximates f by step functions on a uniform grid and takes the pointwise limit; Lean reaches the same conclusion directly through the right-neighbourhood measurability criterion MeasurableSet.of_mem_nhdsGT, which is the measure-theoretic content of that limit argument",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_limit",
+          "informal": "The countable open-set test uses distance to the complement. It works for nonseparable spaces and allows distances between components to be infinite",
           "kind": "theorem",
-          "line": 32,
+          "line": 116,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "measurable_of_right_continuous",
+          "name": "measurable_limit",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "strategy": "the thesis approximates f by step functions on a uniform grid and takes the pointwise limit; Lean reaches the same conclusion directly through the right-neighbourhood measurability criterion MeasurableSet.of_mem_nhdsGT, which is the measure-theoretic content of that limit argument"
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.measurable_limit` is linked to this thesis block. Its source gives the hypotheses and implementation."
         },
         {
-          "declaration": "bounded_range_of_right_continuous_left_limits",
+          "declaration": "measurable_grid",
           "declarationKind": "theorem",
-          "explanation": "on a compact linearly ordered space, a map with one-sided limits on both sides (right-continuous with left limits, as for càdlàg paths) into a pseudometric space has bounded range",
+          "explanation": "The uniform grid approaches from the continuous side. The selected nodes need not be monotone as the number of cells varies",
           "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_range_of_right_continuous_left_limits",
-          "informal": "A - appendices/analysis.tex, Lemma lem:regular-paths-bounded-borel. Informal statement: on a compact linearly ordered space, a map with one-sided limits on both sides (right-continuous with left limits, as for càdlàg paths) into a pseudometric space has bounded range. Lean strategy / thesis relation note: the thesis argues by contradiction along a monotone subsequence and its one-sided limit; Lean uses the equivalent local-boundedness criterion on a compact space, with the two one-sided limits supplying bounded images of a left and a right neighbourhood of each point",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_grid",
+          "informal": "The uniform grid approaches from the continuous side. The selected nodes need not be monotone as the number of cells varies",
           "kind": "theorem",
-          "line": 58,
+          "line": 173,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "bounded_range_of_right_continuous_left_limits",
+          "name": "measurable_grid",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "strategy": "the thesis argues by contradiction along a monotone subsequence and its one-sided limit; Lean uses the equivalent local-boundedness criterion on a compact space, with the two one-sided limits supplying bounded images of a left and a right neighbourhood of each point"
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.measurable_grid` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "bounded_by_subsequence",
+          "declarationKind": "theorem",
+          "explanation": "A sequence escaping every ball admits a convergent subsequence of times. Approaching its limit strictly from one side forces a finite distance limit",
+          "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence",
+          "informal": "A sequence escaping every ball admits a convergent subsequence of times. Approaching its limit strictly from one side forces a finite distance limit",
+          "kind": "theorem",
+          "line": 251,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "bounded_by_subsequence",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "regular_paths_borel_bounded",
+          "declarationKind": "theorem",
+          "explanation": "Uniform endpoint steps give measurability for either handedness. A continuous image lies in one finite-distance component. In both boundedness cases a strictly monotone subsequence forces a finite one-sided distance limit",
+          "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded",
+          "informal": "Uniform endpoint steps give measurability for either handedness. A continuous image lies in one finite-distance component. In both boundedness cases a strictly monotone subsequence forces a finite one-sided distance limit",
+          "kind": "theorem",
+          "line": 297,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "regular_paths_borel_bounded",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded` is linked to this thesis block. Its source gives the hypotheses and implementation."
         }
       ],
       "label": "lem:regular-paths-bounded-borel",
@@ -13808,7 +13836,7 @@
       "proofStatus": "verified",
       "section": "preliminary",
       "sectionColor": "#4f5963",
-      "status": "needs-alignment",
+      "status": "verified",
       "workflow": "lean-appendices.yml"
     },
     "lem:sorting-valid-first-choice-partition-covers": {
@@ -20450,6 +20478,48 @@
           "strategy": "Lean declaration `Thesis.DayAhead.VendorPLMoment.canonical_memLp_of_depth_second_moment` is linked to this thesis block. Its source gives the hypotheses and implementation."
         },
         {
+          "declaration": "measurable_sorted",
+          "declarationKind": "theorem",
+          "explanation": "Actual sorted point arrays are Borel by finite sorting-cell pasting",
+          "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "fullName": "Thesis.DayAhead.VendorPLParser.measurable_sorted",
+          "informal": "Actual sorted point arrays are Borel by finite sorting-cell pasting",
+          "kind": "theorem",
+          "line": 102,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "measurable_sorted",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "strategy": "Lean declaration `Thesis.DayAhead.VendorPLParser.measurable_sorted` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "knotOrders_recover",
+          "declarationKind": "theorem",
+          "explanation": "The price and every cumulative quantity, including repeated ones, agree with the sorted, running-maximum knots. No order is dropped or moved",
+          "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "fullName": "Thesis.DayAhead.VendorPLParser.knotOrders_recover",
+          "informal": "The price and every cumulative quantity, including repeated ones, agree with the sorted, running-maximum knots. No order is dropped or moved",
+          "kind": "theorem",
+          "line": 164,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "knotOrders_recover",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "strategy": "Lean declaration `Thesis.DayAhead.VendorPLParser.knotOrders_recover` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "parsedBook_curves",
+          "declarationKind": "theorem",
+          "explanation": "Both sides of the actual book interpolate the sorted running-maximum knots of Appendix A.4, with the specified anchors at zero",
+          "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "fullName": "Thesis.DayAhead.VendorPLParser.parsedBook_curves",
+          "informal": "Both sides of the actual book interpolate the sorted running-maximum knots of Appendix A.4, with the specified anchors at zero",
+          "kind": "theorem",
+          "line": 231,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "parsedBook_curves",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "strategy": "Lean declaration `Thesis.DayAhead.VendorPLParser.parsedBook_curves` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
           "declaration": "measurable_Z",
           "declarationKind": "theorem",
           "explanation": "Borel measurability of m ↦ Z(m) ∈ L²([-1,1];ℝ²) with the parameter measure equal to Lebesgue measure on [-1,1]",
@@ -20494,10 +20564,10 @@
         {
           "declaration": "measurable_encoding",
           "declarationKind": "theorem",
-          "explanation": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓛, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
+          "explanation": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓚, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
           "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean",
           "fullName": "Thesis.DayAhead.VendorPLSourceTheorem.measurable_encoding",
-          "informal": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓛, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
+          "informal": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓚, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
           "kind": "theorem",
           "line": 82,
           "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLSourceTheorem",
@@ -20508,10 +20578,10 @@
         {
           "declaration": "measurable_crossingPrice",
           "declarationKind": "theorem",
-          "explanation": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓛. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
+          "explanation": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓚. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
           "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean",
           "fullName": "Thesis.DayAhead.VendorPLSourceTheorem.measurable_crossingPrice",
-          "informal": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓛. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
+          "informal": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓚. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
           "kind": "theorem",
           "line": 95,
           "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLSourceTheorem",
@@ -20540,6 +20610,7 @@
         "Thesis.DayAhead.ClearingOperatorPriceCurves.PLCanonicalEndpointAssembly",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLBorel",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLMoment",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLSourceTheorem"
       ],
@@ -45850,35 +45921,63 @@
       "workflow": "lean-market-representation.yml"
     },
     {
-      "color": "#9b6428",
+      "color": "#2f6f59",
       "declarations": [
         {
-          "declaration": "measurable_of_right_continuous",
+          "declaration": "measurable_limit",
           "declarationKind": "theorem",
-          "explanation": "a right-continuous map from a second-countable linearly ordered space into a Borel space is Borel measurable (càdlàg paths; càglàd paths follow by order reversal, continuous paths as a special case)",
+          "explanation": "The countable open-set test uses distance to the complement. It works for nonseparable spaces and allows distances between components to be infinite",
           "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_of_right_continuous",
-          "informal": "A - appendices/analysis.tex, Lemma lem:regular-paths-bounded-borel. Informal statement: a right-continuous map from a second-countable linearly ordered space into a Borel space is Borel measurable (càdlàg paths; càglàd paths follow by order reversal, continuous paths as a special case). Lean strategy / thesis relation note: the thesis approximates f by step functions on a uniform grid and takes the pointwise limit; Lean reaches the same conclusion directly through the right-neighbourhood measurability criterion MeasurableSet.of_mem_nhdsGT, which is the measure-theoretic content of that limit argument",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_limit",
+          "informal": "The countable open-set test uses distance to the complement. It works for nonseparable spaces and allows distances between components to be infinite",
           "kind": "theorem",
-          "line": 32,
+          "line": 116,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "measurable_of_right_continuous",
+          "name": "measurable_limit",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "strategy": "the thesis approximates f by step functions on a uniform grid and takes the pointwise limit; Lean reaches the same conclusion directly through the right-neighbourhood measurability criterion MeasurableSet.of_mem_nhdsGT, which is the measure-theoretic content of that limit argument"
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.measurable_limit` is linked to this thesis block. Its source gives the hypotheses and implementation."
         },
         {
-          "declaration": "bounded_range_of_right_continuous_left_limits",
+          "declaration": "measurable_grid",
           "declarationKind": "theorem",
-          "explanation": "on a compact linearly ordered space, a map with one-sided limits on both sides (right-continuous with left limits, as for càdlàg paths) into a pseudometric space has bounded range",
+          "explanation": "The uniform grid approaches from the continuous side. The selected nodes need not be monotone as the number of cells varies",
           "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_range_of_right_continuous_left_limits",
-          "informal": "A - appendices/analysis.tex, Lemma lem:regular-paths-bounded-borel. Informal statement: on a compact linearly ordered space, a map with one-sided limits on both sides (right-continuous with left limits, as for càdlàg paths) into a pseudometric space has bounded range. Lean strategy / thesis relation note: the thesis argues by contradiction along a monotone subsequence and its one-sided limit; Lean uses the equivalent local-boundedness criterion on a compact space, with the two one-sided limits supplying bounded images of a left and a right neighbourhood of each point",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_grid",
+          "informal": "The uniform grid approaches from the continuous side. The selected nodes need not be monotone as the number of cells varies",
           "kind": "theorem",
-          "line": 58,
+          "line": 173,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "bounded_range_of_right_continuous_left_limits",
+          "name": "measurable_grid",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "strategy": "the thesis argues by contradiction along a monotone subsequence and its one-sided limit; Lean uses the equivalent local-boundedness criterion on a compact space, with the two one-sided limits supplying bounded images of a left and a right neighbourhood of each point"
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.measurable_grid` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "bounded_by_subsequence",
+          "declarationKind": "theorem",
+          "explanation": "A sequence escaping every ball admits a convergent subsequence of times. Approaching its limit strictly from one side forces a finite distance limit",
+          "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence",
+          "informal": "A sequence escaping every ball admits a convergent subsequence of times. Approaching its limit strictly from one side forces a finite distance limit",
+          "kind": "theorem",
+          "line": 251,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "bounded_by_subsequence",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "regular_paths_borel_bounded",
+          "declarationKind": "theorem",
+          "explanation": "Uniform endpoint steps give measurability for either handedness. A continuous image lies in one finite-distance component. In both boundedness cases a strictly monotone subsequence forces a finite one-sided distance limit",
+          "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded",
+          "informal": "Uniform endpoint steps give measurability for either handedness. A continuous image lies in one finite-distance component. In both boundedness cases a strictly monotone subsequence forces a finite one-sided distance limit",
+          "kind": "theorem",
+          "line": 297,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "regular_paths_borel_bounded",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded` is linked to this thesis block. Its source gives the hypotheses and implementation."
         }
       ],
       "label": "lem:regular-paths-bounded-borel",
@@ -45888,7 +45987,7 @@
       "proofStatus": "verified",
       "section": "preliminary",
       "sectionColor": "#4f5963",
-      "status": "needs-alignment",
+      "status": "verified",
       "workflow": "lean-appendices.yml"
     },
     {
@@ -52530,6 +52629,48 @@
           "strategy": "Lean declaration `Thesis.DayAhead.VendorPLMoment.canonical_memLp_of_depth_second_moment` is linked to this thesis block. Its source gives the hypotheses and implementation."
         },
         {
+          "declaration": "measurable_sorted",
+          "declarationKind": "theorem",
+          "explanation": "Actual sorted point arrays are Borel by finite sorting-cell pasting",
+          "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "fullName": "Thesis.DayAhead.VendorPLParser.measurable_sorted",
+          "informal": "Actual sorted point arrays are Borel by finite sorting-cell pasting",
+          "kind": "theorem",
+          "line": 102,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "measurable_sorted",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "strategy": "Lean declaration `Thesis.DayAhead.VendorPLParser.measurable_sorted` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "knotOrders_recover",
+          "declarationKind": "theorem",
+          "explanation": "The price and every cumulative quantity, including repeated ones, agree with the sorted, running-maximum knots. No order is dropped or moved",
+          "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "fullName": "Thesis.DayAhead.VendorPLParser.knotOrders_recover",
+          "informal": "The price and every cumulative quantity, including repeated ones, agree with the sorted, running-maximum knots. No order is dropped or moved",
+          "kind": "theorem",
+          "line": 164,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "knotOrders_recover",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "strategy": "Lean declaration `Thesis.DayAhead.VendorPLParser.knotOrders_recover` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "parsedBook_curves",
+          "declarationKind": "theorem",
+          "explanation": "Both sides of the actual book interpolate the sorted running-maximum knots of Appendix A.4, with the specified anchors at zero",
+          "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "fullName": "Thesis.DayAhead.VendorPLParser.parsedBook_curves",
+          "informal": "Both sides of the actual book interpolate the sorted running-maximum knots of Appendix A.4, with the specified anchors at zero",
+          "kind": "theorem",
+          "line": 231,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "parsedBook_curves",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "strategy": "Lean declaration `Thesis.DayAhead.VendorPLParser.parsedBook_curves` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
           "declaration": "measurable_Z",
           "declarationKind": "theorem",
           "explanation": "Borel measurability of m ↦ Z(m) ∈ L²([-1,1];ℝ²) with the parameter measure equal to Lebesgue measure on [-1,1]",
@@ -52574,10 +52715,10 @@
         {
           "declaration": "measurable_encoding",
           "declarationKind": "theorem",
-          "explanation": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓛, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
+          "explanation": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓚, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
           "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean",
           "fullName": "Thesis.DayAhead.VendorPLSourceTheorem.measurable_encoding",
-          "informal": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓛, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
+          "informal": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓚, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
           "kind": "theorem",
           "line": 82,
           "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLSourceTheorem",
@@ -52588,10 +52729,10 @@
         {
           "declaration": "measurable_crossingPrice",
           "declarationKind": "theorem",
-          "explanation": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓛. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
+          "explanation": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓚. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
           "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean",
           "fullName": "Thesis.DayAhead.VendorPLSourceTheorem.measurable_crossingPrice",
-          "informal": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓛. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
+          "informal": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓚. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
           "kind": "theorem",
           "line": 95,
           "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLSourceTheorem",
@@ -52620,6 +52761,7 @@
         "Thesis.DayAhead.ClearingOperatorPriceCurves.PLCanonicalEndpointAssembly",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLBorel",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLMoment",
+        "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLProposition",
         "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLSourceTheorem"
       ],
@@ -64247,9 +64389,8 @@
     },
     "statusCounts": {
       "context": 192,
-      "needs-alignment": 1,
       "statement-only": 45,
-      "verified": 143
+      "verified": 144
     }
   }
 }

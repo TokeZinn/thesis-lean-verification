@@ -2695,13 +2695,14 @@
           "Thesis/DayAhead/ClearingOperatorPriceCurves/PLCanonicalEndpointAssembly.lean": "536308274360df0435a7bdd1a06ad3fdef0c568f0f5a5dcfa5116457fb221bd0",
           "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLBorel.lean": "c44a8546442330d57f1b344aeed7ffee5ed546d96be4afb80aa936a7b8a3b781",
           "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLMoment.lean": "c98052862c3e516541808e6dc1f09fc2f21b0c5b3a7ff3d0b482e5b15ce502b6",
-          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean": "e6599164c7dd70e924b986e049a2583b5ae1d30b07460b5ef98ce9e7f81ba28b",
+          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean": "568494c007172639348a5b283ba843d9a1b1f6ec32d8ffb9f49cf99891dc373b",
           "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLProposition.lean": "59e4f7661a86b6782598a22ca8e993033057095f7b30c2d4e965c71f4963b2e3",
-          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean": "7fa993e76575b456c5cb6a5f64941371688b595cc3a1fadbd6d9bc020df2bca7"
+          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceCarrier.lean": "2476929c3d867e3ab5e5122a36c11aadb995de76f5494109b0000fbbcfe1e4d3",
+          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean": "8c30be904e98678daf88152ca5e6f1a8e4135d4c64eead7882de9c09b097cf03"
         },
-        "notes": "The proof in the numerical appendix uses fixed-length Borel cells. The formal parser uses signed price and increasing volume for ties, then running maxima and increments. The merged price nodes, jumps, sided breakpoints and endpoint interpolation yield measurable maps. The depth bound gives the second moment.",
+        "notes": "Appendix A.4 sorts by signed price and then by cumulative volume. Running maxima are differenced in that order. Both interpolated sides recover the resulting knots, including ties and zero increments. No listed price has to equal the upper bound. The fixed-length Borel partitions, crossing price and second-moment argument apply on the full domain.",
         "proofStrategy": "source-proof",
-        "reviewBasis": "review-revisions",
+        "reviewBasis": "review/thesis-fidelity",
         "sourceProofSha256": "f3231fe7b4b7d0865087d2cd9a2acc31c76b223e57ae401605c089f69dea211d",
         "sourceStatementSha256": "e2199297327e024e92528975f2aaebf9b48ebdec9edd1a317d2251a8ad5beea9",
         "status": "aligned"
@@ -3257,7 +3258,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "notes": "Compared current topology/base/product-base, open-preimage continuity, separation/second countability/subspace/compactness, extended metric and zero-distance quotient, Hausdorff conventions, Cauchy/convergence/completeness/separability, finite maximum products, continuous-path supremum metric and graph compactness, one-sided path definitions, exact logarithmic-distortion Skorokhod metric and time-change criterion. Added Gdelta, quotient and max-product clauses. Removed unnecessary completeness/separability from the public time-change criterion so its assumptions match the current source. Retired removed local-compactness and countable weighted-product detours. 2026-10-21: the thesis gained lem:regular-paths-bounded-borel (bounded range and Borel measurability of continuous, cadlag and caglad paths; added to close the dangling appendix citation in prop:cadlag-caglad-l2); its two clauses are Thesis/Appendices/Analysis/RegularPaths.lean measurable_of_right_continuous and bounded_range_of_right_continuous_left_limits, which prove the same statements by the right-neighbourhood measurability criterion and local boundedness on a compact space.",
@@ -3282,7 +3283,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "notes": "Compared current topology/base/product-base, open-preimage continuity, separation/second countability/subspace/compactness, extended metric and zero-distance quotient, Hausdorff conventions, Cauchy/convergence/completeness/separability, finite maximum products, continuous-path supremum metric and graph compactness, one-sided path definitions, exact logarithmic-distortion Skorokhod metric and time-change criterion. Added Gdelta, quotient and max-product clauses. Removed unnecessary completeness/separability from the public time-change criterion so its assumptions match the current source. Retired removed local-compactness and countable weighted-product detours. 2026-10-21: the thesis gained lem:regular-paths-bounded-borel (bounded range and Borel measurability of continuous, cadlag and caglad paths; added to close the dangling appendix citation in prop:cadlag-caglad-l2); its two clauses are Thesis/Appendices/Analysis/RegularPaths.lean measurable_of_right_continuous and bounded_range_of_right_continuous_left_limits, which prove the same statements by the right-neighbourhood measurability criterion and local boundedness on a compact space.",
@@ -3307,7 +3308,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "notes": "Compared current topology/base/product-base, open-preimage continuity, separation/second countability/subspace/compactness, extended metric and zero-distance quotient, Hausdorff conventions, Cauchy/convergence/completeness/separability, finite maximum products, continuous-path supremum metric and graph compactness, one-sided path definitions, exact logarithmic-distortion Skorokhod metric and time-change criterion. Added Gdelta, quotient and max-product clauses. Removed unnecessary completeness/separability from the public time-change criterion so its assumptions match the current source. Retired removed local-compactness and countable weighted-product detours. 2026-10-21: the thesis gained lem:regular-paths-bounded-borel (bounded range and Borel measurability of continuous, cadlag and caglad paths; added to close the dangling appendix citation in prop:cadlag-caglad-l2); its two clauses are Thesis/Appendices/Analysis/RegularPaths.lean measurable_of_right_continuous and bounded_range_of_right_continuous_left_limits, which prove the same statements by the right-neighbourhood measurability criterion and local boundedness on a compact space.",
@@ -3332,7 +3333,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "notes": "Compared current topology/base/product-base, open-preimage continuity, separation/second countability/subspace/compactness, extended metric and zero-distance quotient, Hausdorff conventions, Cauchy/convergence/completeness/separability, finite maximum products, continuous-path supremum metric and graph compactness, one-sided path definitions, exact logarithmic-distortion Skorokhod metric and time-change criterion. Added Gdelta, quotient and max-product clauses. Removed unnecessary completeness/separability from the public time-change criterion so its assumptions match the current source. Retired removed local-compactness and countable weighted-product detours. 2026-10-21: the thesis gained lem:regular-paths-bounded-borel (bounded range and Borel measurability of continuous, cadlag and caglad paths; added to close the dangling appendix citation in prop:cadlag-caglad-l2); its two clauses are Thesis/Appendices/Analysis/RegularPaths.lean measurable_of_right_continuous and bounded_range_of_right_continuous_left_limits, which prove the same statements by the right-neighbourhood measurability criterion and local boundedness on a compact space.",
@@ -3357,7 +3358,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e",
           "Thesis/Foundations/MarketRepresentation/FiniteSets.lean": "14eeb746a71e80ff2721d57204eb610d20c224adbf4a9a048ba0369e07ee46a3"
         },
@@ -3383,7 +3384,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "notes": "Compared current topology/base/product-base, open-preimage continuity, separation/second countability/subspace/compactness, extended metric and zero-distance quotient, Hausdorff conventions, Cauchy/convergence/completeness/separability, finite maximum products, continuous-path supremum metric and graph compactness, one-sided path definitions, exact logarithmic-distortion Skorokhod metric and time-change criterion. Added Gdelta, quotient and max-product clauses. Removed unnecessary completeness/separability from the public time-change criterion so its assumptions match the current source. Retired removed local-compactness and countable weighted-product detours. 2026-10-21: the thesis gained lem:regular-paths-bounded-borel (bounded range and Borel measurability of continuous, cadlag and caglad paths; added to close the dangling appendix citation in prop:cadlag-caglad-l2); its two clauses are Thesis/Appendices/Analysis/RegularPaths.lean measurable_of_right_continuous and bounded_range_of_right_continuous_left_limits, which prove the same statements by the right-neighbourhood measurability criterion and local boundedness on a compact space.",
@@ -3408,7 +3409,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "notes": "Compared current topology/base/product-base, open-preimage continuity, separation/second countability/subspace/compactness, extended metric and zero-distance quotient, Hausdorff conventions, Cauchy/convergence/completeness/separability, finite maximum products, continuous-path supremum metric and graph compactness, one-sided path definitions, exact logarithmic-distortion Skorokhod metric and time-change criterion. Added Gdelta, quotient and max-product clauses. Removed unnecessary completeness/separability from the public time-change criterion so its assumptions match the current source. Retired removed local-compactness and countable weighted-product detours. 2026-10-21: the thesis gained lem:regular-paths-bounded-borel (bounded range and Borel measurability of continuous, cadlag and caglad paths; added to close the dangling appendix citation in prop:cadlag-caglad-l2); its two clauses are Thesis/Appendices/Analysis/RegularPaths.lean measurable_of_right_continuous and bounded_range_of_right_continuous_left_limits, which prove the same statements by the right-neighbourhood measurability criterion and local boundedness on a compact space.",
@@ -3472,7 +3473,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Appendices/FunctionalAnalysis/DoctoralFunctionalAnalysis.lean": "328705957c756641ae9bb69db62cc85a2636e14fcf8a2e57cdba7e7cef9d0cce",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
@@ -3498,7 +3499,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "notes": "Compared current topology/base/product-base, open-preimage continuity, separation/second countability/subspace/compactness, extended metric and zero-distance quotient, Hausdorff conventions, Cauchy/convergence/completeness/separability, finite maximum products, continuous-path supremum metric and graph compactness, one-sided path definitions, exact logarithmic-distortion Skorokhod metric and time-change criterion. Added Gdelta, quotient and max-product clauses. Removed unnecessary completeness/separability from the public time-change criterion so its assumptions match the current source. Retired removed local-compactness and countable weighted-product detours. 2026-10-21: the thesis gained lem:regular-paths-bounded-borel (bounded range and Borel measurability of continuous, cadlag and caglad paths; added to close the dangling appendix citation in prop:cadlag-caglad-l2); its two clauses are Thesis/Appendices/Analysis/RegularPaths.lean measurable_of_right_continuous and bounded_range_of_right_continuous_left_limits, which prove the same statements by the right-neighbourhood measurability criterion and local boundedness on a compact space.",
@@ -3523,7 +3524,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "notes": "Compared current topology/base/product-base, open-preimage continuity, separation/second countability/subspace/compactness, extended metric and zero-distance quotient, Hausdorff conventions, Cauchy/convergence/completeness/separability, finite maximum products, continuous-path supremum metric and graph compactness, one-sided path definitions, exact logarithmic-distortion Skorokhod metric and time-change criterion. Added Gdelta, quotient and max-product clauses. Removed unnecessary completeness/separability from the public time-change criterion so its assumptions match the current source. Retired removed local-compactness and countable weighted-product detours. 2026-10-21: the thesis gained lem:regular-paths-bounded-borel (bounded range and Borel measurability of continuous, cadlag and caglad paths; added to close the dangling appendix citation in prop:cadlag-caglad-l2); its two clauses are Thesis/Appendices/Analysis/RegularPaths.lean measurable_of_right_continuous and bounded_range_of_right_continuous_left_limits, which prove the same statements by the right-neighbourhood measurability criterion and local boundedness on a compact space.",
@@ -3548,15 +3549,15 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
-        "notes": "The manuscript proves Borel measurability by pointwise limits of endpoint step functions and boundedness by taking a monotone subsequence. The existing Lean declarations use an open-neighbourhood criterion and compact local boundedness. The continuous-path boundedness clause for an extended metric also lacks a corresponding checked declaration.",
-        "proofStrategy": "flagged",
-        "reviewBasis": "review-revisions",
+        "notes": "Uniform grid steps approach each time from the continuous side. The open-set argument works with infinite distances. A continuous image stays in one finite-distance component. Under either boundedness hypothesis, an escaping sequence leads to a strictly monotone subsequence and a finite one-sided distance limit.",
+        "proofStrategy": "source-proof",
+        "reviewBasis": "review/thesis-fidelity",
         "sourceProofSha256": "b204af99509ac28a9c02a8e7b32610f8cfba666672f1cb1f388f4c7b3693fd5b",
         "sourceStatementSha256": "500fb40e678fd036a42b73b9e59c90e35f7a1e4ad407570cd2791f194cd81342",
-        "status": "partial"
+        "status": "aligned"
       },
       "key": "lem:regular-paths-bounded-borel",
       "line": 449,
@@ -3573,7 +3574,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Appendices/Analysis/SkorokhodCompleteness.lean": "06ca49f7e36f90a22a42ba244294bd8cb1db7e20484df983fbd2edc6984e6e7f",
           "Thesis/Appendices/Analysis/SkorokhodRegularity.lean": "0296e4508c097c7775e809ccfa3223be452885635341c7def0a3765a063edb29",
           "Thesis/Appendices/Analysis/SkorokhodSeparation.lean": "6cd01135cd329cd3a1a353e346bfae5513d0c25fe19d2927eefd9f09dd8e7332",
@@ -3601,7 +3602,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Appendices/Analysis/SkorokhodConvergence.lean": "a66a32f95daa799c461c566d39471f0c0e9ec0ce7e3262a67b373a676b9adae1",
           "Thesis/Appendices/Analysis/SkorokhodMetricCore.lean": "aaa1b886096fea390957a60e9cb7e2b8dcb11d53c19b438259809472461a2d8f",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"

@@ -4,9 +4,9 @@ import Thesis.DayAhead.ClearingOperatorPriceCurves.EquilibriumQuantity
 
 /-! # The literal published-list state space of the thesis proposition
 
-Inputs are nonempty bounded price/cumulative-volume lists. The largest
-listed price is the upper limit, each raw list has positive maximum volume,
-and the actual constructed equilibrium quantity is strictly positive.
+Inputs are nonempty bounded price/cumulative-volume lists. Each raw list
+has positive maximum volume, and the constructed equilibrium quantity is
+strictly positive. Neither list need contain a knot at the upper price bound.
 The additional equilibrium condition is only a relative-subspace
 restriction, just as in the supplied comparison-cell proof.
 -/
@@ -24,9 +24,8 @@ def tuplePair (d : Datum lo hi) : TuplePair :=
   (⟨d.1 + 1, d.2.2.val.1⟩, ⟨d.2.1 + 1, d.2.2.val.2⟩)
 
 def admissible (d : Datum lo hi) : Prop :=
-  ((∃ i, (d.2.2.val.1 i).1 = hi) ∨ (∃ j, (d.2.2.val.2 j).1 = hi)) ∧
-    (∃ i, 0 < (d.2.2.val.1 i).2) ∧ (∃ j, 0 < (d.2.2.val.2 j).2) ∧
-      0 < EquilibriumQuantity.Book.equilibriumQuantity (book hlohi d.2.2)
+  (∃ i, 0 < (d.2.2.val.1 i).2) ∧ (∃ j, 0 < (d.2.2.val.2 j).2) ∧
+    0 < EquilibriumQuantity.Book.equilibriumQuantity (book hlohi d.2.2)
 
 def sourceSet : Set TuplePair := {t | ∃ d : Datum lo hi, tuplePair d = t ∧ admissible hlohi d}
 abbrev Source := sourceSet hlohi
@@ -41,7 +40,7 @@ def sourceBook (m : Source hlohi) : ExcessSupply.Book lo hi := book hlohi (datum
 
 theorem sourceBook_positive_equilibrium (m : Source hlohi) :
     0 < EquilibriumQuantity.Book.equilibriumQuantity (sourceBook hlohi m) :=
-  (datum_spec hlohi m).2.2.2.2
+  (datum_spec hlohi m).2.2.2
 
 def sourceMap {Y : Type*} (f : ∀ ns nb : ℕ, BoundedLayer lo hi ns nb → Y)
     (m : Source hlohi) : Y := f (datum hlohi m).1 (datum hlohi m).2.1 (datum hlohi m).2.2

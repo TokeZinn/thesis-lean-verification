@@ -17624,6 +17624,15 @@
       "projectAxioms": [],
       "status": "kernel-checked"
     },
+    "Thesis.DayAhead.VendorPLParser.equal_price_example": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
     "Thesis.DayAhead.VendorPLParser.incrementalVolume": {
       "axioms": [
         "Classical.choice",
@@ -17661,6 +17670,24 @@
       "status": "kernel-checked"
     },
     "Thesis.DayAhead.VendorPLParser.key_injective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.VendorPLParser.knotOrders": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.VendorPLParser.knotOrders_recover": {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -17759,6 +17786,15 @@
       "projectAxioms": [],
       "status": "kernel-checked"
     },
+    "Thesis.DayAhead.VendorPLParser.parsedBook_curves": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
     "Thesis.DayAhead.VendorPLParser.parsedBook_sell_cumulative": {
       "axioms": [
         "Classical.choice",
@@ -17769,6 +17805,15 @@
       "status": "kernel-checked"
     },
     "Thesis.DayAhead.VendorPLParser.priceBounded": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.DayAhead.VendorPLParser.resort_knotOrders_eq_iff": {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35390,7 +35435,34 @@
       "projectAxioms": [],
       "status": "kernel-checked"
     },
+    "Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
     "Thesis.Foundations.Preliminary.RegularPaths.bounded_range_of_right_continuous_left_limits": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.Foundations.Preliminary.RegularPaths.measurable_grid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.Foundations.Preliminary.RegularPaths.measurable_limit": {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35418,6 +35490,15 @@
       "status": "kernel-checked"
     },
     "Thesis.Foundations.Preliminary.RegularPaths.memLp_restrict_of_right_continuous_left_limits": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAxioms": [],
+      "status": "kernel-checked"
+    },
+    "Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded": {
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -51559,7 +51640,7 @@
     "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
     "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
     "Thesis/Appendices/Analysis/RegularPathSupremum.lean": "ef9a8734371bc3a0efec548009c4ca0fb0b49056983ae1b7822ee395c30279c4",
-    "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+    "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
     "Thesis/Appendices/Analysis/SkorokhodCompleteness.lean": "06ca49f7e36f90a22a42ba244294bd8cb1db7e20484df983fbd2edc6984e6e7f",
     "Thesis/Appendices/Analysis/SkorokhodConvergence.lean": "a66a32f95daa799c461c566d39471f0c0e9ec0ce7e3262a67b373a676b9adae1",
     "Thesis/Appendices/Analysis/SkorokhodInterpolation.lean": "1d57014724306d71a218468305ec9a843bb73d0ef866b4a64f890159a6f16fae",
@@ -51711,15 +51792,15 @@
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLCanonicalPieces.lean": "684623370f0b969fabceb8f1c610c7db61bc8bf1b71edf60164546e5c0b0d274",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLMidpoint.lean": "3f2063283f16ecab9745aa88f6fbbd7efb3aacf3f7137b8c90dfe57be117a09b",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLMoment.lean": "c98052862c3e516541808e6dc1f09fc2f21b0c5b3a7ff3d0b482e5b15ce502b6",
-    "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean": "e6599164c7dd70e924b986e049a2583b5ae1d30b07460b5ef98ce9e7f81ba28b",
+    "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean": "568494c007172639348a5b283ba843d9a1b1f6ec32d8ffb9f49cf99891dc373b",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLPositiveDepth.lean": "743ae825998372240338b31833c5b6d852c873d0931d7f5436fc7fcda0bb6e26",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLPriceCells.lean": "20cc8bea7c3bdc892c47be0c9bcca5d00fce50120019ba3d1c64756aceda4044",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLPriceEvaluation.lean": "462c96370ad02bb128ca9606d0bda3697a3262d6f37994a06d203516fa7fd32f",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLProposition.lean": "59e4f7661a86b6782598a22ca8e993033057095f7b30c2d4e965c71f4963b2e3",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLQuantityAffinity.lean": "ef356860d40d6a56e8cc18a093119bd377041cfd6fb28ad6ffb506f2238b5e33",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLQuantityCells.lean": "fe45b8ce24a8511e601053e5b4ca4a7164545c7abb197de1a06b93ca8eccd2a4",
-    "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceCarrier.lean": "2cb2e882020883c0dff4e101d3e1d4360433508847022ffe65d4a62623552f06",
-    "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean": "7fa993e76575b456c5cb6a5f64941371688b595cc3a1fadbd6d9bc020df2bca7",
+    "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceCarrier.lean": "2476929c3d867e3ab5e5122a36c11aadb995de76f5494109b0000fbbcfe1e4d3",
+    "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean": "8c30be904e98678daf88152ca5e6f1a8e4135d4c64eead7882de9c09b097cf03",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLTupleCarrier.lean": "fcccf238f66c0a64da14ff4f8e2c1f220ee95059c2d6f5360030ba1e08214a31",
     "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLVertices.lean": "dc6f3c7908ae3628ca5d824333126903f4a45f71a63270d22e1e0add2d0c74d6",
     "Thesis/DayAhead/ForecastingImpact/AttributionVersions.lean": "df4dc7944e5a8ca4b83a790d26bec61a14749958fc00ceb006fd3a3e3bfa717c",
@@ -51876,7 +51957,7 @@
   "sourceStableDuringQuery": true,
   "summary": {
     "external": 0,
-    "kernel-checked": 5861,
+    "kernel-checked": 5870,
     "unproved": 0,
     "unverified": 0
   },

@@ -27,8 +27,8 @@ variable {lo hi : ℝ} (hlohi : lo ≤ hi)
 
 theorem source_positive_depths (m : Source hlohi) :
     0 < (sourceBook hlohi m).buyDepth ∧ 0 < (sourceBook hlohi m).sellDepth := by
-  have hs := (datum_spec hlohi m).2.2.1
-  have hb := (datum_spec hlohi m).2.2.2.1
+  have hs := (datum_spec hlohi m).2.1
+  have hb := (datum_spec hlohi m).2.2.1
   exact ⟨(buyDepth_pos_iff_raw_positive hlohi _).mpr hb,
     (sellDepth_pos_iff_raw_positive hlohi _).mpr hs⟩
 
@@ -77,7 +77,7 @@ theorem measurable_rawEncoding :
 
 /-- Original label: `prop:pl-encoding-measurable`.
 First Hilbert-valued conclusion of the literal source proposition: `m ↦ Z(m) = Ψ̄(P_m)` is
-Borel measurable on the literal vendor-list state space `𝓛`, by the fixed-length layer
+Borel measurable on the literal vendor-list state space `𝓚`, by the fixed-length layer
 decomposition and the finite Borel partition into cells of continuity. -/
 theorem measurable_encoding :
     @Measurable (Source hlohi) (PriceHilbertSpace ν) _ (borel (PriceHilbertSpace ν))
@@ -89,7 +89,7 @@ theorem measurable_encoding :
 def crossingPrice (m : Source hlohi) : ℝ := (sourceBook hlohi m).price 0
 
 /-- Original label: `prop:pl-encoding-measurable`.
-Second conclusion of the literal source proposition: `m ↦ P_m(0)` is Borel measurable on `𝓛`.
+Second conclusion of the literal source proposition: `m ↦ P_m(0)` is Borel measurable on `𝓚`.
 The crossing price uses the original completed-fiber midpoint even
 when the L² representative uses a one-sided selected value at zero. -/
 theorem measurable_crossingPrice : Measurable (crossingPrice hlohi) := by

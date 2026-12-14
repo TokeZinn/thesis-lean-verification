@@ -686,6 +686,8 @@ def identifier_tokens(value: str) -> set[str]:
 
 
 REPRESENTATIVE_DECLARATION_OVERRIDES = {
+    "lem:regular-paths-bounded-borel": "regular_paths_borel_bounded",
+    "prop:pl-encoding-measurable": "measurable_Z",
     "prop:sided-parametrisation-injective": "sided_equivalences",
     "prop:price-impact-curve-properties": "midpointPrice_properties",
     "prop:battery-sublinear-scaling": "sublinear_scaling",
@@ -736,8 +738,12 @@ NODE_NARRATIVE_OVERRIDES = {
         "strategy": "Rescale a feasible large schedule by the reciprocal of the scale factor. Homogeneity of the conversion map and interval convexity preserve hourly feasibility. Split the cash comparison by the sign of the converted quantity, sum over hours and take the attained maxima.",
     },
     "lem:regular-paths-bounded-borel": {
-        "explanation": "The existing Lean declarations give one-sided measurability and boundedness for finite-valued metrics.",
-        "strategy": "The manuscript takes limits of grid step functions and uses a monotone subsequence for boundedness. The existing Lean declarations use open neighbourhoods and compact local boundedness. The continuous extended-metric clause remains open here.",
+        "explanation": "Continuous, càdlàg and càglàd paths on a compact real interval are Borel measurable. Their ranges are bounded if distances are finite or the path is continuous.",
+        "strategy": "Use uniform endpoint steps and test open sets by distance to their complements. Connectedness keeps a continuous path in one finite-distance component. An escaping sequence of values would have a strictly monotone subsequence of times approaching a one-sided limit at finite distance.",
+    },
+    "prop:pl-encoding-measurable": {
+        "explanation": "The encoding of a pair of published curves and its crossing price are Borel measurable. A finite second moment of maximum depth gives a square-integrable encoding.",
+        "strategy": "Sort knots by signed price and break ties by cumulative volume. Difference the running maxima in place. The prefix sums recover the same knots on both sides. Use the fixed-length Borel partitions of Appendix A.4, then bound the norm by depth and the price limits.",
     },
     "prop:executable-volume-uniform-price": {
         "strategy": (

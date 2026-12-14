@@ -1,18 +1,18 @@
 {
   "audit": {
-    "findings": [
-      {
-        "classification": "proof-alignment",
-        "detail": "The manuscript proves Borel measurability by pointwise limits of endpoint step functions and boundedness by taking a monotone subsequence. The existing Lean declarations use an open-neighbourhood criterion and compact local boundedness. The continuous-path boundedness clause for an extended metric also lacks a corresponding checked declaration.",
-        "id": "RR-001",
-        "label": "lem:regular-paths-bounded-borel",
-        "status": "open",
-        "title": "Boundedness and measurability of regular paths"
-      }
-    ],
+    "findings": [],
     "findingsSourceMatches": true,
     "notice": "Scope follows the lemmas, propositions, theorems and corollaries in the active master. Each review identifies the available manuscript proof and any outstanding difference.",
-    "qualifications": [],
+    "qualifications": [
+      {
+        "detail": "The grid endpoints approach from the indicated side. Monotonicity in the number of grid cells is unnecessary and can fail.",
+        "label": "lem:regular-paths-bounded-borel"
+      },
+      {
+        "detail": "The proof follows the published knots of Appendix A.4. Reapplying individual-order sorting to the differences can change the interpolated curve at equal prices.",
+        "label": "prop:pl-encoding-measurable"
+      }
+    ],
     "resolvedFindings": [
       {
         "claim": "Positive maximal buy/sell cumulative volumes in L guarantee the positively matched input required by P_m.",
@@ -598,12 +598,24 @@
         "resolution": "Clearing consumes in priority order. A lower-ranked order fills only if compatible volume reaches it; the post-clear book is uncrossed.",
         "source": "3 - intraday/2_lobs_and_tuples.tex",
         "status": "resolved-in-release"
+      },
+      {
+        "classification": "proof-alignment",
+        "detail": "The manuscript proves Borel measurability by pointwise limits of endpoint step functions and boundedness by taking a monotone subsequence. The existing Lean declarations use an open-neighbourhood criterion and compact local boundedness. The continuous-path boundedness clause for an extended metric also lacks a corresponding checked declaration.",
+        "evidenceFiles": [
+          "Thesis/Appendices/Analysis/RegularPaths.lean"
+        ],
+        "id": "RR-001",
+        "label": "lem:regular-paths-bounded-borel",
+        "resolution": "The interval theorem now follows the uniform endpoint grid and the strictly monotone subsequence argument, including the continuous extended-metric case.",
+        "status": "resolved",
+        "title": "Boundedness and measurability of regular paths"
       }
     ],
     "reviewReport": "https://github.com/TokeZinn/thesis-lean-verification/blob/review-revisions/REVIEW_REVISIONS.md",
     "scope": "formal-statements-and-proofs",
     "sourceRoot": "Doctoral Thesis",
-    "status": "needs-review"
+    "status": "formal-review-complete"
   },
   "chapters": [
     "Set Theory",
@@ -5647,7 +5659,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "fresh": true,
@@ -26536,20 +26548,22 @@
       "titleReferences": []
     },
     {
-      "alignmentStatus": "partial",
+      "alignmentStatus": "aligned",
       "bridge": {
-        "explanation": "The existing Lean declarations give one-sided measurability and boundedness for finite-valued metrics.",
+        "explanation": "Continuous, càdlàg and càglàd paths on a compact real interval are Borel measurable. Their ranges are bounded if distances are finite or the path is continuous.",
         "leanGroups": [
           {
             "declarations": [
-              "measurable_of_right_continuous",
-              "bounded_range_of_right_continuous_left_limits"
+              "measurable_limit",
+              "measurable_grid",
+              "bounded_by_subsequence",
+              "regular_paths_borel_bounded"
             ],
             "role": "Mapped Lean declarations"
           }
         ],
         "notes": [
-          "Manual clause review: partial. The manuscript proves Borel measurability by pointwise limits of endpoint step functions and boundedness by taking a monotone subsequence. The existing Lean declarations use an open-neighbourhood criterion and compact local boundedness. The continuous-path boundedness clause for an extended metric also lacks a corresponding checked declaration."
+          "Manual clause review: aligned. Uniform grid steps approach each time from the continuous side. The open-set argument works with infinite distances. A continuous image stays in one finite-distance component. Under either boundedness hypothesis, an escaping sequence leads to a strictly monotone subsequence and a finite one-sided distance limit."
         ],
         "proofMoves": [
           {
@@ -26557,12 +26571,13 @@
             "index": 1,
             "leanMatches": [
               {
-                "declaration": "bounded_range_of_right_continuous_left_limits",
-                "matchKind": "block-link",
+                "declaration": "measurable_grid",
+                "matchKind": "curated",
                 "nodeId": "lem:regular-paths-bounded-borel"
               }
             ],
             "references": [],
+            "reviewNote": "The grid uses m = n + 1 cells. The finite cell index makes each endpoint step measurable even before measurability of the path is known.",
             "text": "We first show Borel measurability, which holds without assuming $d$ to be finite-valued. Let $f\\in D^+([a,b];X)$. For $m\\in\\mathbb{N}$ put $t_j=a+j(b-a)/m$ for $j\\in\\{0,\\dots,m\\}$, and define $f_m(t)=f(t_j)$ for $t\\in[t_{j-1},t_j)$ with $j\\in\\{1,\\dots,m\\}$, together with $f_m(b)=f(b)$. Each $f_m$ takes finitely many values, each on a Borel subset of $[a,b]$, and is therefore Borel measurable.",
             "title": "Proof step 1"
           },
@@ -26571,12 +26586,13 @@
             "index": 2,
             "leanMatches": [
               {
-                "declaration": "bounded_range_of_right_continuous_left_limits",
-                "matchKind": "block-link",
+                "declaration": "measurable_grid",
+                "matchKind": "curated",
                 "nodeId": "lem:regular-paths-bounded-borel"
               }
             ],
             "references": [],
+            "reviewNote": "The distance to the chosen endpoint is at most one mesh width. This gives convergence from the right without requiring monotonicity in m.",
             "text": "For $t\\in[a,b)$ the node $t_j$ chosen at stage $m$ satisfies $t<t_j\\leq t+(b-a)/m$, so $t_j\\downarrow t$ and right-continuity gives $f_m(t)\\to f(t)$; at $t=b$ the sequence is constant.",
             "title": "Proof step 2"
           },
@@ -26585,12 +26601,13 @@
             "index": 3,
             "leanMatches": [
               {
-                "declaration": "bounded_range_of_right_continuous_left_limits",
-                "matchKind": "block-link",
+                "declaration": "measurable_limit",
+                "matchKind": "curated",
                 "nodeId": "lem:regular-paths-bounded-borel"
               }
             ],
             "references": [],
+            "reviewNote": "The distance to the complement is continuous. Eventually exceeding some positive reciprocal threshold characterises membership in the open set.",
             "text": "A pointwise limit of Borel measurable maps into a metric space is Borel measurable, since for an open set $U\\subseteq X$ and $U_k=\\{x\\in X\\mid d(x,X\\setminus U)>1/k\\}$ one has $\\{t\\mid f(t)\\in U\\}=\\bigcup_{k\\in\\mathbb{N}}\\bigcup_{N\\in\\mathbb{N}}\\bigcap_{m\\geq N}\\{t\\mid f_m(t)\\in U_k\\}$. Hence $f$ is Borel measurable.",
             "title": "Proof step 3"
           },
@@ -26599,12 +26616,18 @@
             "index": 4,
             "leanMatches": [
               {
-                "declaration": "bounded_range_of_right_continuous_left_limits",
-                "matchKind": "block-link",
+                "declaration": "measurable_grid",
+                "matchKind": "curated",
+                "nodeId": "lem:regular-paths-bounded-borel"
+              },
+              {
+                "declaration": "regular_paths_borel_bounded",
+                "matchKind": "curated",
                 "nodeId": "lem:regular-paths-bounded-borel"
               }
             ],
             "references": [],
+            "reviewNote": "Measuring the grid backwards from the right endpoint gives the left-continuous case. Continuous paths are measurable directly.",
             "text": "For $f\\in D^-([a,b];X)$ the same argument applies with the cells $(t_{j-1},t_j]$, the values $f_m(t)=f(t_{j-1})$, $f_m(a)=f(a)$, and left-continuity, and a continuous $f$ is Borel measurable as a continuous map.",
             "title": "Proof step 4"
           },
@@ -26613,14 +26636,15 @@
             "index": 5,
             "leanMatches": [
               {
-                "declaration": "truncatedMetricSpace",
-                "matchKind": "cited-block-link",
-                "nodeId": "rem:extended-metric-convention"
+                "declaration": "regular_paths_borel_bounded",
+                "matchKind": "curated",
+                "nodeId": "lem:regular-paths-bounded-borel"
               }
             ],
             "references": [
               "rem:extended-metric-convention"
             ],
+            "reviewNote": "The finite-distance component of the initial value is open and closed. A connected image meeting it stays inside it.",
             "text": "We now show boundedness. If $f\\in C([a,b];X)$, then $f([a,b])$ is connected and therefore lies in a single finite-distance component of $(X,d)$ (Remark~\\ref{rem:extended-metric-convention}), on which $d$ is finite-valued; thus it suffices to treat the case $d:X\\times X\\to[0,\\infty)$. Fix $x_0=f(a)\\in X$ and suppose, for contradiction, that $f([a,b])$ is unbounded.",
             "title": "Proof step 5"
           },
@@ -26629,12 +26653,13 @@
             "index": 6,
             "leanMatches": [
               {
-                "declaration": "bounded_range_of_right_continuous_left_limits",
-                "matchKind": "block-link",
+                "declaration": "bounded_by_subsequence",
+                "matchKind": "curated",
                 "nodeId": "lem:regular-paths-bounded-borel"
               }
             ],
             "references": [],
+            "reviewNote": "After extracting a convergent subsequence of times, discard the limit time and choose successive terms strictly closer on one side. Order reversal gives the decreasing case.",
             "text": "Because $d$ is finite-valued, there exists a sequence $(t_k)_{k\\in\\mathbb{N}}\\subseteq[a,b]$ with $d(x_0,f(t_k))\\to\\infty$. Since $[a,b]$ is compact, we may pass to a subsequence converging to some $t\\in[a,b]$. Because $d(x_0,f(t))<\\infty$, the tail of the subsequence avoids $t$, so we may pass to a further strictly monotone subsequence.",
             "title": "Proof step 6"
           },
@@ -26643,19 +26668,25 @@
             "index": 7,
             "leanMatches": [
               {
-                "declaration": "bounded_range_of_right_continuous_left_limits",
-                "matchKind": "block-link",
+                "declaration": "bounded_by_subsequence",
+                "matchKind": "curated",
+                "nodeId": "lem:regular-paths-bounded-borel"
+              },
+              {
+                "declaration": "regular_paths_borel_bounded",
+                "matchKind": "curated",
                 "nodeId": "lem:regular-paths-bounded-borel"
               }
             ],
             "references": [],
+            "reviewNote": "The one-sided limit lies in the same closed finite-distance component. Its distance to the initial value cannot equal infinity.",
             "text": "If it is strictly increasing, the left limit $f(t-)$ exists, and if it is strictly decreasing, the right limit $f(t+)$ exists: a càdlàg function has left limits and is right-continuous, a càglàd function has right limits and is left-continuous, and a continuous function has both one-sided limits. By the triangle inequality, $d(x_0,f(t_k))$ then converges to the finite real number $d(x_0,f(t\\mp))$, a contradiction.",
             "title": "Proof step 7"
           }
         ],
-        "status": "needs-alignment",
-        "strategy": "The manuscript takes limits of grid step functions and uses a monotone subsequence for boundedness. The existing Lean declarations use open neighbourhoods and compact local boundedness. The continuous extended-metric clause remains open here. The verification inventory links 2 declarations to this block.",
-        "summary": "A documented gap remains between the manuscript and its linked Lean statements."
+        "status": "verified",
+        "strategy": "Use uniform endpoint steps and test open sets by distance to their complements. Connectedness keeps a continuous path in one finite-distance component. An escaping sequence of values would have a strictly monotone subsequence of times approaching a one-sided limit at finite distance. The verification inventory links 4 declarations to this block.",
+        "summary": "Every linked declaration has fresh transitive Lean kernel evidence, with no project-specific axioms or unfinished proofs. Statement alignment requires separate review."
       },
       "chapter": "Topology and Analysis",
       "clauseReview": {
@@ -26666,17 +26697,17 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "fresh": true,
         "invalidationReasons": [],
-        "notes": "The manuscript proves Borel measurability by pointwise limits of endpoint step functions and boundedness by taking a monotone subsequence. The existing Lean declarations use an open-neighbourhood criterion and compact local boundedness. The continuous-path boundedness clause for an extended metric also lacks a corresponding checked declaration.",
-        "proofStrategy": "flagged",
-        "reviewBasis": "review-revisions",
+        "notes": "Uniform grid steps approach each time from the continuous side. The open-set argument works with infinite distances. A continuous image stays in one finite-distance component. Under either boundedness hypothesis, an escaping sequence leads to a strictly monotone subsequence and a finite one-sided distance limit.",
+        "proofStrategy": "source-proof",
+        "reviewBasis": "review/thesis-fidelity",
         "sourceProofSha256": "b204af99509ac28a9c02a8e7b32610f8cfba666672f1cb1f388f4c7b3693fd5b",
         "sourceStatementSha256": "500fb40e678fd036a42b73b9e59c90e35f7a1e4ad407570cd2791f194cd81342",
-        "status": "partial"
+        "status": "aligned"
       },
       "displayKind": "Lemma",
       "graphHidden": false,
@@ -26684,32 +26715,60 @@
       "kind": "lem",
       "lean": [
         {
-          "declaration": "measurable_of_right_continuous",
+          "declaration": "measurable_limit",
           "declarationKind": "theorem",
-          "explanation": "a right-continuous map from a second-countable linearly ordered space into a Borel space is Borel measurable (càdlàg paths; càglàd paths follow by order reversal, continuous paths as a special case)",
+          "explanation": "The countable open-set test uses distance to the complement. It works for nonseparable spaces and allows distances between components to be infinite",
           "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_of_right_continuous",
-          "informal": "A - appendices/analysis.tex, Lemma lem:regular-paths-bounded-borel. Informal statement: a right-continuous map from a second-countable linearly ordered space into a Borel space is Borel measurable (càdlàg paths; càglàd paths follow by order reversal, continuous paths as a special case). Lean strategy / thesis relation note: the thesis approximates f by step functions on a uniform grid and takes the pointwise limit; Lean reaches the same conclusion directly through the right-neighbourhood measurability criterion MeasurableSet.of_mem_nhdsGT, which is the measure-theoretic content of that limit argument",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_limit",
+          "informal": "The countable open-set test uses distance to the complement. It works for nonseparable spaces and allows distances between components to be infinite",
           "kind": "theorem",
-          "line": 32,
+          "line": 116,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "measurable_of_right_continuous",
+          "name": "measurable_limit",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "strategy": "the thesis approximates f by step functions on a uniform grid and takes the pointwise limit; Lean reaches the same conclusion directly through the right-neighbourhood measurability criterion MeasurableSet.of_mem_nhdsGT, which is the measure-theoretic content of that limit argument"
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.measurable_limit` is linked to this thesis block. Its source gives the hypotheses and implementation."
         },
         {
-          "declaration": "bounded_range_of_right_continuous_left_limits",
+          "declaration": "measurable_grid",
           "declarationKind": "theorem",
-          "explanation": "on a compact linearly ordered space, a map with one-sided limits on both sides (right-continuous with left limits, as for càdlàg paths) into a pseudometric space has bounded range",
+          "explanation": "The uniform grid approaches from the continuous side. The selected nodes need not be monotone as the number of cells varies",
           "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_range_of_right_continuous_left_limits",
-          "informal": "A - appendices/analysis.tex, Lemma lem:regular-paths-bounded-borel. Informal statement: on a compact linearly ordered space, a map with one-sided limits on both sides (right-continuous with left limits, as for càdlàg paths) into a pseudometric space has bounded range. Lean strategy / thesis relation note: the thesis argues by contradiction along a monotone subsequence and its one-sided limit; Lean uses the equivalent local-boundedness criterion on a compact space, with the two one-sided limits supplying bounded images of a left and a right neighbourhood of each point",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.measurable_grid",
+          "informal": "The uniform grid approaches from the continuous side. The selected nodes need not be monotone as the number of cells varies",
           "kind": "theorem",
-          "line": 58,
+          "line": 173,
           "module": "Thesis.Appendices.Analysis.RegularPaths",
-          "name": "bounded_range_of_right_continuous_left_limits",
+          "name": "measurable_grid",
           "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
-          "strategy": "the thesis argues by contradiction along a monotone subsequence and its one-sided limit; Lean uses the equivalent local-boundedness criterion on a compact space, with the two one-sided limits supplying bounded images of a left and a right neighbourhood of each point"
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.measurable_grid` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "bounded_by_subsequence",
+          "declarationKind": "theorem",
+          "explanation": "A sequence escaping every ball admits a convergent subsequence of times. Approaching its limit strictly from one side forces a finite distance limit",
+          "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence",
+          "informal": "A sequence escaping every ball admits a convergent subsequence of times. Approaching its limit strictly from one side forces a finite distance limit",
+          "kind": "theorem",
+          "line": 251,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "bounded_by_subsequence",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.bounded_by_subsequence` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "regular_paths_borel_bounded",
+          "declarationKind": "theorem",
+          "explanation": "Uniform endpoint steps give measurability for either handedness. A continuous image lies in one finite-distance component. In both boundedness cases a strictly monotone subsequence forces a finite one-sided distance limit",
+          "file": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "fullName": "Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded",
+          "informal": "Uniform endpoint steps give measurability for either handedness. A continuous image lies in one finite-distance component. In both boundedness cases a strictly monotone subsequence forces a finite one-sided distance limit",
+          "kind": "theorem",
+          "line": 297,
+          "module": "Thesis.Appendices.Analysis.RegularPaths",
+          "name": "regular_paths_borel_bounded",
+          "source": "Thesis/Appendices/Analysis/RegularPaths.lean",
+          "strategy": "Lean declaration `Thesis.Foundations.Preliminary.RegularPaths.regular_paths_borel_bounded` is linked to this thesis block. Its source gives the hypotheses and implementation."
         }
       ],
       "mappedToLean": true,
@@ -26717,7 +26776,7 @@
       "proofStatus": "verified",
       "section": "Path Spaces on Compact Real Intervals",
       "statement": "\\label{lem:regular-paths-bounded-borel}\n    Let $a,b\\in\\mathbb{R}$ with $a<b$, let $(X,d)$ be a metric space, and let $f\\in C([a,b];X)\\cup D^+([a,b];X)\\cup D^-([a,b];X)$. Then $f$ is Borel measurable. Moreover, if\n    \\begin{enumerate}[(i)]\n        \\item $d:X\\times X \\to [0,\\infty)$, or\n        \\item $f\\in C([a,b];X)$,\n    \\end{enumerate}\n    then $f([a,b])$ is a bounded subset of $X$.",
-      "status": "needs-alignment",
+      "status": "verified",
       "thesisIssue": null,
       "thesisProof": {
         "line": 457,
@@ -29165,7 +29224,7 @@
             "index": 1,
             "leanMatches": [
               {
-                "declaration": "bounded_range_of_right_continuous_left_limits",
+                "declaration": "regular_paths_borel_bounded",
                 "matchKind": "cited-block-link",
                 "nodeId": "lem:regular-paths-bounded-borel"
               },
@@ -32515,7 +32574,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Appendices/FunctionalAnalysis/DoctoralFunctionalAnalysis.lean": "328705957c756641ae9bb69db62cc85a2636e14fcf8a2e57cdba7e7cef9d0cce",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
@@ -34570,7 +34629,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e",
           "Thesis/Foundations/MarketRepresentation/FiniteSets.lean": "14eeb746a71e80ff2721d57204eb610d20c224adbf4a9a048ba0369e07ee46a3"
         },
@@ -40542,7 +40601,7 @@
     {
       "alignmentStatus": "aligned",
       "bridge": {
-        "explanation": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓛, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
+        "explanation": "The encoding of a pair of published curves and its crossing price are Borel measurable. A finite second moment of maximum depth gives a square-integrable encoding.",
         "leanGroups": [
           {
             "declarations": [
@@ -40553,6 +40612,9 @@
               "measurable_endpointData",
               "measurable_encoding_positive_layer",
               "canonical_memLp_of_depth_second_moment",
+              "measurable_sorted",
+              "knotOrders_recover",
+              "parsedBook_curves",
               "measurable_Z",
               "measurable_crossing",
               "integrable_squared_norm",
@@ -40564,7 +40626,7 @@
           }
         ],
         "notes": [
-          "Manual clause review: aligned. The proof in the numerical appendix uses fixed-length Borel cells. The formal parser uses signed price and increasing volume for ties, then running maxima and increments. The merged price nodes, jumps, sided breakpoints and endpoint interpolation yield measurable maps. The depth bound gives the second moment."
+          "Manual clause review: aligned. Appendix A.4 sorts by signed price and then by cumulative volume. Running maxima are differenced in that order. Both interpolated sides recover the resulting knots, including ties and zero increments. No listed price has to equal the upper bound. The fixed-length Borel partitions, crossing price and second-moment argument apply on the full domain."
         ],
         "proofMoves": [
           {
@@ -40572,7 +40634,7 @@
             "index": 1,
             "leanMatches": [
               {
-                "declaration": "measurable_encoding",
+                "declaration": "measurable_Z",
                 "matchKind": "block-link",
                 "nodeId": "prop:pl-encoding-measurable"
               }
@@ -40608,19 +40670,14 @@
             "index": 3,
             "leanMatches": [
               {
-                "declaration": "measurable_minimumSortingRule_toSortedTuple",
-                "matchKind": "cited-block-link",
-                "nodeId": "thm:minimal-sorting-measurable"
+                "declaration": "measurable_sorted",
+                "matchKind": "curated",
+                "nodeId": "prop:pl-encoding-measurable"
               },
               {
-                "declaration": "sortingCell_measurablePartition_of_sortingRule",
-                "matchKind": "cited-block-link",
-                "nodeId": "prop:measurable-partition-sorting"
-              },
-              {
-                "declaration": "continuous_sortingValidMap",
-                "matchKind": "cited-block-link",
-                "nodeId": "cor:local-continuity-sorting"
+                "declaration": "knotOrders_recover",
+                "matchKind": "curated",
+                "nodeId": "prop:pl-encoding-measurable"
               }
             ],
             "references": [
@@ -40629,6 +40686,7 @@
               "prop:measurable-partition-sorting",
               "cor:local-continuity-sorting"
             ],
+            "reviewNote": "The tie-break uses cumulative volume before differencing. Taking prefix sums in the same order recovers every running maximum. Sorting the increments again can change the curve.",
             "text": "First, we partition $\\mathscr{K}_{n,n^\\prime}$ according to the sorting permutations of the sell and buy lists. The sell list $\\bm{s}$ is sorted by increasing first coordinate and, within a tie, by increasing second coordinate, while the buy list $\\bm{b}$ is sorted by decreasing first coordinate and, within a tie, by increasing second coordinate. Both relations are total orders on $\\mathbb{R}\\times[0,\\infty)$, and both are Borel in the sense of Section~\\ref{sec:sorting-properties} because their graphs are Borel subsets of $(\\mathbb{R}\\times[0,\\infty))^2$. Let $\\varsigma_{\\mathrm{sell}}$ and $\\varsigma_{\\mathrm{buy}}$ denote the corresponding minimal sorting operators of Theorem~\\ref{thm:minimal-sorting-measurable}. By Proposition~\\ref{prop:measurable-partition-sorting} and Corollary~\\ref{cor:local-continuity-sorting}, for each pair of permutations $(\\pi_s,\\pi_b)\\in\\mathscr{P}_n\\times\\mathscr{P}_{n^\\prime}$, the set\n\\begin{align*}\n    \\mathscr{S}_{\\pi_s,\\pi_b}\n    =\\bigl\\{\\bm{m}=(\\bm{s},\\bm{b})\\in\\mathscr{K}_{n,n^\\prime}\\bigm| \\varsigma_{\\mathrm{sell}}(\\bm{s})=\\bm{s}[\\pi_s]\\;\\land\\;\\varsigma_{\\mathrm{buy}}(\\bm{b})=\\bm{b}[\\pi_b]\\bigr\\}\n\\end{align*}\nis Borel measurable in $\\mathscr{K}_{n,n^\\prime}$, and on $\\mathscr{S}_{\\pi_s,\\pi_b}$ the sorting maps coincide with the continuous coordinate permutations $\\bm{s}\\mapsto\\bm{s}[\\pi_s]$ and $\\bm{b}\\mapsto\\bm{b}[\\pi_b]$. Because distinct permutations can produce the same sorted tuple when entries coincide, we fix a total ordering of the finite product $\\mathscr{P}_n\\times\\mathscr{P}_{n^\\prime}$ and replace each $\\mathscr{S}_{\\pi_s,\\pi_b}$ by its set difference from the union of all preceding cells; retaining the notation $\\mathscr{S}_{\\pi_s,\\pi_b}$ for these disjoint Borel sets yields a finite Borel partition of $\\mathscr{K}_{n,n^\\prime}$ on each cell of which the same continuous sorting formula holds. Furthermore, because the pointwise maximum of finitely many continuous functions is continuous, the running maxima of the sorted second coordinates depend continuously on $\\bm{m}\\in\\mathscr{S}_{\\pi_s,\\pi_b}$, and hence so do their consecutive differences from $0$.",
             "title": "Proof step 3"
           },
@@ -40637,20 +40695,16 @@
             "index": 4,
             "leanMatches": [
               {
-                "declaration": "continuous_tupleProjection_tupleHausdorff",
-                "matchKind": "cited-block-link",
-                "nodeId": "prop:tuple-projection-continuous"
-              },
-              {
-                "declaration": "nat_isolative_bound_one",
-                "matchKind": "cited-block-link",
-                "nodeId": "thm:analytic-properties-actions"
+                "declaration": "parsedBook_curves",
+                "matchKind": "curated",
+                "nodeId": "prop:pl-encoding-measurable"
               }
             ],
             "references": [
               "prop:tuple-projection-continuous",
               "thm:analytic-properties-actions"
             ],
+            "reviewNote": "Both interpolation formulae use the sorted prices and the corresponding running maxima, including repeated cumulative quantities. The boundary anchors need not occur in the published lists.",
             "text": "Second, to formalise the dependence of the excess supply on the first coordinates, let $N_p=n+n^\\prime+2$ and define the combined price-extraction map $\\bm{\\pi}:\\mathscr{K}_{n,n^\\prime}\\to\\mathcal{P}^{N_p}$ by concatenating $\\underline{p}$, the sorted sell first coordinates, the sorted buy first coordinates, and $\\overline{p}$:\n\\begin{align*}\n    \\bm{\\pi}(\\bm{s},\\bm{b})=(\\underline{p})\\oplus\\bm{P}_{\\mathrm{price}}\\bigl(\\varsigma_{\\mathrm{sell}}(\\bm{s})\\bigr)\\oplus\\bm{P}_{\\mathrm{price}}\\bigl(\\varsigma_{\\mathrm{buy}}(\\bm{b})\\bigr)\\oplus(\\overline{p}).\n\\end{align*}\nSince $\\varsigma_{\\mathrm{sell}}$ and $\\varsigma_{\\mathrm{buy}}$ are continuous on each cell $\\mathscr{S}_{\\pi_s,\\pi_b}$, and coordinate projections and concatenation are continuous by Proposition~\\ref{prop:tuple-projection-continuous} and Theorem~\\ref{thm:analytic-properties-actions}, the map $\\bm{\\pi}$ is continuous on $\\mathscr{S}_{\\pi_s,\\pi_b}$. For every pair of indices $u,v\\in\\{1,\\dots,N_p\\}$, define the elementary comparison sets\n\\begin{align*}\n    E_{u,v}&=\\bigl\\{\\bm{m}\\in\\mathscr{K}_{n,n^\\prime}\\bigm|\\bm{\\pi}(\\bm{m})(u)=\\bm{\\pi}(\\bm{m})(v)\\bigr\\},\\\\\n    L_{u,v}&=\\bigl\\{\\bm{m}\\in\\mathscr{K}_{n,n^\\prime}\\bigm|\\bm{\\pi}(\\bm{m})(u)<\\bm{\\pi}(\\bm{m})(v)\\bigr\\}.\n\\end{align*}\nBecause the diagonal is closed in $\\mathbb{R}^2$ and the strict order relation is open in $\\mathbb{R}^2$, each $E_{u,v}$ and each $L_{u,v}$ has a Borel intersection with $\\mathscr{S}_{\\pi_s,\\pi_b}$. Any total preorder on the finite index set $\\{1,\\dots,N_p\\}$ is specified by an ordered partition $\\mathcal{C}=(C_1,\\dots,C_r)$ of $\\{1,\\dots,N_p\\}$ into non-empty equivalence classes. For each such ordered partition $\\mathcal{C}$, define the cell\n\\begin{align*}\n    \\mathscr{W}(\\mathcal{C})=\\left(\\bigcap_{k=1}^r\\bigcap_{u,v\\in C_k}E_{u,v}\\right)\\cap\\left(\\bigcap_{1\\leq k<l\\leq r}\\bigcap_{u\\in C_k,\\,v\\in C_l}L_{u,v}\\right).\n\\end{align*}\nAs $\\mathcal{C}$ ranges over the finitely many ordered partitions of $\\{1,\\dots,N_p\\}$, the sets $\\mathscr{S}_{\\pi_s,\\pi_b}\\cap\\mathscr{W}(\\mathcal{C})$ form a finite Borel refinement of $\\mathscr{S}_{\\pi_s,\\pi_b}$. On each non-empty cell of this refinement, the number $r$ of distinct first coordinates is constant, and choosing the minimum index $u_k=\\min C_k$ in each equivalence class yields the strictly increasing coordinates\n\\begin{align*}\n    x_k(\\bm{m})=\\bm{\\pi}(\\bm{m})(u_k),\\qquad k\\in\\{1,\\dots,r\\},\n\\end{align*}\nwhich satisfy $\\underline{p}=x_1(\\bm{m})<x_2(\\bm{m})<\\dots<x_r(\\bm{m})=\\overline{p}$ and depend continuously on $\\bm{m}$. Furthermore, on each such cell, the position of $x_k(\\bm{m})$ relative to the sorted sell and buy first coordinates is fixed, so the one-sided limits at $x_k(\\bm{m})$ of the offered and bid volumes are given by fixed expressions, namely $0$, a running maximum of the sorted second coordinates, or the linear interpolation at $x_k(\\bm{m})$ between two consecutive sorted entries (or a boundary anchor $(\\underline{p},0)$ or $(\\overline{p},0)$ and the first entry) whose first-coordinate difference is strictly positive on the cell. Consequently, the maps $\\bm{m}\\mapsto E^{\\bm{m}}(x_k(\\bm{m})-)$ and $\\bm{m}\\mapsto E^{\\bm{m}}(x_k(\\bm{m})+)$ are continuous on the cell for every $k\\in\\{1,\\dots,r\\}$.",
             "title": "Proof step 4"
           },
@@ -40659,7 +40713,7 @@
             "index": 5,
             "leanMatches": [
               {
-                "declaration": "measurable_encoding",
+                "declaration": "measurable_Z",
                 "matchKind": "block-link",
                 "nodeId": "prop:pl-encoding-measurable"
               }
@@ -40673,7 +40727,7 @@
             "index": 6,
             "leanMatches": [
               {
-                "declaration": "measurable_encoding",
+                "declaration": "measurable_Z",
                 "matchKind": "block-link",
                 "nodeId": "prop:pl-encoding-measurable"
               }
@@ -40687,7 +40741,7 @@
             "index": 7,
             "leanMatches": [
               {
-                "declaration": "measurable_encoding",
+                "declaration": "measurable_Z",
                 "matchKind": "block-link",
                 "nodeId": "prop:pl-encoding-measurable"
               }
@@ -40701,7 +40755,7 @@
             "index": 8,
             "leanMatches": [
               {
-                "declaration": "measurable_encoding",
+                "declaration": "measurable_Z",
                 "matchKind": "block-link",
                 "nodeId": "prop:pl-encoding-measurable"
               }
@@ -40715,7 +40769,7 @@
             "index": 9,
             "leanMatches": [
               {
-                "declaration": "measurable_encoding",
+                "declaration": "measurable_Z",
                 "matchKind": "block-link",
                 "nodeId": "prop:pl-encoding-measurable"
               }
@@ -40729,9 +40783,14 @@
             "index": 10,
             "leanMatches": [
               {
-                "declaration": "measurable_iff_measurable_restrict_partition",
-                "matchKind": "cited-block-link",
-                "nodeId": "thm:measurable-partition"
+                "declaration": "measurable_Z",
+                "matchKind": "curated",
+                "nodeId": "prop:pl-encoding-measurable"
+              },
+              {
+                "declaration": "measurable_crossing",
+                "matchKind": "curated",
+                "nodeId": "prop:pl-encoding-measurable"
               }
             ],
             "references": [
@@ -40745,8 +40804,8 @@
             "index": 11,
             "leanMatches": [
               {
-                "declaration": "measurable_encoding",
-                "matchKind": "block-link",
+                "declaration": "integrable_squared_norm",
+                "matchKind": "curated",
                 "nodeId": "prop:pl-encoding-measurable"
               }
             ],
@@ -40758,7 +40817,7 @@
           }
         ],
         "status": "verified",
-        "strategy": "Lean declaration `Thesis.DayAhead.VendorPLSourceTheorem.measurable_encoding` is linked to this thesis block. Its source gives the hypotheses and implementation. The verification inventory links 13 declarations to this block.",
+        "strategy": "Sort knots by signed price and break ties by cumulative volume. Difference the running maxima in place. The prefix sums recover the same knots on both sides. Use the fixed-length Borel partitions of Appendix A.4, then bound the norm by depth and the price limits. The verification inventory links 16 declarations to this block.",
         "summary": "Every linked declaration has fresh transitive Lean kernel evidence, with no project-specific axioms or unfinished proofs. Statement alignment requires separate review."
       },
       "chapter": "Price-Impact Curves",
@@ -40771,15 +40830,16 @@
           "Thesis/DayAhead/ClearingOperatorPriceCurves/PLCanonicalEndpointAssembly.lean": "536308274360df0435a7bdd1a06ad3fdef0c568f0f5a5dcfa5116457fb221bd0",
           "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLBorel.lean": "c44a8546442330d57f1b344aeed7ffee5ed546d96be4afb80aa936a7b8a3b781",
           "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLMoment.lean": "c98052862c3e516541808e6dc1f09fc2f21b0c5b3a7ff3d0b482e5b15ce502b6",
-          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean": "e6599164c7dd70e924b986e049a2583b5ae1d30b07460b5ef98ce9e7f81ba28b",
+          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean": "568494c007172639348a5b283ba843d9a1b1f6ec32d8ffb9f49cf99891dc373b",
           "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLProposition.lean": "59e4f7661a86b6782598a22ca8e993033057095f7b30c2d4e965c71f4963b2e3",
-          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean": "7fa993e76575b456c5cb6a5f64941371688b595cc3a1fadbd6d9bc020df2bca7"
+          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceCarrier.lean": "2476929c3d867e3ab5e5122a36c11aadb995de76f5494109b0000fbbcfe1e4d3",
+          "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean": "8c30be904e98678daf88152ca5e6f1a8e4135d4c64eead7882de9c09b097cf03"
         },
         "fresh": true,
         "invalidationReasons": [],
-        "notes": "The proof in the numerical appendix uses fixed-length Borel cells. The formal parser uses signed price and increasing volume for ties, then running maxima and increments. The merged price nodes, jumps, sided breakpoints and endpoint interpolation yield measurable maps. The depth bound gives the second moment.",
+        "notes": "Appendix A.4 sorts by signed price and then by cumulative volume. Running maxima are differenced in that order. Both interpolated sides recover the resulting knots, including ties and zero increments. No listed price has to equal the upper bound. The fixed-length Borel partitions, crossing price and second-moment argument apply on the full domain.",
         "proofStrategy": "source-proof",
-        "reviewBasis": "review-revisions",
+        "reviewBasis": "review/thesis-fidelity",
         "sourceProofSha256": "f3231fe7b4b7d0865087d2cd9a2acc31c76b223e57ae401605c089f69dea211d",
         "sourceStatementSha256": "e2199297327e024e92528975f2aaebf9b48ebdec9edd1a317d2251a8ad5beea9",
         "status": "aligned"
@@ -40888,6 +40948,48 @@
           "strategy": "Lean declaration `Thesis.DayAhead.VendorPLMoment.canonical_memLp_of_depth_second_moment` is linked to this thesis block. Its source gives the hypotheses and implementation."
         },
         {
+          "declaration": "measurable_sorted",
+          "declarationKind": "theorem",
+          "explanation": "Actual sorted point arrays are Borel by finite sorting-cell pasting",
+          "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "fullName": "Thesis.DayAhead.VendorPLParser.measurable_sorted",
+          "informal": "Actual sorted point arrays are Borel by finite sorting-cell pasting",
+          "kind": "theorem",
+          "line": 102,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "measurable_sorted",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "strategy": "Lean declaration `Thesis.DayAhead.VendorPLParser.measurable_sorted` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "knotOrders_recover",
+          "declarationKind": "theorem",
+          "explanation": "The price and every cumulative quantity, including repeated ones, agree with the sorted, running-maximum knots. No order is dropped or moved",
+          "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "fullName": "Thesis.DayAhead.VendorPLParser.knotOrders_recover",
+          "informal": "The price and every cumulative quantity, including repeated ones, agree with the sorted, running-maximum knots. No order is dropped or moved",
+          "kind": "theorem",
+          "line": 164,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "knotOrders_recover",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "strategy": "Lean declaration `Thesis.DayAhead.VendorPLParser.knotOrders_recover` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
+          "declaration": "parsedBook_curves",
+          "declarationKind": "theorem",
+          "explanation": "Both sides of the actual book interpolate the sorted running-maximum knots of Appendix A.4, with the specified anchors at zero",
+          "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "fullName": "Thesis.DayAhead.VendorPLParser.parsedBook_curves",
+          "informal": "Both sides of the actual book interpolate the sorted running-maximum knots of Appendix A.4, with the specified anchors at zero",
+          "kind": "theorem",
+          "line": 231,
+          "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLParser",
+          "name": "parsedBook_curves",
+          "source": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLParser.lean",
+          "strategy": "Lean declaration `Thesis.DayAhead.VendorPLParser.parsedBook_curves` is linked to this thesis block. Its source gives the hypotheses and implementation."
+        },
+        {
           "declaration": "measurable_Z",
           "declarationKind": "theorem",
           "explanation": "Borel measurability of m ↦ Z(m) ∈ L²([-1,1];ℝ²) with the parameter measure equal to Lebesgue measure on [-1,1]",
@@ -40932,10 +41034,10 @@
         {
           "declaration": "measurable_encoding",
           "declarationKind": "theorem",
-          "explanation": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓛, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
+          "explanation": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓚, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
           "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean",
           "fullName": "Thesis.DayAhead.VendorPLSourceTheorem.measurable_encoding",
-          "informal": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓛, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
+          "informal": "First Hilbert-valued conclusion of the literal source proposition: m ↦ Z(m) = Ψ̄(P_m) is Borel measurable on the literal vendor-list state space 𝓚, by the fixed-length layer decomposition and the finite Borel partition into cells of continuity",
           "kind": "theorem",
           "line": 82,
           "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLSourceTheorem",
@@ -40946,10 +41048,10 @@
         {
           "declaration": "measurable_crossingPrice",
           "declarationKind": "theorem",
-          "explanation": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓛. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
+          "explanation": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓚. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
           "file": "Thesis/DayAhead/ClearingOperatorPriceCurves/VendorPLSourceTheorem.lean",
           "fullName": "Thesis.DayAhead.VendorPLSourceTheorem.measurable_crossingPrice",
-          "informal": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓛. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
+          "informal": "Second conclusion of the literal source proposition: m ↦ P_m(0) is Borel measurable on 𝓚. The crossing price uses the original completed-fiber midpoint even when the L² representative uses a one-sided selected value at zero",
           "kind": "theorem",
           "line": 95,
           "module": "Thesis.DayAhead.ClearingOperatorPriceCurves.VendorPLSourceTheorem",
@@ -41505,7 +41607,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "fresh": true,
@@ -42839,7 +42941,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Appendices/Analysis/SkorokhodCompleteness.lean": "06ca49f7e36f90a22a42ba244294bd8cb1db7e20484df983fbd2edc6984e6e7f",
           "Thesis/Appendices/Analysis/SkorokhodRegularity.lean": "0296e4508c097c7775e809ccfa3223be452885635341c7def0a3765a063edb29",
           "Thesis/Appendices/Analysis/SkorokhodSeparation.lean": "6cd01135cd329cd3a1a353e346bfae5513d0c25fe19d2927eefd9f09dd8e7332",
@@ -43099,7 +43201,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "fresh": true,
@@ -43362,7 +43464,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "fresh": true,
@@ -43478,7 +43580,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "fresh": true,
@@ -49580,7 +49682,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "fresh": true,
@@ -49703,7 +49805,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "fresh": true,
@@ -50000,7 +50102,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
         },
         "fresh": true,
@@ -50330,7 +50432,7 @@
           "Thesis/Appendices/Analysis/DoctoralAnalysis.lean": "05e37d0ad8254c73e95baec44983765396e6ebfb10b54ef7b200cd9540de6326",
           "Thesis/Appendices/Analysis/ExtendedAnalysis.lean": "9e7bee23a4d8af20fbad246e11e521eaffe04d40c7f6a5233865cc252ee3feb4",
           "Thesis/Appendices/Analysis/ExtendedSkorokhod.lean": "ff77cd1c55e16ae5c07abbe14d7c3d565213301a59aeaf783cf7a13c22403774",
-          "Thesis/Appendices/Analysis/RegularPaths.lean": "5c00989caa93c0603765a6bfc3c6c06adc7a1c01082fd15b9c1e3fc9e3860b11",
+          "Thesis/Appendices/Analysis/RegularPaths.lean": "0f8eb8b70639d89493f5832a6785c8e7ba5ef1124e14555c10003f7137f113ac",
           "Thesis/Appendices/Analysis/SkorokhodConvergence.lean": "a66a32f95daa799c461c566d39471f0c0e9ec0ce7e3262a67b373a676b9adae1",
           "Thesis/Appendices/Analysis/SkorokhodMetricCore.lean": "aaa1b886096fea390957a60e9cb7e2b8dcb11d53c19b438259809472461a2d8f",
           "Thesis/Context/CurrentThesisContext.lean": "54aad5e056483865e52e4a29254d85e279714b45bb4663f12b96c864a16e5b0e"
@@ -62063,14 +62165,14 @@
     "context": 202,
     "edges": 295,
     "external": 0,
-    "flaggedFormalResults": 1,
+    "flaggedFormalResults": 0,
     "formalResults": 175,
     "formalResultsWithProof": 130,
     "hiddenLeanKeys": 14,
     "incorrect_statement": 0,
     "kernelCheckedResults": 175,
     "mappedToLean": 367,
-    "needs_alignment": 1,
+    "needs_alignment": 0,
     "needs_review": 0,
     "nodes": 391,
     "renderedThesisProofSvgs": 130,
@@ -62079,7 +62181,7 @@
     "thesisIssues": 0,
     "thesis_only": 0,
     "unknown": 0,
-    "verified": 129,
+    "verified": 130,
     "visibleNodes": 377
   },
   "thesisCommit": "570ab8486c9f3fd9780203cc8e0bc8baa77a8ccf"
